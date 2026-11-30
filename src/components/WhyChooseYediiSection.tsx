@@ -65,7 +65,7 @@ const differentiators: DifferentiatorCard[] = [
 
 export function WhyChooseYediiSection() {
   return (
-    <section id="why-yedii" className="py-20 md:py-28 bg-transparent border-t border-zinc-200/60">
+    <section id="why-yedii" className="pt-12 md:pt-14 pb-20 md:pb-24 bg-transparent border-t border-zinc-200/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 md:mb-18">
