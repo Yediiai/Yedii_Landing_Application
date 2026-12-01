@@ -5,7 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BillingCycle, PlanId, YEDII_APPLICATION_PLANS } from "./types";
 import { PlansHeader } from "./PlansHeader";
 import { PlanCardsCarousel, PlanCardsCarouselRef } from "./PlanCardsCarousel";
+import { WhichPlanIsRight } from "./WhichPlanIsRight";
 import { CompareFeaturesTable } from "./CompareFeaturesTable";
+import { AiModelUsageSection } from "./AiModelUsageSection";
+import { EnterpriseInquiryDialog } from "./EnterpriseInquiryDialog";
 
 interface PlansViewProps {
   initialCycle?: BillingCycle;
@@ -14,13 +17,22 @@ interface PlansViewProps {
 }
 
 export function PlansView({
-  initialCycle = "yearly",
+  initialCycle = "monthly",
   initialPlanId = "growth",
   showCompareTable = true,
 }: PlansViewProps) {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>(initialCycle);
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(initialPlanId);
+  const [isEnterpriseModalOpen, setIsEnterpriseModalOpen] = useState(false);
   const carouselRef = useRef<PlanCardsCarouselRef>(null);
+
+  const handleSelectPlan = (planId: PlanId) => {
+    if (planId === "enterprise") {
+      setIsEnterpriseModalOpen(true);
+      return;
+    }
+    setSelectedPlanId(planId);
+  };
 
   const handleScrollLeft = () => {
     carouselRef.current?.scrollLeft();
@@ -70,13 +82,29 @@ export function PlansView({
         plans={YEDII_APPLICATION_PLANS}
         billingCycle={billingCycle}
         selectedPlanId={selectedPlanId}
-        onSelectPlan={setSelectedPlanId}
+        onSelectPlan={handleSelectPlan}
+        onContactSales={() => setIsEnterpriseModalOpen(true)}
       />
+
+      {/* Guide: Which plan is right for you? */}
+      <WhichPlanIsRight />
 
       {/* 4. Compare All Features Table */}
       {showCompareTable && (
-        <CompareFeaturesTable plans={YEDII_APPLICATION_PLANS} />
+        <CompareFeaturesTable
+          plans={YEDII_APPLICATION_PLANS}
+          billingCycle={billingCycle}
+        />
       )}
+
+      {/* 5. AI Model Usage Section */}
+      <AiModelUsageSection />
+
+      {/* 6. Enterprise Inquiry Modal (Matching Yedii_Application) */}
+      <EnterpriseInquiryDialog
+        open={isEnterpriseModalOpen}
+        onOpenChange={setIsEnterpriseModalOpen}
+      />
     </div>
   );
 }

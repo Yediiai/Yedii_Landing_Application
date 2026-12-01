@@ -55,7 +55,7 @@ export function FlowBackground({
   lineColor = "rgb(0, 0, 0)",
   gridColor = "rgba(0, 0, 0, 0.08)",
   gridSize = 48,
-  lineCount = 26,
+  lineCount = 0,
   animationSpeed = 0.5,
   className = "",
 }: FlowBackgroundProps) {
@@ -244,7 +244,9 @@ export function FlowBackground({
         ctx.fillRect(0, 0, width, height);
       }
 
-      drawFlowLines(t);
+      if (lineCount > 0) {
+        drawFlowLines(t);
+      }
     };
 
     // Animation frame tick
@@ -263,7 +265,7 @@ export function FlowBackground({
 
     // Start or stop animation based on visibility and motion preferences
     const startAnimation = () => {
-      if (prefersReducedMotion) {
+      if (prefersReducedMotion || lineCount <= 0) {
         draw(0); // Single still frame
         return;
       }

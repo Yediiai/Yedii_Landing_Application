@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    cpus: 4,
+    agentUpgrade: "security",
+  },
 
   async redirects() {
     return [

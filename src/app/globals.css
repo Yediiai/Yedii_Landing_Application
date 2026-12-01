@@ -40,6 +40,171 @@ select[class*="rounded"],
   border-radius: 0px !important;
 }
 
+.keep-round {
+  border-radius: 18px !important;
+}
+
+/* Cookie consent UI exemption for modern enterprise rounded corners */
+.cookie-consent-scope,
+.cookie-consent-scope [class*="rounded-full"],
+.cookie-consent-scope button.rounded-full {
+  border-radius: 9999px !important;
+}
+.cookie-consent-scope.rounded-2xl,
+.cookie-consent-scope .rounded-2xl {
+  border-radius: 16px !important;
+}
+.cookie-consent-scope.rounded-xl,
+.cookie-consent-scope .rounded-xl {
+  border-radius: 12px !important;
+}
+.cookie-consent-scope.rounded-lg,
+.cookie-consent-scope .rounded-lg,
+.cookie-consent-scope button.rounded-lg,
+.cookie-consent-scope a.rounded-lg {
+  border-radius: 8px !important;
+}
+.cookie-consent-scope.rounded-md,
+.cookie-consent-scope .rounded-md,
+.cookie-consent-scope button.rounded-md,
+.cookie-consent-scope span.rounded-md {
+  border-radius: 6px !important;
+}
+
+/* Embedding models comparison UI exemption for rounded corners */
+.embedding-models-scope,
+.embedding-models-scope .rounded-full,
+.embedding-models-scope button.rounded-full {
+  border-radius: 9999px !important;
+}
+.embedding-models-scope.rounded-2xl,
+.embedding-models-scope .rounded-2xl {
+  border-radius: 16px !important;
+}
+.embedding-models-scope.rounded-xl,
+.embedding-models-scope .rounded-xl,
+.embedding-models-scope button.rounded-xl {
+  border-radius: 12px !important;
+}
+.embedding-models-scope.rounded-lg,
+.embedding-models-scope .rounded-lg,
+.embedding-models-scope button.rounded-lg {
+  border-radius: 8px !important;
+}
+.embedding-models-scope.rounded-md,
+.embedding-models-scope .rounded-md,
+.embedding-models-scope button.rounded-md {
+  border-radius: 6px !important;
+}
+
+/* Create Agent Flow preview exemption for rounded corners */
+.create-agent-flow-scope,
+.create-agent-flow-scope .rounded-full,
+.create-agent-flow-scope button.rounded-full {
+  border-radius: 9999px !important;
+}
+.create-agent-flow-scope.rounded-2xl,
+.create-agent-flow-scope .rounded-2xl {
+  border-radius: 14px !important;
+}
+.create-agent-flow-scope.rounded-xl,
+.create-agent-flow-scope .rounded-xl,
+.create-agent-flow-scope button.rounded-xl {
+  border-radius: 12px !important;
+}
+.create-agent-flow-scope.rounded-lg,
+.create-agent-flow-scope .rounded-lg,
+.create-agent-flow-scope button.rounded-lg,
+.create-agent-flow-scope input.rounded-lg,
+.create-agent-flow-scope textarea.rounded-lg {
+  border-radius: 9px !important;
+}
+.create-agent-flow-scope.rounded-md,
+.create-agent-flow-scope .rounded-md,
+.create-agent-flow-scope span.rounded-md {
+  border-radius: 6px !important;
+}
+
+/* About page exemption for rounded corners */
+.about-page-scope,
+.about-page-scope .rounded-full {
+  border-radius: 9999px !important;
+}
+.about-page-scope.rounded-2xl,
+.about-page-scope .rounded-2xl {
+  border-radius: 16px !important;
+}
+.about-page-scope.rounded-xl,
+.about-page-scope .rounded-xl {
+  border-radius: 12px !important;
+}
+.about-page-scope.rounded-lg,
+.about-page-scope .rounded-lg,
+.about-page-scope a.rounded-lg {
+  border-radius: 8px !important;
+}
+
+/* AI Playground Showcase exemption for rounded corners */
+.ai-playground-scope,
+.ai-playground-scope .rounded-full,
+.ai-playground-scope button.rounded-full {
+  border-radius: 9999px !important;
+}
+.ai-playground-scope.rounded-2xl,
+.ai-playground-scope .rounded-2xl {
+  border-radius: 16px !important;
+}
+.ai-playground-scope.rounded-xl,
+.ai-playground-scope .rounded-xl,
+.ai-playground-scope button.rounded-xl {
+  border-radius: 12px !important;
+}
+.ai-playground-scope.rounded-lg,
+.ai-playground-scope .rounded-lg,
+.ai-playground-scope button.rounded-lg,
+.ai-playground-scope a.rounded-lg,
+.ai-playground-scope input.rounded-lg,
+.ai-playground-scope textarea.rounded-lg {
+  border-radius: 9px !important;
+}
+.ai-playground-scope.rounded-md,
+.ai-playground-scope .rounded-md,
+.ai-playground-scope button.rounded-md,
+.ai-playground-scope span.rounded-md {
+  border-radius: 6px !important;
+}
+
+/* Product Showcases (Website Chat, Inbox, Agent Analytics) rounded corners */
+.product-showcase-scope,
+.product-showcase-scope .rounded-full,
+.product-showcase-scope button.rounded-full {
+  border-radius: 9999px !important;
+}
+.product-showcase-scope.rounded-2xl,
+.product-showcase-scope .rounded-2xl {
+  border-radius: 16px !important;
+}
+.product-showcase-scope.rounded-xl,
+.product-showcase-scope .rounded-xl,
+.product-showcase-scope button.rounded-xl {
+  border-radius: 12px !important;
+}
+.product-showcase-scope.rounded-lg,
+.product-showcase-scope .rounded-lg,
+.product-showcase-scope button.rounded-lg,
+.product-showcase-scope a.rounded-lg,
+.product-showcase-scope input.rounded-lg,
+.product-showcase-scope textarea.rounded-lg,
+.product-showcase-scope select.rounded-lg {
+  border-radius: 9px !important;
+}
+.product-showcase-scope.rounded-md,
+.product-showcase-scope .rounded-md,
+.product-showcase-scope button.rounded-md,
+.product-showcase-scope span.rounded-md {
+  border-radius: 6px !important;
+}
+
 * {
   box-sizing: border-box;
 }

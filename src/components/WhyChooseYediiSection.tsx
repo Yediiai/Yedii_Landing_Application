@@ -52,7 +52,7 @@ const differentiators: DifferentiatorCard[] = [
     title: "Enterprise-Ready Support",
     description: "Deliver consistent, reliable customer service across all communication channels.",
     linkText: "Learn About Enterprise",
-    linkHref: "/enterprise",
+    linkHref: "/pricing",
   },
   {
     icon: Layers,
@@ -65,14 +65,14 @@ const differentiators: DifferentiatorCard[] = [
 
 export function WhyChooseYediiSection() {
   return (
-    <section id="why-yedii" className="py-20 md:py-28 bg-transparent border-t border-zinc-200/60">
+    <section id="why-yedii" className="pt-12 md:pt-14 pb-20 md:pb-24 bg-transparent border-t border-zinc-200/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 md:mb-18">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-zinc-200 text-zinc-700 text-xs font-semibold mb-3.5 shadow-2xs">
             <span>AI-First Customer Support</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 font-serif">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 font-sans">
             What Makes Yedii Different
           </h2>
           <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl mx-auto">
