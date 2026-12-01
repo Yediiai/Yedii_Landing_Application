@@ -104,6 +104,11 @@ export function Footer() {
                       About us
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/our-team" className="hover:text-white transition-colors">
+                      Our Team
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
