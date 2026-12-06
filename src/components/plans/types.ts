@@ -124,8 +124,8 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
   {
     id: "enterprise",
     name: "Enterprise",
-    monthlyPrice: 299,
-    yearlyPrice: 2990,
+    monthlyPrice: null,
+    yearlyPrice: null,
     tagline: "For enterprise teams",
     metrics: {
       aiAgents: "Custom",
