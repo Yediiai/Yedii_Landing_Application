@@ -56,11 +56,6 @@ async function UseCaseContent({ params }: PageProps) {
     <>
       {/* 1. HERO SECTION */}
       <section className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
-          <Bot className="w-3.5 h-3.5 text-zinc-900" />
-          <span>{uc.badge}</span>
-        </div>
-
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#141C2E] leading-tight max-w-4xl mx-auto">
           {uc.heroTitle}
         </h1>
