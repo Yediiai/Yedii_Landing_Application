@@ -24,6 +24,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       prevent: (node) => {
         // Prevent Lenis from stealing scroll on modals, dropdowns, code blocks, or data-lenis-prevent elements
         return (
+          node.id === "yedii-chat-widget" ||
+          Boolean(node.closest?.("#yedii-chat-widget")) ||
           node.hasAttribute("data-lenis-prevent") ||
           Boolean(node.closest?.("[data-lenis-prevent]")) ||
           node.tagName === "TEXTAREA" ||

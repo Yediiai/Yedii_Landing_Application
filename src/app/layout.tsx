@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { FlowBackground } from "@/components/FlowBackground";
@@ -140,6 +141,12 @@ export default function RootLayout({
             <CookieConsentManager />
           </Suspense>
         </SmoothScrollProvider>
+        {process.env.NEXT_PUBLIC_WIDGET_KEY && (
+          <Script
+            src="https://cdn.yedii.com/dev/widget.js"
+            data-key={process.env.NEXT_PUBLIC_WIDGET_KEY}
+          />
+        )}
       </body>
     </html>
   );
