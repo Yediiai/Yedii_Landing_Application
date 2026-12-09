@@ -30,16 +30,16 @@ export default function LearningCenterIndexPage() {
       <DocsSidebar currentSection="learning" />
 
       {/* Main Content Area */}
-      <main className="flex-1 py-8 max-w-4xl">
-        <div className="mb-8 pb-6 border-b border-[#E5E7EB]">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-xs font-semibold mb-3">
+      <main className="flex-1 py-8 lg:py-10 max-w-4xl min-w-0">
+        <div className="mb-8 pb-7 border-b border-[#E8E9EC]">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 text-[#141C2E] border border-[#E8E9EC] font-mono text-xs font-semibold mb-3">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Learning Center</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] mb-3">
-            Learning Center & Implementation Playbooks
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#141C2E] mb-3 leading-tight">
+            Learning Center &amp; Implementation Playbooks
           </h1>
-          <p className="text-[#4B5563] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#565C66] text-sm sm:text-base leading-relaxed max-w-3xl">
             Educate customers, developers, and business teams on how to get maximum value from Yedii through practical, scenario-based guidance.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function LearningCenterIndexPage() {
         {/* Featured Educational Playbook */}
         <div className="p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-xs mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-mono uppercase font-bold text-emerald-700">
+            <span className="text-[11px] font-mono uppercase font-bold text-zinc-500">
               Featured Tutorial
             </span>
             <h3 className="text-lg font-bold text-[#111827] mt-1">
@@ -97,12 +97,12 @@ export default function LearningCenterIndexPage() {
                               {art.readingTimeMinutes} min read
                             </span>
                             {art.badge && (
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold uppercase">
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-100 text-zinc-800 border border-zinc-200 font-semibold uppercase">
                                 {art.badge}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-sm font-semibold text-[#111827] group-hover:text-emerald-700 transition-colors">
+                          <h3 className="text-sm font-semibold text-[#111827] group-hover:text-black transition-colors">
                             {art.title}
                           </h3>
                           <p className="text-xs text-[#6B7280] mt-1 line-clamp-2 leading-relaxed">

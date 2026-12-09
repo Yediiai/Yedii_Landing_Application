@@ -52,7 +52,7 @@ export default function ApiReferencePage() {
       <main className="flex-1 py-8 max-w-4xl min-w-0">
         {/* Page Header */}
         <div className="mb-8 pb-6 border-b border-[#E5E7EB]">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200 font-mono text-xs font-semibold mb-3">
             <Layers className="w-3.5 h-3.5" />
             <span>OpenAPI v3.0 Specification</span>
           </div>
@@ -67,7 +67,7 @@ export default function ApiReferencePage() {
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#6B7280]">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-2 h-2 rounded-full bg-zinc-900" />
               <span>Base URL: https://api.yedii.com</span>
             </span>
             <span>API Version: v1 (Active) / v2 (Admin)</span>
@@ -138,10 +138,10 @@ export default function ApiReferencePage() {
                   <span
                     className={`px-1 py-0.2 rounded text-[9px] font-mono font-bold ${
                       ep.method === "GET"
-                        ? "text-blue-700 bg-blue-50 border border-blue-200"
+                        ? "text-zinc-800 bg-zinc-100 border border-zinc-200"
                         : ep.method === "POST"
-                        ? "text-emerald-700 bg-emerald-50 border border-emerald-200"
-                        : "text-amber-700 bg-amber-50 border border-amber-200"
+                        ? "text-white bg-[#141C2E] border border-[#141C2E]"
+                        : "text-zinc-700 bg-white border border-zinc-300"
                     }`}
                   >
                     {ep.method}

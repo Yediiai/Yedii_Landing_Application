@@ -130,7 +130,7 @@ export function Testimonials() {
                   </div>
 
                   {rev.badgeRight === "trustpilot" ? (
-                    <span className="text-[#00B67A] text-xl font-bold select-none leading-none">
+                    <span className="text-amber-400 text-xl font-bold select-none leading-none">
                       ★
                     </span>
                   ) : (
@@ -142,32 +142,19 @@ export function Testimonials() {
 
                 {/* Rating Display */}
                 <div className="mb-3.5">
-                  {rev.type === "trustpilot" ? (
-                    <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, i) => (
-                        <span
+                        <Star
                           key={i}
-                          className="w-5 h-5 bg-[#00B67A] rounded-[2px] flex items-center justify-center text-white text-[11px] leading-none"
-                        >
-                          ★
-                        </span>
+                          className="w-4 h-4 fill-amber-400 text-amber-400"
+                        />
                       ))}
                     </div>
-                  ) : (
-                    <div className="flex items-center gap-1.5">
-                      <div className="flex items-center gap-0.5">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 fill-amber-400 text-amber-400"
-                          />
-                        ))}
-                      </div>
-                      <span className="text-xs font-bold text-[#374151]">
-                        5/5
-                      </span>
-                    </div>
-                  )}
+                    <span className="text-xs font-bold text-[#374151]">
+                      5/5
+                    </span>
+                  </div>
                 </div>
 
                 {/* Headline Quote */}

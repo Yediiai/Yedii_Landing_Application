@@ -72,7 +72,7 @@ export default function DocsInsightsPage() {
       {/* Header */}
       <div className="mb-8 pb-6 border-b border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200 font-mono text-xs font-semibold mb-2">
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Documentation Intelligence & Self-Service Metrics</span>
           </div>
@@ -106,12 +106,12 @@ export default function DocsInsightsPage() {
         <div className="p-4 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="font-mono uppercase text-[10px] font-semibold text-zinc-500">Total Page Views</span>
-            <Eye className="w-4 h-4 text-blue-500" />
+            <Eye className="w-4 h-4 text-[#141C2E]" />
           </div>
           <div className="text-2xl font-bold font-mono text-[#111827]">
             22,320
           </div>
-          <span className="text-[11px] text-emerald-700 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-[#4B5563] font-medium mt-1 inline-block">
             +18.4% vs last week
           </span>
         </div>
@@ -119,12 +119,12 @@ export default function DocsInsightsPage() {
         <div className="p-4 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="font-mono uppercase text-[10px] font-semibold text-zinc-500">Total Search Queries</span>
-            <Search className="w-4 h-4 text-purple-500" />
+            <Search className="w-4 h-4 text-[#141C2E]" />
           </div>
           <div className="text-2xl font-bold font-mono text-[#111827]">
             5,720
           </div>
-          <span className="text-[11px] text-emerald-700 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-[#4B5563] font-medium mt-1 inline-block">
             +12.1% search activity
           </span>
         </div>
@@ -132,9 +132,9 @@ export default function DocsInsightsPage() {
         <div className="p-4 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
           <div className="flex items-center justify-between text-zinc-400 mb-2">
             <span className="font-mono uppercase text-[10px] font-semibold text-zinc-500">Helpful Satisfaction</span>
-            <ThumbsUp className="w-4 h-4 text-emerald-600" />
+            <ThumbsUp className="w-4 h-4 text-[#141C2E]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-emerald-700">
+          <div className="text-2xl font-bold font-mono text-[#111827]">
             93.2%
           </div>
           <span className="text-[11px] text-[#6B7280] font-medium mt-1 inline-block">
@@ -142,15 +142,15 @@ export default function DocsInsightsPage() {
           </span>
         </div>
 
-        <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/60 shadow-2xs">
-          <div className="flex items-center justify-between text-amber-700 mb-2">
+        <div className="p-4 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
+          <div className="flex items-center justify-between text-zinc-500 mb-2">
             <span className="font-mono uppercase text-[10px] font-semibold">Unresolved Searches</span>
-            <FileQuestion className="w-4 h-4 text-amber-600" />
+            <FileQuestion className="w-4 h-4 text-[#141C2E]" />
           </div>
-          <div className="text-2xl font-bold font-mono text-amber-800">
+          <div className="text-2xl font-bold font-mono text-[#111827]">
             487 (8.5%)
           </div>
-          <span className="text-[11px] text-amber-700 font-medium mt-1 inline-block">
+          <span className="text-[11px] text-[#6B7280] font-medium mt-1 inline-block">
             Actionable content gaps
           </span>
         </div>
@@ -206,7 +206,7 @@ export default function DocsInsightsPage() {
             <h3 className="text-sm font-bold text-[#111827]">
               Helpful Feedback by Section
             </h3>
-            <ThumbsUp className="w-4 h-4 text-emerald-600" />
+            <ThumbsUp className="w-4 h-4 text-[#141C2E]" />
           </div>
 
           <div className="h-64 w-full">
@@ -225,7 +225,7 @@ export default function DocsInsightsPage() {
                     boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
                   }}
                 />
-                <Bar dataKey="helpful" name="Helpful (%)" fill="#10B981" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="helpful" name="Helpful (%)" fill="#141C2E" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -267,11 +267,11 @@ export default function DocsInsightsPage() {
                   </td>
                   <td className="p-3">
                     {item.hasResults ? (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-100 text-zinc-800 border border-zinc-200">
                         MATCH FOUND
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-red-50 text-red-700 border border-red-200">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#141C2E] text-white border border-[#141C2E]">
                         0 RESULTS (CONTENT GAP)
                       </span>
                     )}
@@ -285,7 +285,7 @@ export default function DocsInsightsPage() {
                     ) : (
                       <Link
                         href="/docs/admin"
-                        className="text-emerald-700 font-semibold hover:underline inline-flex items-center gap-1"
+                        className="text-[#141C2E] font-semibold hover:underline inline-flex items-center gap-1"
                       >
                         <span>Draft Article</span>
                         <ArrowUpRight className="w-3 h-3" />

@@ -15,11 +15,11 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
   const [isLoading, setIsLoading] = useState(false);
 
   const methodColors: Record<string, string> = {
-    GET: "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
-    POST: "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
-    PATCH: "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
-    PUT: "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
-    DELETE: "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700",
+    GET: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    POST: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    PATCH: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    PUT: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    DELETE: "bg-zinc-100 text-zinc-800 border-zinc-200",
   };
 
   const handleRunMockTest = () => {
@@ -42,11 +42,11 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
   ];
 
   return (
-    <div id={endpoint.id} className="my-8 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 shadow-2xs overflow-hidden scroll-mt-24 text-xs">
+    <div id={endpoint.id} className="my-8 rounded-xl border border-zinc-200/80 bg-white shadow-2xs overflow-hidden scroll-mt-24 text-xs">
       {/* Endpoint Header Bar */}
       <div
         onClick={() => setIsExpanded(!isExpanded)}
-        className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors"
+        className="p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-zinc-50 transition-colors"
       >
         <div className="flex flex-wrap items-center gap-3">
           <span
@@ -56,11 +56,11 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
           >
             {endpoint.method}
           </span>
-          <code className="text-sm font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+          <code className="text-sm font-mono font-semibold text-zinc-900">
             {endpoint.path}
           </code>
           {endpoint.requiresAuth && (
-            <span className="flex items-center gap-1 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+            <span className="flex items-center gap-1 text-[11px] text-zinc-500 font-mono">
               <Shield className="w-3 h-3 text-zinc-400" />
               <span>{endpoint.authType || "Bearer"} Auth</span>
             </span>
@@ -69,7 +69,7 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
 
         <div className="flex items-center gap-3">
           {endpoint.rateLimit && (
-            <span className="hidden md:flex items-center gap-1 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+            <span className="hidden md:flex items-center gap-1 text-[11px] text-zinc-500 font-mono">
               <Clock className="w-3 h-3" />
               <span>{endpoint.rateLimit}</span>
             </span>
@@ -83,13 +83,13 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
       </div>
 
       {isExpanded && (
-        <div className="border-t border-zinc-200/80 dark:border-zinc-800 p-5 space-y-6">
+        <div className="border-t border-zinc-200/80 p-5 space-y-6">
           {/* Summary & Description */}
           <div>
-            <h4 className="text-base font-semibold text-zinc-950 dark:text-zinc-50 mb-1">
+            <h4 className="text-base font-semibold text-zinc-950 mb-1">
               {endpoint.summary}
             </h4>
-            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
+            <p className="text-zinc-600 leading-relaxed text-sm">
               {endpoint.description}
             </p>
           </div>
@@ -100,9 +100,9 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
               <h5 className="font-semibold text-xs uppercase tracking-wider text-zinc-500 font-mono mb-2">
                 Path Parameters
               </h5>
-              <div className="border border-zinc-200/80 dark:border-zinc-800 rounded-lg overflow-x-auto bg-white dark:bg-zinc-900/40">
+              <div className="border border-zinc-200/80 rounded-lg overflow-x-auto bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 font-mono text-zinc-600 dark:text-zinc-400">
+                  <thead className="bg-zinc-50 border-b border-zinc-200/80 font-mono text-zinc-600">
                     <tr>
                       <th className="p-2.5">Parameter</th>
                       <th className="p-2.5">Type</th>
@@ -110,15 +110,15 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
                       <th className="p-2.5">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 font-sans">
+                  <tbody className="divide-y divide-zinc-200/70 font-sans">
                     {endpoint.pathParams.map((param, i) => (
                       <tr key={i}>
-                        <td className="p-2.5 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                        <td className="p-2.5 font-mono font-semibold text-zinc-900">
                           {param.name}
                         </td>
                         <td className="p-2.5 font-mono text-zinc-500">{param.type}</td>
-                        <td className="p-2.5 text-zinc-900 dark:text-zinc-100 font-medium">Yes</td>
-                        <td className="p-2.5 text-zinc-600 dark:text-zinc-400">{param.description}</td>
+                        <td className="p-2.5 text-zinc-900 font-medium">Yes</td>
+                        <td className="p-2.5 text-zinc-600">{param.description}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -133,9 +133,9 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
               <h5 className="font-semibold text-xs uppercase tracking-wider text-zinc-500 font-mono mb-2">
                 Query Parameters
               </h5>
-              <div className="border border-zinc-200/80 dark:border-zinc-800 rounded-lg overflow-x-auto bg-white dark:bg-zinc-900/40">
+              <div className="border border-zinc-200/80 rounded-lg overflow-x-auto bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 font-mono text-zinc-600 dark:text-zinc-400">
+                  <thead className="bg-zinc-50 border-b border-zinc-200/80 font-mono text-zinc-600">
                     <tr>
                       <th className="p-2.5">Parameter</th>
                       <th className="p-2.5">Type</th>
@@ -143,15 +143,15 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
                       <th className="p-2.5">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 font-sans">
+                  <tbody className="divide-y divide-zinc-200/70 font-sans">
                     {endpoint.queryParams.map((param, i) => (
                       <tr key={i}>
-                        <td className="p-2.5 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                        <td className="p-2.5 font-mono font-semibold text-zinc-900">
                           {param.name}
                         </td>
                         <td className="p-2.5 font-mono text-zinc-500">{param.type}</td>
-                        <td className="p-2.5 font-medium">{param.required ? <span className="text-zinc-900 dark:text-zinc-100 font-semibold">Yes</span> : <span className="text-zinc-400">No</span>}</td>
-                        <td className="p-2.5 text-zinc-600 dark:text-zinc-400">{param.description}</td>
+                        <td className="p-2.5 font-medium">{param.required ? <span className="text-zinc-900 font-semibold">Yes</span> : <span className="text-zinc-400">No</span>}</td>
+                        <td className="p-2.5 text-zinc-600">{param.description}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -169,7 +169,7 @@ export function ApiEndpoint({ endpoint }: ApiEndpointProps) {
               <button
                 onClick={handleRunMockTest}
                 disabled={isLoading}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-900 hover:bg-black dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 font-medium text-xs transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-900 hover:bg-black text-white font-medium text-xs transition-colors cursor-pointer shadow-2xs"
               >
                 <Play className="w-3 h-3 fill-current" />
                 <span>{isLoading ? "Running..." : "Test Request"}</span>

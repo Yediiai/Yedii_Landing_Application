@@ -84,7 +84,7 @@ export default function DocsAdminPage() {
       {/* Header */}
       <div className="mb-8 pb-6 border-b border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-mono text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-800 font-mono text-xs font-semibold mb-2">
             <Shield className="w-3.5 h-3.5" />
             <span>Admin Content Management System</span>
           </div>
@@ -101,7 +101,7 @@ export default function DocsAdminPage() {
             onClick={() => setShowAudit(!showAudit)}
             className="px-3.5 py-2 rounded-lg border border-[#E5E7EB] bg-white text-[#374151] font-medium hover:border-black transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[#141C2E]" />
             <span>{showAudit ? "Hide Audit" : "Health Audit"}</span>
           </button>
           <Link
@@ -123,27 +123,27 @@ export default function DocsAdminPage() {
             {totalArticles}
           </span>
         </div>
-        <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/60 shadow-2xs">
-          <span className="text-[10px] font-mono uppercase text-emerald-700 block mb-1 font-semibold">
+        <div className="p-3.5 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
+          <span className="text-[10px] font-mono uppercase text-zinc-500 block mb-1 font-semibold">
             Published
           </span>
-          <span className="text-xl font-bold text-emerald-700 font-mono">
+          <span className="text-xl font-bold text-[#111827] font-mono">
             {publishedArticles}
           </span>
         </div>
-        <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/60 shadow-2xs">
-          <span className="text-[10px] font-mono uppercase text-blue-700 block mb-1 font-semibold">
+        <div className="p-3.5 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
+          <span className="text-[10px] font-mono uppercase text-zinc-500 block mb-1 font-semibold">
             In Review
           </span>
-          <span className="text-xl font-bold text-blue-700 font-mono">
+          <span className="text-xl font-bold text-[#111827] font-mono">
             {reviewArticles}
           </span>
         </div>
-        <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/60 shadow-2xs">
-          <span className="text-[10px] font-mono uppercase text-amber-700 block mb-1 font-semibold">
+        <div className="p-3.5 rounded-xl border border-[#E5E7EB] bg-white shadow-2xs">
+          <span className="text-[10px] font-mono uppercase text-zinc-500 block mb-1 font-semibold">
             Drafts
           </span>
-          <span className="text-xl font-bold text-amber-700 font-mono">
+          <span className="text-xl font-bold text-[#111827] font-mono">
             {draftArticles}
           </span>
         </div>
@@ -159,20 +159,20 @@ export default function DocsAdminPage() {
 
       {/* Health Audit Panel */}
       {showAudit && (
-        <div className="mb-8 p-5 rounded-xl border border-amber-200 bg-amber-50/60 space-y-3">
-          <div className="flex items-center gap-2 text-amber-800 font-semibold">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+        <div className="mb-8 p-5 rounded-xl border border-[#E5E7EB] bg-zinc-50 space-y-3">
+          <div className="flex items-center gap-2 text-[#111827] font-semibold">
+            <CheckCircle2 className="w-4 h-4 text-[#141C2E]" />
             <span>Automated Health & Link Audit Results</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-[#4B5563] font-mono">
-            <div className="p-2.5 rounded-lg bg-white border border-amber-200/60">
-              <span className="text-emerald-700 font-bold">0 Broken Links</span>: All internal slugs verified.
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+              <span className="text-[#111827] font-bold">0 Broken Links</span>: All internal slugs verified.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-amber-200/60">
-              <span className="text-emerald-700 font-bold">100% SEO Coverage</span>: All articles include meta descriptions.
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+              <span className="text-[#111827] font-bold">100% SEO Coverage</span>: All articles include meta descriptions.
             </div>
-            <div className="p-2.5 rounded-lg bg-white border border-amber-200/60">
-              <span className="text-emerald-700 font-bold">Valid Headings</span>: All H2/H3 anchors registered.
+            <div className="p-2.5 rounded-lg bg-white border border-[#E5E7EB]">
+              <span className="text-[#111827] font-bold">Valid Headings</span>: All H2/H3 anchors registered.
             </div>
           </div>
         </div>
@@ -254,11 +254,11 @@ export default function DocsAdminPage() {
                     onChange={(e) => handleStatusChange(art.id, e.target.value as ArticleLifecycleStatus)}
                     className={`px-2 py-1 rounded text-[11px] font-mono font-semibold border ${
                       art.status === "PUBLISHED"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        ? "bg-[#141C2E] text-white border-[#141C2E]"
                         : art.status === "REVIEW"
-                        ? "bg-blue-50 text-blue-700 border-blue-200"
+                        ? "bg-zinc-100 text-zinc-900 border-zinc-300"
                         : art.status === "DRAFT"
-                        ? "bg-amber-50 text-amber-700 border-amber-200"
+                        ? "bg-white text-zinc-700 border-zinc-300"
                         : "bg-zinc-100 text-zinc-500 border-zinc-200"
                     }`}
                   >
@@ -383,8 +383,8 @@ export default function DocsAdminPage() {
 
               <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between">
                 {saveSuccess ? (
-                  <span className="text-emerald-700 font-medium flex items-center gap-1">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Changes saved!
+                  <span className="text-[#111827] font-medium flex items-center gap-1">
+                    <CheckCircle2 className="w-4 h-4 text-[#141C2E]" /> Changes saved!
                   </span>
                 ) : (
                   <span />

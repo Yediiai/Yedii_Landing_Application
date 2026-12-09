@@ -125,25 +125,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-150">
       <div
-        className="relative w-full max-w-2xl bg-white dark:bg-[#0C0D12] rounded-xl shadow-2xl border border-zinc-200/90 dark:border-zinc-800 overflow-hidden flex flex-col h-[650px] max-h-[90vh]"
+        className="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-zinc-200/90 overflow-hidden flex flex-col h-[650px] max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Assistant Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200/80 bg-zinc-50">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center shadow-xs">
+            <div className="w-7 h-7 rounded-md bg-zinc-900 text-white flex items-center justify-center shadow-xs">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-sm font-semibold text-zinc-900">
                   Yedii AI Documentation Assistant
                 </h3>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium">
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-200 text-zinc-700 font-medium">
                   Grounded RAG
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[11px] text-zinc-500">
                 Grounded in official Yedii SDK, API, and platform docs
               </p>
             </div>
@@ -151,14 +151,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+            className="p-1.5 rounded text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Conversation Thread */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs bg-[#FAFAFA] dark:bg-[#09090B]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs bg-[#FAFAFA]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -166,7 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             >
               <div
                 className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white text-xs ${
-                  msg.sender === "user" ? "bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900" : "bg-zinc-700"
+                  msg.sender === "user" ? "bg-zinc-900" : "bg-zinc-700"
                 }`}
               >
                 {msg.sender === "user" ? <User className="w-3 h-3" /> : <Bot className="w-3 h-3" />}
@@ -175,8 +175,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div
                 className={`max-w-[85%] rounded-xl p-3.5 space-y-2.5 ${
                   msg.sender === "user"
-                    ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
-                    : "bg-white dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 shadow-2xs"
+                    ? "bg-zinc-900 text-white"
+                    : "bg-white border border-zinc-200/80 text-zinc-800 shadow-2xs"
                 }`}
               >
                 <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
@@ -188,7 +188,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 )}
 
                 {msg.citations && msg.citations.length > 0 && (
-                  <div className="pt-2 border-t border-zinc-200/70 dark:border-zinc-800/70">
+                  <div className="pt-2 border-t border-zinc-200/70">
                     <span className="text-[10px] uppercase font-semibold text-zinc-500 font-mono block mb-1">
                       Referenced Documentation:
                     </span>
@@ -198,7 +198,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                           key={i}
                           href={cite.href}
                           onClick={onClose}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-500 text-[11px] text-zinc-700 dark:text-zinc-300 font-medium transition-colors"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-zinc-50 border border-zinc-200 hover:border-zinc-400 text-[11px] text-zinc-700 font-medium transition-colors"
                         >
                           <BookOpen className="w-3 h-3" />
                           <span className="truncate max-w-[200px]">{cite.title}</span>
@@ -214,7 +214,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {isSynthesizing && (
             <div className="flex items-center gap-2 text-zinc-500 text-xs italic pl-9">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-600 dark:text-zinc-400" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-600" />
               <span>Searching knowledge index and synthesizing answer...</span>
             </div>
           )}
@@ -223,19 +223,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Input Bar */}
         <form
           onSubmit={handleAsk}
-          className="p-3 border-t border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-[#0C0D12] flex items-center gap-2"
+          className="p-3 border-t border-zinc-200/80 bg-white flex items-center gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question (e.g. 'How do I add allowed origins?' or 'Widget Next.js snippet')..."
-            className="flex-1 px-3.5 py-2 rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600"
+            className="flex-1 px-3.5 py-2 rounded-md border border-zinc-200/80 bg-zinc-50 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400"
           />
           <button
             type="submit"
             disabled={!input.trim() || isSynthesizing}
-            className="px-3.5 py-2 rounded-md bg-zinc-900 hover:bg-black dark:bg-zinc-100 dark:hover:bg-white disabled:opacity-50 text-white dark:text-zinc-900 font-medium text-xs flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+            className="px-3.5 py-2 rounded-md bg-zinc-900 hover:bg-black disabled:opacity-50 text-white font-medium text-xs flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
           >
             <Send className="w-3 h-3" />
             <span className="hidden sm:inline">Ask</span>

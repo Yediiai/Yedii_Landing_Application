@@ -42,8 +42,8 @@ export function CodeBlock({
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-emerald-400 font-sans text-[11px]">Copied!</span>
+              <Check className="w-3.5 h-3.5 text-white" />
+              <span className="text-white font-sans text-[11px]">Copied!</span>
             </>
           ) : (
             <>
