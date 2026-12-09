@@ -11,22 +11,56 @@ import {
   Bot,
   Database,
   Terminal,
-  MessageSquare,
-  UserCheck,
+  SlidersHorizontal,
+  Inbox,
   BarChart3,
-  Sparkles,
-  Zap,
   BookOpen,
   FileCode,
+  FileText,
   LifeBuoy,
-  History
+  History,
+  Layers,
+  Headphones,
+  Code2,
+  TrendingUp,
+  HeartHandshake,
+  Building2,
 } from "lucide-react";
 import { ProductMegaMenu } from "./ProductMegaMenu";
 import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
 
+type MobileSection = "product" | "resources" | "solutions" | null;
+
+const MOBILE_PRODUCT_ITEMS = [
+  { href: "/ai-agents", title: "AI Agents", desc: "Autonomous support agents", icon: Bot },
+  { href: "/knowledge-base", title: "Agent Memory", desc: "Vector RAG on docs & PDFs", icon: Database },
+  { href: "/ai-playground", title: "AI Playground", desc: "Prompt & model sandbox", icon: Terminal },
+  { href: "/builder", title: "Builder", desc: "Customize & deploy widgets", icon: SlidersHorizontal },
+  { href: "/inbox", title: "Inbox", desc: "Shared live & escalated inbox", icon: Inbox },
+  { href: "/agent-analytics", title: "Agent Analytics", desc: "CSAT, resolution & latency", icon: BarChart3 },
+];
+
+const MOBILE_RESOURCES_ITEMS = [
+  { href: "/docs/product", title: "Documentation", desc: "Platform guides & SDK setup", icon: BookOpen },
+  { href: "/docs/developer/api-reference", title: "API Reference", desc: "REST, WebSocket & MCP", icon: FileCode },
+  { href: "/blog", title: "Blog", desc: "AI research & articles", icon: FileText },
+  { href: "/help-center", title: "Help Center", desc: "Customer support & FAQs", icon: LifeBuoy },
+  { href: "/changelog", title: "Changelog", desc: "New features & releases", icon: History },
+];
+
+const MOBILE_SOLUTIONS_ITEMS = [
+  { href: "/solutions/use-cases/customer-support", title: "Customer Support", desc: "Automate tier-1 tickets 24/7", icon: Headphones },
+  { href: "/solutions/use-cases/technical-support", title: "Technical Support", desc: "Code-aware troubleshooting", icon: Code2 },
+  { href: "/solutions/use-cases/sales-assistance", title: "Sales Assistance", desc: "Qualify inbound leads", icon: TrendingUp },
+  { href: "/solutions/use-cases/customer-success", title: "Customer Success", desc: "Guided onboarding flows", icon: HeartHandshake },
+  { href: "/solutions/use-cases", title: "All Use Cases", desc: "Explore every workflow", icon: Layers },
+  { href: "/customers", title: "Industries & Customers", desc: "Enterprise teams using Yedii", icon: Building2 },
+];
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<MobileSection>(null);
   const [productsOpen, setProductsOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
@@ -124,7 +158,9 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
+        isMobileMenuOpen
+          ? "bg-white"
+          : isScrolled
           ? "bg-[#f7f7f5]/90 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
           : "bg-transparent"
       }`}
@@ -212,7 +248,9 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <BookOpen className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0 group-hover:text-black" />
+                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                        <BookOpen className="w-3.5 h-3.5" />
+                      </div>
                       <div>
                         <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
                           Documentation
@@ -228,7 +266,9 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <FileCode className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0 group-hover:text-black" />
+                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                        <FileCode className="w-3.5 h-3.5" />
+                      </div>
                       <div>
                         <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
                           API Reference
@@ -244,7 +284,9 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <BookOpen className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0 group-hover:text-black" />
+                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                        <FileText className="w-3.5 h-3.5" />
+                      </div>
                       <div>
                         <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
                           Blog
@@ -260,7 +302,9 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <LifeBuoy className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0 group-hover:text-black" />
+                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                        <LifeBuoy className="w-3.5 h-3.5" />
+                      </div>
                       <div>
                         <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
                           Help Center
@@ -276,7 +320,9 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <History className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0 group-hover:text-black" />
+                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                        <History className="w-3.5 h-3.5" />
+                      </div>
                       <div>
                         <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
                           Changelog
@@ -362,190 +408,217 @@ export function Navbar() {
       </div>
 
       {/* ======================================================== */}
-      {/* MOBILE DRAWER: Comprehensive & Touch-Friendly Responsive  */}
+      {/* MOBILE DRAWER: Monochrome SaaS Accordions + Smooth Motion */}
       {/* ======================================================== */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-b border-zinc-200 bg-white/98 backdrop-blur-xl px-4 pt-3 pb-6 space-y-4 max-h-[calc(100vh-64px)] overflow-y-auto">
-          {/* Group 1: BUILD & TRAIN */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-              <span>Build & Train</span>
-              <span className="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200/60 font-semibold">
-                Intelligence
-              </span>
-            </div>
-            
-            <Link
-              href="/ai-agents"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
-                  <Bot className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">AI Agents</div>
-                  <div className="text-[11.5px] text-zinc-500">Autonomous support agents tailored to your business</div>
+      <div
+        className={`md:hidden grid transition-all duration-300 ease-out ${
+          isMobileMenuOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-b border-[#E5E7EB] bg-white/98 backdrop-blur-xl px-4 pt-2 pb-5 space-y-1 max-h-[calc(100vh-64px)] overflow-y-auto">
+            {/* 1. Product Accordion */}
+            <div className="border-b border-[#F3F4F6] pb-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileSection((prev) => (prev === "product" ? null : "product"))
+                }
+                aria-expanded={mobileSection === "product"}
+                className="w-full flex items-center justify-between px-2 py-3 text-[15px] font-semibold text-[#141C2E] cursor-pointer"
+              >
+                <span>Product</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#6B7280] transition-transform duration-200 ${
+                    mobileSection === "product" ? "rotate-180 text-[#141C2E]" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                className={`grid transition-all duration-250 ease-out ${
+                  mobileSection === "product"
+                    ? "grid-rows-[1fr] opacity-100 pb-2"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden space-y-1">
+                  {MOBILE_PRODUCT_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[13.5px] font-semibold text-[#141C2E] truncate">
+                              {item.title}
+                            </div>
+                            <div className="text-[11.5px] text-[#6B7280] truncate">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-
-            <Link
-              href="/knowledge-base"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
-                  <Database className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">Agent Memory</div>
-                  <div className="text-[11.5px] text-zinc-500">Vector RAG grounded on websites, PDFs & docs</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-
-            <Link
-              href="/ai-playground"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 border border-violet-100">
-                  <Terminal className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">AI Playground</div>
-                  <div className="text-[11.5px] text-zinc-500">Prompt experimentation & conversation sandbox</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-          </div>
-
-          {/* Group 2: DEPLOY & OPTIMIZE */}
-          <div className="pt-2 border-t border-zinc-100 space-y-1">
-            <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-              <span>Deploy & Optimize</span>
-              <span className="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200/60 font-semibold">
-                Omnichannel
-              </span>
             </div>
 
-            <Link
-              href="/builder"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 border border-sky-100">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">Builder</div>
-                  <div className="text-[11.5px] text-zinc-500">Create, customize, and deploy AI agents</div>
+            {/* 2. Resources Accordion */}
+            <div className="border-b border-[#F3F4F6] pb-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileSection((prev) => (prev === "resources" ? null : "resources"))
+                }
+                aria-expanded={mobileSection === "resources"}
+                className="w-full flex items-center justify-between px-2 py-3 text-[15px] font-semibold text-[#141C2E] cursor-pointer"
+              >
+                <span>Resources</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#6B7280] transition-transform duration-200 ${
+                    mobileSection === "resources" ? "rotate-180 text-[#141C2E]" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                className={`grid transition-all duration-250 ease-out ${
+                  mobileSection === "resources"
+                    ? "grid-rows-[1fr] opacity-100 pb-2"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden space-y-1">
+                  {MOBILE_RESOURCES_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[13.5px] font-semibold text-[#141C2E] truncate">
+                              {item.title}
+                            </div>
+                            <div className="text-[11.5px] text-[#6B7280] truncate">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-
-            <Link
-              href="/inbox"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
-                  <UserCheck className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">Inbox</div>
-                  <div className="text-[11.5px] text-zinc-500">Shared team inbox for live and escalated chats</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-
-            <Link
-              href="/agent-analytics"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-zinc-800 hover:bg-zinc-50 active:bg-zinc-100 transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-100">
-                  <BarChart3 className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[13.5px] font-semibold text-zinc-900">Agent Analytics</div>
-                  <div className="text-[11.5px] text-zinc-500">Resolution rates, CSAT tracking & latency stats</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-zinc-400 shrink-0" />
-            </Link>
-          </div>
-
-          {/* Quick Showcase Callout Teaser in Mobile Menu */}
-          <div className="p-3 rounded-xl bg-gradient-to-r from-blue-50/70 to-indigo-50/70 border border-blue-100/80">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1">
-                <Zap className="w-3 h-3 text-blue-600" />
-                Interactive Showcase
-              </span>
-              <span className="text-[10px] font-medium text-blue-600">320ms avg latency</span>
             </div>
-            <p className="text-[12px] text-zinc-700 mt-1 font-medium">
-              Multi-model orchestration across Claude 3.7, GPT-4o & Gemini 2.0.
-            </p>
-          </div>
 
-          {/* General Navigation Links */}
-          <div className="pt-2 border-t border-zinc-100 space-y-1">
-            <Link
-              href="/pricing"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-800 hover:bg-zinc-50"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/solutions/use-cases"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-800 hover:bg-zinc-50"
-            >
-              Solutions &amp; Use Cases
-            </Link>
-            <Link
-              href="/docs"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-800 hover:bg-zinc-50"
-            >
-              Documentation
-            </Link>
-          </div>
+            {/* 3. Pricing Direct Link */}
+            <div className="border-b border-[#F3F4F6] pb-1">
+              <Link
+                href="/pricing"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between px-2 py-3 text-[15px] font-semibold text-[#141C2E] hover:bg-[#F9FAFB] transition-colors"
+              >
+                <span>Pricing</span>
+                <ArrowRight className="w-4 h-4 text-[#6B7280]" />
+              </Link>
+            </div>
 
-          {/* Action CTAs */}
-          <div className="pt-3 border-t border-zinc-100 flex flex-col gap-2">
-            <Link
-              href="https://app.yedii.com/signin"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 text-sm font-medium text-zinc-700 bg-zinc-100 hover:bg-zinc-200 rounded-[10px] transition-colors"
-            >
-              Log in
-            </Link>
-            <Link
-              href="https://app.yedii.com/signup"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 text-sm font-semibold text-white bg-[#111827] hover:bg-black rounded-[10px] transition-colors shadow-2xs"
-            >
-              Start Free Trial
-            </Link>
+            {/* 4. Solutions Accordion */}
+            <div className="border-b border-[#F3F4F6] pb-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileSection((prev) => (prev === "solutions" ? null : "solutions"))
+                }
+                aria-expanded={mobileSection === "solutions"}
+                className="w-full flex items-center justify-between px-2 py-3 text-[15px] font-semibold text-[#141C2E] cursor-pointer"
+              >
+                <span>Solutions</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#6B7280] transition-transform duration-200 ${
+                    mobileSection === "solutions" ? "rotate-180 text-[#141C2E]" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                className={`grid transition-all duration-250 ease-out ${
+                  mobileSection === "solutions"
+                    ? "grid-rows-[1fr] opacity-100 pb-2"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden space-y-1">
+                  {MOBILE_SOLUTIONS_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[13.5px] font-semibold text-[#141C2E] truncate">
+                              {item.title}
+                            </div>
+                            <div className="text-[11.5px] text-[#6B7280] truncate">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Action CTAs */}
+            <div className="pt-3 flex flex-col gap-2">
+              <Link
+                href="https://app.yedii.com/signin"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full text-center py-2.5 text-sm font-medium text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] hover:bg-[#EAEAEC] transition-colors"
+              >
+                Log in
+              </Link>
+              <Link
+                href="https://app.yedii.com/signup"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full text-center py-2.5 text-sm font-semibold text-white bg-[#141C2E] hover:bg-black transition-colors"
+              >
+                Sign up
+              </Link>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
