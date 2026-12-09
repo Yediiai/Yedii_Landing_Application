@@ -100,7 +100,7 @@ async function UseCaseContent({ params }: PageProps) {
               className="rounded-[14px] border border-[#EAEAEC] bg-white p-6 shadow-xs flex flex-col justify-between"
             >
               <div>
-                <div className="w-8 h-8 rounded-[8px] bg-red-50 text-red-600 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-[8px] bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center mb-3">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <h3 className="text-sm sm:text-base font-bold text-[#141C2E]">{ch.problem}</h3>
@@ -259,8 +259,8 @@ async function UseCaseContent({ params }: PageProps) {
               key={i}
               className="rounded-[14px] border border-[#EAEAEC] bg-white p-6 shadow-xs space-y-2"
             >
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
-                <ShieldAlert className="w-4 h-4 text-amber-600" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#141C2E]">
+                <ShieldAlert className="w-4 h-4 text-[#141C2E]" />
                 <span>Trigger Condition</span>
               </div>
               <div className="text-xs sm:text-[13px] font-medium text-[#141C2E]">

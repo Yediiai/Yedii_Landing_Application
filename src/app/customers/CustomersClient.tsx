@@ -150,7 +150,7 @@ export function CustomersClient() {
                   <span className="font-bold text-sm text-[#141C2E]">
                     {study.company}
                   </span>
-                  <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] px-2.5 py-0.5 rounded-full">
                     {study.tag}
                   </span>
                 </div>

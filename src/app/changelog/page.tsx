@@ -158,7 +158,7 @@ export default function ChangelogPage() {
                 {/* Release Card */}
                 <div className="flex-1 bg-white border border-[#141C2E]/10 rounded-2xl p-6 md:p-8 shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 text-[#141C2E] border border-[#E5E7EB]">
                       {rel.badge}
                     </span>
                     <span className="text-[11px] font-mono text-zinc-400">Production Build</span>
@@ -174,10 +174,10 @@ export default function ChangelogPage() {
                         <span
                           className={`uppercase text-[10px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5 ${
                             ch.type === "new"
-                              ? "bg-blue-50 text-blue-700 border border-blue-200"
+                              ? "bg-[#141C2E] text-white border border-[#141C2E]"
                               : ch.type === "improved"
-                              ? "bg-purple-50 text-purple-700 border border-purple-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
+                              ? "bg-zinc-100 text-[#141C2E] border border-[#E5E7EB]"
+                              : "bg-white text-[#565C66] border border-zinc-300"
                           }`}
                         >
                           {ch.type}

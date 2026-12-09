@@ -143,7 +143,7 @@ export default function BlogPage() {
 
           <div className="bg-white border border-[#141C2E]/10 rounded-2xl p-6 md:p-10 shadow-sm hover:border-[#141C2E]/30 transition-all group">
             <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 mb-4">
-              <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+              <span className="px-2.5 py-1 rounded-md bg-zinc-100 text-[#141C2E] font-medium border border-[#E5E7EB]">
                 {featuredPost.category}
               </span>
               <span className="flex items-center gap-1">

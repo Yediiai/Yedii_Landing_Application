@@ -106,7 +106,7 @@ async function IndustryContent({ params }: PageProps) {
               className="rounded-[14px] border border-[#EAEAEC] bg-white p-6 shadow-xs flex flex-col justify-between"
             >
               <div>
-                <div className="w-8 h-8 rounded-[8px] bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-[8px] bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center mb-3">
                   <AlertTriangle className="w-4 h-4" />
                 </div>
                 <h3 className="text-sm sm:text-base font-bold text-[#141C2E]">{ch.title}</h3>
@@ -212,7 +212,7 @@ async function IndustryContent({ params }: PageProps) {
                 key={i}
                 className="flex items-start gap-2.5 p-3 rounded-[10px] bg-[#F9FAFB] border border-[#EAEAEC] text-xs sm:text-[13px] text-[#374151]"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#141C2E] shrink-0 mt-0.5" />
                 <span>&ldquo;{inq}&rdquo;</span>
               </div>
             ))}

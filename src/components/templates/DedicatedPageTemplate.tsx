@@ -178,26 +178,26 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
                   className="bg-white rounded-[16px] border border-[#E8E9EC] p-6 shadow-2xs flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start gap-2.5 text-xs text-rose-700 bg-rose-50/80 p-3 rounded-[10px] border border-rose-100">
-                      <XCircle className="w-4 h-4 shrink-0 text-rose-600 mt-0.5" />
+                    <div className="flex items-start gap-2.5 text-xs text-[#565C66] bg-[#F4F5F7] p-3 rounded-[10px] border border-[#E5E7EB]">
+                      <XCircle className="w-4 h-4 shrink-0 text-[#565C66] mt-0.5" />
                       <div>
-                        <span className="font-semibold block text-rose-900">Traditional Bottleneck</span>
-                        <p className="mt-0.5 text-rose-700">{item.problem}</p>
+                        <span className="font-semibold block text-[#141C2E]">Traditional Bottleneck</span>
+                        <p className="mt-0.5 text-[#565C66]">{item.problem}</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2.5 text-xs text-emerald-800 bg-emerald-50/70 p-3 rounded-[10px] border border-emerald-100">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                    <div className="flex items-start gap-2.5 text-xs text-[#141C2E] bg-white p-3 rounded-[10px] border border-[#141C2E]">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-[#141C2E] mt-0.5" />
                       <div>
-                        <span className="font-semibold block text-emerald-950">The Yedii Solution</span>
-                        <p className="mt-0.5 text-emerald-800">{item.solution}</p>
+                        <span className="font-semibold block text-[#141C2E]">The Yedii Solution</span>
+                        <p className="mt-0.5 text-[#565C66]">{item.solution}</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="pt-3 border-t border-[#F1F2F4] text-[11px] font-semibold text-[#141C2E] flex items-center justify-between">
                     <span className="text-[#8A9099] uppercase tracking-wider font-medium">Business Impact</span>
-                    <span className="text-emerald-700">{item.benefit}</span>
+                    <span className="text-[#141C2E] font-semibold">{item.benefit}</span>
                   </div>
                 </div>
               ))}
@@ -241,7 +241,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-[11px] font-semibold text-emerald-700">
+                      <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-[11px] font-semibold text-[#141C2E]">
                         {feat.value}
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
                       {st.step}
                     </span>
                     {st.badge && (
-                      <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-semibold text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] px-2 py-0.5 rounded-full">
                         {st.badge}
                       </span>
                     )}
@@ -328,8 +328,8 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-xs font-semibold text-[#141C2E] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#141C2E] shrink-0" />
                     <span>{uc.outcome}</span>
                   </div>
                 </div>

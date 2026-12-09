@@ -101,7 +101,7 @@ export default function CareersPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
+                    <span className="text-xs font-semibold text-[#141C2E] bg-zinc-100 px-2.5 py-0.5 rounded border border-[#E5E7EB]">
                       {role.team}
                     </span>
                     <span className="text-xs text-zinc-500">• {role.location}</span>

@@ -136,8 +136,8 @@ export default function HelpCenterPage() {
               Yedii Help Center & Support
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#141C2E]">
+              <span className="w-2 h-2 rounded-full bg-[#141C2E] animate-pulse" />
               All Systems Operational (99.99%)
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function HelpCenterPage() {
             {topFaqs.map((faq, idx) => (
               <div key={idx} className="bg-white border border-[#141C2E]/10 rounded-xl p-5 shadow-sm">
                 <h3 className="font-bold text-sm text-[#141C2E] mb-2 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#141C2E] flex-shrink-0" />
                   {faq.q}
                 </h3>
                 <p className="text-xs text-[#141C2E]/70 leading-relaxed pl-6">{faq.a}</p>
