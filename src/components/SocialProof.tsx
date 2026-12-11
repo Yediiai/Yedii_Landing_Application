@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 export function SocialProof() {
@@ -106,9 +104,6 @@ export function SocialProof() {
     }
   ];
 
-  // Duplicated for perfectly smooth, continuous 360-degree marquee loop
-  const marqueeItems = [...brandLogos, ...brandLogos];
-
   return (
     <section className="py-8 md:py-10 my-2 border-y border-zinc-200/60 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -124,11 +119,11 @@ export function SocialProof() {
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-24 sm:w-44 bg-gradient-to-r from-[#f7f7f5] to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 sm:w-44 bg-gradient-to-l from-[#f7f7f5] to-transparent" />
 
-        {/* Marquee Track */}
+        {/* Marquee Track (single DOM copy, looped via CSS) */}
         <div className="animate-marquee flex items-center gap-10 sm:gap-16">
-          {marqueeItems.map((brand, idx) => (
+          {brandLogos.map((brand) => (
             <div
-              key={`${brand.name}-${idx}`}
+              key={brand.name}
               className="flex items-center gap-3 shrink-0 group cursor-pointer text-[#374151] hover:text-[#111827] transition-all px-2"
               title={brand.name}
             >

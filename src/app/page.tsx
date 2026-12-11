@@ -32,13 +32,15 @@ export const metadata: Metadata = {
   },
 };
 import { Hero } from "@/components/Hero";
-import { InteractivePlayground } from "@/components/InteractivePlayground";
+import { LazyInteractivePlayground } from "@/components/LazyInteractivePlayground";
 import { SocialProof } from "@/components/SocialProof";
-import { EmbeddingModels } from "@/components/EmbeddingModels";
+import {
+  LazyEmbeddingModels,
+  LazyPricingSection,
+  LazyFaqSection,
+} from "@/components/LazyBelowFoldSections";
 import { WhyChooseYediiSection } from "@/components/WhyChooseYediiSection";
 import { Testimonials } from "@/components/Testimonials";
-import { PricingSection } from "@/components/PricingSection";
-import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -52,13 +54,13 @@ export default function Home() {
         <Hero />
 
         {/* ElevenLabs + Peec AI Live Interactive Agent Playground */}
-        <InteractivePlayground />
+        <LazyInteractivePlayground />
 
         {/* Social Proof Marquee & Platform Statistics */}
         <SocialProof />
 
         {/* Interactive Embedding Models Comparison */}
-        <EmbeddingModels />
+        <LazyEmbeddingModels />
 
         {/* Why Teams Choose Yedii (6 Core Differentiator Cards) */}
         <WhyChooseYediiSection />
@@ -67,10 +69,10 @@ export default function Home() {
         <Testimonials />
 
         {/* Transparent Pricing Calculator */}
-        <PricingSection />
+        <LazyPricingSection />
 
         {/* Frequently Asked Questions */}
-        <FaqSection />
+        <LazyFaqSection />
       </main>
 
       <Footer />

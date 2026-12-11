@@ -126,7 +126,13 @@ export function FlowBackground({
     };
 
     const rebuildCaches = () => {
-      // Cache static background + grid once per resize
+      if (lineCount <= 0) {
+        staticCanvas = null;
+        lineGradients = [];
+        return;
+      }
+
+      // Cache static background + grid once per resize when animating flow lines
       staticCanvas = document.createElement("canvas");
       staticCanvas.width = canvas.width;
       staticCanvas.height = canvas.height;
@@ -237,6 +243,13 @@ export function FlowBackground({
     const draw = (t: number) => {
       if (width <= 0 || height <= 0) return;
 
+      if (lineCount <= 0) {
+        ctx.fillStyle = backgroundColor;
+        ctx.fillRect(0, 0, width, height);
+        drawGrid(ctx);
+        return;
+      }
+
       if (staticCanvas && staticCanvas.width > 0 && staticCanvas.height > 0) {
         ctx.drawImage(staticCanvas, 0, 0, width, height);
       } else {
@@ -244,9 +257,7 @@ export function FlowBackground({
         ctx.fillRect(0, 0, width, height);
       }
 
-      if (lineCount > 0) {
-        drawFlowLines(t);
-      }
+      drawFlowLines(t);
     };
 
     // Animation frame tick
@@ -307,10 +318,15 @@ export function FlowBackground({
     document.addEventListener("visibilitychange", handleVisibilityChange);
     mediaQuery.addEventListener("change", handleMotionChange);
 
-    resize();
-    startAnimation();
+    const initId = requestAnimationFrame(() => {
+      resize();
+      if (lineCount > 0) {
+        startAnimation();
+      }
+    });
 
     return () => {
+      cancelAnimationFrame(initId);
       stopAnimation();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);

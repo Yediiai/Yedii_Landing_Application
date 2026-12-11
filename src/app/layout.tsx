@@ -6,7 +6,7 @@ import "./globals.css";
 import { FlowBackground } from "@/components/FlowBackground";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CookieConsentManager } from "@/components/legal/CookieConsentManager";
+import { LazyCookieConsentManager } from "@/components/legal/LazyCookieConsentManager";
 import {
   SITE_URL,
   SITE_NAME,
@@ -19,14 +19,17 @@ import {
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -138,13 +141,14 @@ export default function RootLayout({
             {children}
           </div>
           <Suspense fallback={null}>
-            <CookieConsentManager />
+            <LazyCookieConsentManager />
           </Suspense>
         </SmoothScrollProvider>
         {process.env.NEXT_PUBLIC_WIDGET_KEY && (
           <Script
             src="https://cdn.yedii.com/dev/widget.js"
             data-key={process.env.NEXT_PUBLIC_WIDGET_KEY}
+            strategy="lazyOnload"
           />
         )}
       </body>

@@ -4,9 +4,13 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   experimental: {
     cpus: 4,
     agentUpgrade: "security",
+    optimizePackageImports: ["lucide-react"],
   },
 
   async redirects() {
@@ -69,6 +73,19 @@ const nextConfig: NextConfig = {
           {
             key: "Expires",
             value: "0",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

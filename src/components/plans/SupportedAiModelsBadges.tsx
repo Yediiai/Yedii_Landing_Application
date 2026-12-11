@@ -37,12 +37,12 @@ export function SupportedAiModelsBadges() {
           className="w-[20px] h-[20px] rounded-full bg-[#FBF0EA] border-[1.5px] border-white shadow-xs overflow-hidden flex items-center justify-center hover:scale-125 hover:z-10 transition-transform cursor-pointer shrink-0"
         >
           <Image
-            src="/images/providers/claude.png"
+            src="/images/providers/claude.svg"
             alt="Claude"
             width={18}
             height={18}
+            loading="lazy"
             className="w-full h-full object-contain rounded-full"
-            unoptimized
           />
         </div>
 
@@ -52,12 +52,12 @@ export function SupportedAiModelsBadges() {
           className="w-[20px] h-[20px] rounded-full bg-white border-[1.5px] border-white shadow-xs overflow-hidden flex items-center justify-center hover:scale-125 hover:z-10 transition-transform cursor-pointer shrink-0"
         >
           <Image
-            src="/images/providers/gemini.png"
+            src="/images/providers/gemini.svg"
             alt="Gemini"
             width={18}
             height={18}
+            loading="lazy"
             className="w-full h-full object-contain"
-            unoptimized
           />
         </div>
 
@@ -67,12 +67,12 @@ export function SupportedAiModelsBadges() {
           className="w-[20px] h-[20px] rounded-full bg-[#EEF4FF] border-[1.5px] border-white shadow-xs overflow-hidden flex items-center justify-center hover:scale-125 hover:z-10 transition-transform cursor-pointer shrink-0"
         >
           <Image
-            src="/images/providers/deepseek.png"
+            src="/images/providers/deepseek.svg"
             alt="DeepSeek"
             width={18}
             height={18}
+            loading="lazy"
             className="w-full h-full object-contain rounded-full"
-            unoptimized
           />
         </div>
 

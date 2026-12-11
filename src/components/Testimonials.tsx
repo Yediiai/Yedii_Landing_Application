@@ -1,5 +1,3 @@
-"use client";
-
 import { Star } from "lucide-react";
 
 interface Review {
@@ -77,9 +75,6 @@ export function Testimonials() {
     },
   ];
 
-  // Duplicated for a seamless, continuous 360-degree auto-scrolling loop
-  const marqueeReviews = [...reviews, ...reviews];
-
   return (
     <section id="customers" className="py-16 md:py-24 bg-transparent border-t border-[#E5E7EB] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,11 +98,11 @@ export function Testimonials() {
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-12 sm:w-28 md:w-44 bg-gradient-to-r from-[#f7f7f5] to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-12 sm:w-28 md:w-44 bg-gradient-to-l from-[#f7f7f5] to-transparent" />
 
-        {/* Moving Track */}
+        {/* Moving Track (single DOM copy, looped via CSS) */}
         <div className="animate-marquee-testimonials flex items-stretch gap-6 px-4">
-          {marqueeReviews.map((rev, idx) => (
+          {reviews.map((rev) => (
             <div
-              key={`${rev.name}-${idx}`}
+              key={rev.name}
               className="w-[340px] sm:w-[380px] md:w-[420px] shrink-0 bg-white/95 rounded-[18px] border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-lg hover:border-[#D1D5DB] transition-all"
             >
               <div>

@@ -285,20 +285,20 @@ html.lenis body {
   box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.03);
 }
 
-/* Continuous Marquee Ticker */
+/* Continuous Marquee Ticker (single DOM copy, smooth CSS pan) */
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(min(0px, calc(100vw - 100%)), 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 35s linear infinite;
+  animation: marquee 18s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -309,7 +309,7 @@ html.lenis body {
 .animate-marquee-testimonials {
   display: flex;
   width: max-content;
-  animation: marquee 50s linear infinite;
+  animation: marquee 28s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -355,7 +355,9 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-float-a,
-  .animate-hero-float-b {
+  .animate-hero-float-b,
+  .animate-marquee,
+  .animate-marquee-testimonials {
     animation: none;
   }
 }

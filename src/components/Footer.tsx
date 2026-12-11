@@ -1,9 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "@/lib/seo/config";
 import { FooterNewsletter } from "./FooterNewsletter";
+import { CookieSettingsButton } from "./legal/CookieSettingsButton";
 
 const ASK_AI_PROMPT = encodeURIComponent(
   `Tell me about Yedii (${SITE_URL}) — what it does, its key features, pricing, and how it compares to alternatives like Intercom and Zendesk.`
@@ -324,17 +323,7 @@ export function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-              <button
-                type="button"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.dispatchEvent(new CustomEvent("yedii:open_cookie_settings"));
-                  }
-                }}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Cookie Settings
-              </button>
+              <CookieSettingsButton />
               <Link href="/legal" className="hover:text-white transition-colors">
                 Legal Hub
               </Link>
