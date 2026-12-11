@@ -34,6 +34,7 @@ export const metadata: Metadata = {
 import { Hero } from "@/components/Hero";
 import { LazyInteractivePlayground } from "@/components/LazyInteractivePlayground";
 import { SocialProof } from "@/components/SocialProof";
+import { TrustedOrganizations } from "@/components/TrustedOrganizations";
 import {
   LazyEmbeddingModels,
   LazyPricingSection,
@@ -58,6 +59,9 @@ export default function Home() {
 
         {/* Social Proof Marquee & Platform Statistics */}
         <SocialProof />
+
+        {/* Trusted Organizations 3x3 Grid */}
+        <TrustedOrganizations />
 
         {/* Interactive Embedding Models Comparison */}
         <LazyEmbeddingModels />
