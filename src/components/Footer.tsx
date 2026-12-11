@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "@/lib/seo/config";
@@ -63,26 +62,11 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid: Left Brand Block & Right 1-Row Multi-Column Links */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12">
-          {/* Left Column: Brand & Tagline */}
-          <div className="lg:col-span-3 xl:col-span-2 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <Image
-                src="/images/Yedii-white.svg"
-                alt="Yedii Logo"
-                width={26}
-                height={26}
-                className="h-6.5 w-6.5 object-contain transition-transform group-hover:scale-105"
-              />
-              <span className="font-bold text-[22px] tracking-tight text-white group-hover:text-zinc-200 transition-colors">
-                Yedii
-              </span>
-            </Link>
-
-            <div className="pt-2">
-              <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight leading-[1.25]">
-                Beyond chatbots. Into intelligent support.
-              </h3>
-            </div>
+          {/* Left Column: Tagline */}
+          <div className="lg:col-span-3 xl:col-span-2">
+            <h3 className="text-[20px] sm:text-[22px] font-bold text-white tracking-tight leading-[1.25]">
+              Beyond chatbots. Into intelligent support.
+            </h3>
           </div>
 
           {/* Right Columns: All in 1 Row */}

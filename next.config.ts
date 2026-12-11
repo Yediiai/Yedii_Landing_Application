@@ -53,9 +53,10 @@ const nextConfig: NextConfig = {
     return [
       {
         // Prevent HTML pages from being cached by CDN/browser.
+        // Exclude /_next/* so Next.js manages static/internal asset caching natively.
         // This ensures users always get fresh HTML with current chunk hashes
         // after a new deployment, preventing "Failed to load chunk" errors.
-        source: "/:path*",
+        source: "/((?!_next/).*)",
         headers: [
           {
             key: "Cache-Control",
@@ -84,10 +85,6 @@ const nextConfig: NextConfig = {
             key: "Access-Control-Allow-Methods",
             value: "GET, HEAD, OPTIONS",
           },
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
         ],
       },
       {
@@ -98,10 +95,6 @@ const nextConfig: NextConfig = {
           {
             key: "Access-Control-Allow-Origin",
             value: "*",
-          },
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
           },
         ],
       },
