@@ -8,7 +8,7 @@ export function Hero() {
     `${process.env.NEXT_PUBLIC_APP_BASE_URL || "https://app.yedii.com"}/signup`;
 
   return (
-    <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden bg-transparent">
+    <section className="relative pt-20 pb-10 md:pt-20 md:pb-14 overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Side: Hero Headline, Subtitle, CTA & Trust Badges */}

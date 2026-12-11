@@ -76,7 +76,7 @@ export function Testimonials() {
   ];
 
   return (
-    <section id="customers" className="py-16 md:py-24 bg-transparent border-t border-[#E5E7EB] overflow-hidden">
+    <section id="customers" className="pt-10 pb-14 md:pt-12 md:pb-20 bg-transparent border-t border-[#E5E7EB] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
