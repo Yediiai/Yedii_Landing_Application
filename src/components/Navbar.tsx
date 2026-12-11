@@ -389,7 +389,7 @@ export function Navbar() {
               href="https://app.yedii.com/signup"
               className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#111827] hover:bg-black rounded-[8px] transition-colors shadow-2xs"
             >
-              Sign up
+              Start for free
             </Link>
           </div>
 
@@ -613,7 +613,7 @@ export function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full text-center py-2.5 text-sm font-semibold text-white bg-[#141C2E] hover:bg-black transition-colors"
               >
-                Sign up
+                Start for free
               </Link>
             </div>
           </div>

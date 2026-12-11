@@ -298,7 +298,7 @@ function EmbeddingModelRow({ model }: { model: EmbeddingCatalogItem }) {
                 {model.name}
               </span>
               {model.isRecommended && (
-                <span className="inline-flex items-center rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-medium text-[#111827]">
+                <span className="inline-flex items-center bg-transparent px-1 py-0.5 text-[11px] font-medium text-[#111827]">
                   Recommended
                 </span>
               )}

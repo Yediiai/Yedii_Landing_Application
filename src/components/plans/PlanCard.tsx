@@ -59,7 +59,7 @@ export function PlanCard({
             {plan.name}
           </h3>
           {plan.isRecommended && (
-            <span className="h-[21px] px-2 rounded-[6px] bg-[#F4F5F7] border border-[#E0E2E6] text-[11px] font-semibold text-[#141C2E] flex items-center leading-none">
+            <span className="h-[21px] px-1 bg-transparent text-[11px] font-semibold text-[#141C2E] flex items-center leading-none">
               Recommended
             </span>
           )}
