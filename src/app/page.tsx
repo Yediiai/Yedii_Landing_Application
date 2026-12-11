@@ -33,7 +33,6 @@ export const metadata: Metadata = {
 };
 import { Hero } from "@/components/Hero";
 import { LazyInteractivePlayground } from "@/components/LazyInteractivePlayground";
-import { SocialProof } from "@/components/SocialProof";
 import { TrustedOrganizations } from "@/components/TrustedOrganizations";
 import {
   LazyEmbeddingModels,
@@ -56,9 +55,6 @@ export default function Home() {
 
         {/* ElevenLabs + Peec AI Live Interactive Agent Playground */}
         <LazyInteractivePlayground />
-
-        {/* Social Proof Marquee & Platform Statistics */}
-        <SocialProof />
 
         {/* Trusted Organizations 3x3 Grid */}
         <TrustedOrganizations />
