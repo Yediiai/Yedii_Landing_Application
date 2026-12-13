@@ -14,8 +14,6 @@ import {
   SlidersHorizontal,
   Inbox,
   BarChart3,
-  BookOpen,
-  FileCode,
   FileText,
   LifeBuoy,
   History,
@@ -41,8 +39,6 @@ const MOBILE_PRODUCT_ITEMS = [
 ];
 
 const MOBILE_RESOURCES_ITEMS = [
-  { href: "/docs/product", title: "Documentation", desc: "Platform guides & SDK setup", icon: BookOpen },
-  { href: "/docs/developer/api-reference", title: "API Reference", desc: "REST, WebSocket & MCP", icon: FileCode },
   { href: "/blog", title: "Blog", desc: "AI research & articles", icon: FileText },
   { href: "/help-center", title: "Help Center", desc: "Customer support & FAQs", icon: LifeBuoy },
   { href: "/changelog", title: "Changelog", desc: "New features & releases", icon: History },
@@ -243,42 +239,6 @@ export function Navbar() {
                   className="absolute top-full left-0 pt-2.5 w-[300px] animate-in fade-in slide-in-from-top-1 duration-150"
                 >
                   <div className="rounded-none p-2.5 bg-white border border-[#E5E7EB] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.04)] space-y-1">
-                    <Link
-                      href="/docs/product"
-                      onClick={() => setResourcesOpen(false)}
-                      className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
-                    >
-                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
-                        <BookOpen className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
-                          Documentation
-                        </div>
-                        <div className="text-[11.5px] text-[#6B7280]">
-                          Platform guides and SDK setup
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/docs/developer/api-reference"
-                      onClick={() => setResourcesOpen(false)}
-                      className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
-                    >
-                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
-                        <FileCode className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
-                          API Reference
-                        </div>
-                        <div className="text-[11.5px] text-[#6B7280]">
-                          REST, WebSocket & MCP endpoints
-                        </div>
-                      </div>
-                    </Link>
-
                     <Link
                       href="/blog"
                       onClick={() => setResourcesOpen(false)}
