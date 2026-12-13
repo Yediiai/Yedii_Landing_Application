@@ -89,7 +89,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link href="/our-team" className="hover:text-white transition-colors">
-                      Our Team
+                      Teams
                     </Link>
                   </li>
                 </ul>
