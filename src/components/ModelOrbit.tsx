@@ -16,19 +16,19 @@ interface PillConfig {
 
 interface RingConfig {
   readonly id: number;
-  readonly radius: number;   // % of smaller container side (cqmin)
+  readonly radius: number;   // % of container width (cqw)
   readonly duration: number; // seconds for one full 360deg rotation
   readonly offset: number;   // initial angle offset in degrees
   readonly pills: readonly PillConfig[];
 }
 
 const RINGS: readonly RingConfig[] = [
-  // Inner ring: 2 pills (OpenAI, Claude 3.5), radius 17%, duration 38s, offset 0deg
+  // Inner ring: 2 pills (OpenAI, Claude 3.5), radius 15.5%, duration 56s, offset 15deg
   {
     id: 0,
-    radius: 17,
-    duration: 38,
-    offset: 0,
+    radius: 15.5,
+    duration: 56,
+    offset: 15,
     pills: [
       {
         name: "OpenAI",
@@ -50,12 +50,12 @@ const RINGS: readonly RingConfig[] = [
       },
     ],
   },
-  // Middle ring: 3 pills (Mistral, Gemini 1.5, Grok), radius 28%, duration 56s, offset 40deg
+  // Middle ring: 2 pills (Mistral, Grok), radius 27.5%, duration 56s, offset 105deg
   {
     id: 1,
-    radius: 28,
+    radius: 27.5,
     duration: 56,
-    offset: 40,
+    offset: 105,
     pills: [
       {
         name: "Mistral",
@@ -63,15 +63,6 @@ const RINGS: readonly RingConfig[] = [
         icon: (
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M0 2h4v4H0zm0 8h4v4H0zm0 8h4v4H0zm4-12h4v4H4zm8 0h4v4h-4zm4-4h4v4h-4zm0 8h4v4h-4zm0 8h4v4h-4zM8 2h4v4H8zm0 16h4v4H8z"/>
-          </svg>
-        ),
-      },
-      {
-        name: "Gemini 1.5",
-        color: "#1a73e8",
-        icon: (
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 24A14.304 14.304 0 0 0 0 12 14.304 14.304 0 0 0 12 0a14.305 14.305 0 0 0 12 12 14.305 14.305 0 0 0-12 12"/>
           </svg>
         ),
       },
@@ -86,12 +77,12 @@ const RINGS: readonly RingConfig[] = [
       },
     ],
   },
-  // Outer ring: 3 pills (DeepSeek, Llama 3.3, Cohere), radius 38%, duration 80s, offset 80deg
+  // Outer ring: 4 pills (DeepSeek, Gemini 1.5, Llama 3.3, Cohere), radius 38.5%, duration 56s, offset 60deg
   {
     id: 2,
-    radius: 38,
-    duration: 80,
-    offset: 80,
+    radius: 38.5,
+    duration: 56,
+    offset: 60,
     pills: [
       {
         name: "DeepSeek",
@@ -99,6 +90,15 @@ const RINGS: readonly RingConfig[] = [
         icon: (
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.748 15.573c-.165-.25-.48-.34-.748-.216a7.87 7.87 0 0 1-.79.33c1.088-1.862 1.213-4.065.054-6.138-1.082-1.933-2.817-3.148-4.797-3.396C15.726 3.68 13.19 2.07 10.317 2.07c-2.3 0-4.371 1.015-5.845 2.646-1.012-.243-2.085-.19-3.1.21-1.117.44-1.969 1.24-2.42 2.253a5.14 5.14 0 0 0 .235 4.666c-.165.25-.308.515-.43.794a5.14 5.14 0 0 0 .235 4.666c.47 1.044 1.364 1.853 2.52 2.277.845.31 1.73.371 2.59.19a6.21 6.21 0 0 0 5.215 2.86c1.74 0 3.33-.656 4.544-1.734 1.025.14 2.077.028 3.057-.336 1.117-.44 1.969-1.24 2.42-2.253a5.14 5.14 0 0 0-.59-5.036zM10.317 3.57c2.395 0 4.527 1.33 5.709 3.337H7.03c-.38 0-.75.062-1.1.17A7.09 7.09 0 0 1 10.317 3.57z"/>
+          </svg>
+        ),
+      },
+      {
+        name: "Gemini 1.5",
+        color: "#1a73e8",
+        icon: (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 24A14.304 14.304 0 0 0 0 12 14.304 14.304 0 0 0 12 0a14.305 14.305 0 0 0 12 12 14.305 14.305 0 0 0-12 12"/>
           </svg>
         ),
       },
@@ -128,23 +128,24 @@ const RINGS: readonly RingConfig[] = [
 // CSS — Light only, transform-only animations, container-query sizing
 // ─────────────────────────────────────────────────────────────────────────────
 const CSS = `
-/* ── Wrapper: fully transparent, no border, no overflow clipping ──── */
+/* ── Wrapper: responsive 1:1 square, inline-size container query ───── */
 .mo-root {
-  container-type: size;
+  container-type: inline-size;
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: min(100%, 520px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
   background: transparent;
   font-family: var(--font-sans, Inter, -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
-/* ── Center hub: 12px dark dot (#111827) in the exact center ─────── */
+/* ── Center hub: scaled dark dot (#111827) in the exact center ────── */
 .mo-hub {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
+  width: clamp(8px, 2.3cqw, 12px);
+  height: clamp(8px, 2.3cqw, 12px);
   border-radius: 50%;
   background: #111827;
   transform: translate(-50%, -50%);
@@ -157,8 +158,8 @@ const CSS = `
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
+  width: clamp(8px, 2.3cqw, 12px);
+  height: clamp(8px, 2.3cqw, 12px);
   border-radius: 50%;
   border: 1px solid rgba(17, 24, 39, 0.25);
   pointer-events: none;
@@ -244,13 +245,14 @@ const CSS = `
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px 7px 10px;
+  gap: clamp(4px, 1.2cqw, 7px);
+  padding: clamp(4px, 1.3cqw, 7px) clamp(8px, 2.5cqw, 14px) clamp(4px, 1.3cqw, 7px) clamp(6px, 1.9cqw, 10px);
   border-radius: 9999px;
   background: #ffffff;
   border: 1px solid rgba(17, 24, 39, 0.14);
   box-shadow: 0 6px 18px rgba(17, 24, 39, 0.12);
-  font-size: 13px;
+  font-size: clamp(10px, 2.4cqw, 13px);
+  line-height: 1.2;
   font-weight: 500;
   color: #111827;
   white-space: nowrap;
@@ -270,8 +272,8 @@ const CSS = `
 }
 
 .mo-pill-icon {
-  width: 15px;
-  height: 15px;
+  width: clamp(11px, 2.8cqw, 15px);
+  height: clamp(11px, 2.8cqw, 15px);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -279,8 +281,8 @@ const CSS = `
 }
 
 .mo-pill-icon svg {
-  width: 15px;
-  height: 15px;
+  width: clamp(11px, 2.8cqw, 15px);
+  height: clamp(11px, 2.8cqw, 15px);
   display: block;
 }
 
@@ -320,7 +322,7 @@ export function ModelOrbit() {
         {/* Orbit rings */}
         {RINGS.map((ring) => {
           const count = ring.pills.length;
-          const trackDiameter = `${ring.radius * 2}cqmin`;
+          const trackDiameter = `${ring.radius * 2}cqw`;
 
           return (
             <div key={ring.id}>
@@ -344,7 +346,7 @@ export function ModelOrbit() {
                       key={pill.name}
                       className="mo-arm"
                       style={{
-                        transform: `rotate(${angle}deg) translateX(${ring.radius}cqmin)`,
+                        transform: `rotate(${angle}deg) translateX(${ring.radius}cqw)`,
                       }}
                     >
                       {/* 3. Unrotate wrapper: rotate(-angle) */}
