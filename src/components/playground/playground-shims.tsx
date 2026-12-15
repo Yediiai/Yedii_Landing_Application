@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { MODEL_CATALOG } from "@/components/plans/modelCatalog";
 
 export interface RunTraceStep {
@@ -121,17 +121,20 @@ export function useVoiceInput({
 }) {
   const [isListening, setIsListening] = useState(false);
 
-  const toggle = () => {
+  const toggle = useCallback(() => {
     setIsListening((prev) => !prev);
-  };
+  }, []);
 
-  const stop = () => {
+  const stop = useCallback(() => {
     setIsListening(false);
-  };
+  }, []);
 
-  const onManualInputChange = (val: string) => {
-    onChange(val);
-  };
+  const onManualInputChange = useCallback(
+    (val: string) => {
+      onChange(val);
+    },
+    [onChange]
+  );
 
   return {
     isListening,
