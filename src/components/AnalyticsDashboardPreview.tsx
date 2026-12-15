@@ -23,7 +23,7 @@ export function AnalyticsDashboardPreview() {
   const [selectedAgent, setSelectedAgent] = useState("All agents");
   const [isAgentDropdownOpen, setIsAgentDropdownOpen] = useState(false);
 
-  const agentsList = ["All agents", "Nidan AI Agent", "Aura Support Bot", "Nexus SDR Agent"];
+  const agentsList = ["All agents", "Yedii Support Agent", "Yedii Onboarding Bot", "Yedii Sales Agent"];
 
   // Recharts smooth conversation data
   const conversationData = [

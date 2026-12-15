@@ -104,8 +104,8 @@ export function BuilderPreview({
   };
 
   // Dynamic Card Dimensions
-  const [cardWidth, setCardWidth] = useState(480);
-  const [cardHeight, setCardHeight] = useState(560);
+  const [cardWidth, setCardWidth] = useState(440);
+  const [cardHeight, setCardHeight] = useState(500);
   const [isResizing, setIsResizing] = useState(false);
   const [activeHandle, setActiveHandle] = useState<
     "left" | "right" | "bottom" | "corner" | null

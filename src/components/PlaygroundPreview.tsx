@@ -35,24 +35,22 @@ export function PlaygroundPreview() {
     {
       id: "msg-1",
       sender: "user",
-      text: "How do I use the Nidan AI face scan?",
+      text: "How do I train a Yedii AI agent on my website?",
     },
     {
       id: "msg-2",
       sender: "agent",
       searchesCount: 2,
-      thinkingSeconds: 6,
-      text: `Here's how to get started with the Nidan AI face scan — it takes just a few simple steps:
+      thinkingSeconds: 4,
+      text: `Here's how to launch your Yedii AI support agent in just a few steps:
 
-Step 1 – Sign Up
-• Register to receive your unique username and password in your email inbox.
-• Use these to log in securely to the web or mobile app and begin.
+Step 1 – Connect Your Knowledge Sources
+• Paste your website URL or sitemap to crawl pages automatically.
+• Upload PDFs, help articles, or Notion docs into Agent Memory.
 
-Step 2 – Face Scan
-• Create your profile with basic details like age, height, and weight.
-• Remove spectacles or accessories such as caps before scanning.
-• Make sure you have ambient light and preferably a plain background.
-• Follow the on-screen instructions and stay still for about 60 seconds (1 minute).`,
+Step 2 – Test & Deploy
+• Verify grounded answers and citations inside the AI Playground.
+• Customize your widget theme in Builder and embed it with one script tag.`,
     },
   ]);
 
@@ -283,7 +281,7 @@ Step 2 – Face Scan
           <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
             <span className="text-[11px] text-[#8A9099] font-medium mr-1">Suggested:</span>
             {[
-              "How do I use the Nidan AI face scan?",
+              "How do I train a Yedii AI agent on my website?",
               "Can I connect Yedii to WhatsApp & Slack?",
               "What is your enterprise security policy?",
             ].map((p) => (
