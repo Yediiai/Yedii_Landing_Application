@@ -13,15 +13,15 @@ const SHOWCASE_DEFAULT_CONFIG: BuilderConfig = {
   greeting:
     "Hi there! 👋\nI'm here to help you with any questions or issues. Whether you need assistance, have a question about a product, or just want to learn more, I'm happy to help.",
   quickQuestions: [
-    "What is the Nidan AI-Powered Face Scan?",
-    "How does Nidan use face scans to revolutionize triage?",
-    "Where can I learn more about Nidan?",
+    "How do I train a Yedii AI agent on my docs?",
+    "Which AI models does Yedii support?",
+    "How does Yedii handle human escalation?",
   ],
   header: {
     ...DEFAULT_BUILDER_CONFIG.header,
-    title: "https://nidan.ai/",
+    title: "https://yedii.com/",
   },
-  navbarTitle: "https://nidan.ai/",
+  navbarTitle: "https://yedii.com/",
 };
 
 export function ProductBuilderShowcase() {
@@ -75,7 +75,7 @@ export function ProductBuilderShowcase() {
   };
 
   return (
-    <div className="product-showcase-scope w-full rounded-2xl border border-[#EAEAEC] bg-white shadow-sm overflow-hidden text-[#17181C] flex flex-col">
+    <div className="w-full rounded-none border border-[#EAEAEC] bg-white shadow-sm overflow-hidden text-[#17181C] flex flex-col">
       {/* Top Builder Header Bar */}
       <div className="bg-white border-b border-[#EAEAEC] px-5 py-3 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5">
@@ -90,7 +90,7 @@ export function ProductBuilderShowcase() {
             <button
               type="button"
               onClick={handleDiscard}
-              className="h-[30px] px-3 rounded-lg border border-[#E4E5E8] bg-white hover:bg-[#F9FAFB] text-xs font-medium text-[#565C66] cursor-pointer"
+              className="h-[30px] px-3 rounded-none border border-[#E4E5E8] bg-white hover:bg-[#F9FAFB] text-xs font-medium text-[#565C66] cursor-pointer"
             >
               Discard
             </button>
@@ -98,7 +98,7 @@ export function ProductBuilderShowcase() {
           <button
             type="button"
             onClick={handleSave}
-            className="h-[30px] px-3.5 rounded-lg bg-[#141C2E] hover:bg-black text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
+            className="h-[30px] px-3.5 rounded-none bg-[#141C2E] hover:bg-black text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5"
           >
             <Check className="w-3.5 h-3.5" />
             <span>{savedNotice ? "Saved" : "Save"}</span>
@@ -107,17 +107,17 @@ export function ProductBuilderShowcase() {
       </div>
 
       {/* Main Split: Real Yedii BuilderPreview + Real BuilderSidebar */}
-      <div className="flex flex-col lg:flex-row h-[680px] lg:h-[740px] overflow-hidden bg-[#F9FAFB] relative">
+      <div className="builder-preview-scope flex flex-col lg:flex-row h-[600px] lg:h-[630px] overflow-hidden bg-[#F9FAFB] relative">
         <BuilderPreview
           config={config}
-          agentName="Nidan AI"
+          agentName="Yedii AI"
         />
 
         <BuilderSidebar
           config={config}
           onChange={handleChange}
           onReset={handleReset}
-          agentName="Nidan AI"
+          agentName="Yedii AI"
           hasUnsavedChanges={hasUnsavedChanges}
           isSaving={false}
           onSave={handleSave}

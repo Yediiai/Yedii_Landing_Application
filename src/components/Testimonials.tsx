@@ -81,7 +81,7 @@ export function Testimonials() {
         {/* Section Header */}
         <div className="mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#111827] leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
               What our customers say?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#6B7280] max-w-2xl leading-relaxed">

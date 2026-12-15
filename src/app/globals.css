@@ -24,19 +24,19 @@
 /* SQUARE BOX ARCHITECTURE: All cards, boxes, containers,   */
 /* buttons & inputs have sharp square corners across site   */
 /* ======================================================== */
-[class*="rounded"]:not([class*="rounded-full"]):not(.keep-round),
-button[class*="rounded"],
-a[class*="rounded"],
-input[class*="rounded"],
-textarea[class*="rounded"],
-select[class*="rounded"],
-.rounded,
-.rounded-sm,
-.rounded-md,
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl,
-.rounded-3xl {
+[class*="rounded"]:not([class*="rounded-full"]):not(.keep-round):not(.builder-preview-scope):not(.builder-preview-scope *),
+button[class*="rounded"]:not(.builder-preview-scope *),
+a[class*="rounded"]:not(.builder-preview-scope *),
+input[class*="rounded"]:not(.builder-preview-scope *),
+textarea[class*="rounded"]:not(.builder-preview-scope *),
+select[class*="rounded"]:not(.builder-preview-scope *),
+.rounded:not(.builder-preview-scope *),
+.rounded-sm:not(.builder-preview-scope *),
+.rounded-md:not(.builder-preview-scope *),
+.rounded-lg:not(.builder-preview-scope *),
+.rounded-xl:not(.builder-preview-scope *),
+.rounded-2xl:not(.builder-preview-scope *),
+.rounded-3xl:not(.builder-preview-scope *) {
   border-radius: 0px !important;
 }
 

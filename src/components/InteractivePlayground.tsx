@@ -102,7 +102,7 @@ export function InteractivePlayground({
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-zinc-100 text-zinc-800 text-xs font-semibold mb-2">
             Live Platform Showcase
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
             Experience Yedii in action
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-zinc-600">

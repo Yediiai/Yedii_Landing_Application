@@ -44,7 +44,7 @@ export function TrustedOrganizations() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Copy */}
           <div className="lg:col-span-5">
-            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold tracking-tight text-zinc-950 leading-[1.2] max-w-md">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15] max-w-md">
               Trusted by 1000+ large and small next generation modern organizations across the globe.
             </h2>
           </div>

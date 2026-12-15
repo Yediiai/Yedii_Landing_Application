@@ -20,7 +20,7 @@ export function PlansHeader({
     <div className="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
       {/* Title & Subtitle */}
       <div className="max-w-[560px] flex flex-col gap-1">
-        <h1 className="text-[20px] sm:text-[22px] font-semibold text-[#141C2E] tracking-[-0.48px] leading-[26px] sm:leading-[28.6px]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#141C2E] tracking-tight font-sans leading-tight">
           {title}
         </h1>
         <p className="text-[13.5px] sm:text-[14.5px] font-normal text-[#6B7280] leading-[20px] sm:leading-[22.48px]">
