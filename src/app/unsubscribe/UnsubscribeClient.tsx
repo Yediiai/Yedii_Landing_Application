@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, MailX } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -40,6 +40,35 @@ export function UnsubscribeClient() {
   const [unsubscribedEmail, setUnsubscribedEmail] = useState("");
 
   const email = inputOverride ?? prefilledEmail;
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const token = new URLSearchParams(window.location.search).get("token")?.trim();
+    if (!token) return;
+
+    let cancelled = false;
+    setStatus("submitting");
+    submitNewsletterAction("", "unsubscribe", { token })
+      .then((result) => {
+        if (cancelled) return;
+        setUnsubscribedEmail(result.email);
+        setStatus("success");
+        setFeedback(result.message);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setStatus("error");
+        setFeedback(
+          err instanceof Error
+            ? err.message
+            : "Unable to process your unsubscribe link. Please enter your email below.",
+        );
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
