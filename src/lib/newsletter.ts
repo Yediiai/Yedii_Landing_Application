@@ -5,6 +5,7 @@ export interface NewsletterResponse {
   email: string;
   action: NewsletterAction;
   message: string;
+  status?: string;
 }
 
 export const NEWSLETTER_STORAGE_KEY = "yedii_newsletter_subscription";
@@ -39,31 +40,42 @@ export function getStoredNewsletterEmail(): string | null {
 export async function submitNewsletterAction(
   email: string,
   action: NewsletterAction,
+  options?: { consent?: boolean; token?: string },
 ): Promise<NewsletterResponse> {
-  const normalized = normalizeEmail(email);
+  const normalized = email ? normalizeEmail(email) : "";
 
   const response = await fetch("/api/newsletter", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: normalized, action }),
+    body: JSON.stringify({
+      ...(normalized ? { email: normalized } : {}),
+      action,
+      ...(action === "subscribe" ? { consent: options?.consent ?? true } : {}),
+      ...(options?.token ? { token: options.token } : {}),
+    }),
   });
 
   const data = (await response.json().catch(() => ({}))) as Partial<NewsletterResponse> & {
     error?: string;
+    message?: string;
   };
 
   if (!response.ok) {
-    throw new Error(data.error || "Unable to update email preferences right now. Please try again.");
+    throw new Error(
+      data.error || data.message || "Unable to update email preferences right now. Please try again.",
+    );
   }
+
+  const resolvedEmail = data.email || normalized;
 
   if (typeof window !== "undefined") {
     try {
-      if (action === "subscribe") {
+      if (action === "subscribe" && resolvedEmail) {
         window.localStorage.setItem(
           NEWSLETTER_STORAGE_KEY,
-          JSON.stringify({ email: normalized, subscribedAt: new Date().toISOString() }),
+          JSON.stringify({ email: resolvedEmail, subscribedAt: new Date().toISOString() }),
         );
-      } else {
+      } else if (action === "unsubscribe") {
         window.localStorage.removeItem(NEWSLETTER_STORAGE_KEY);
       }
     } catch {
@@ -73,13 +85,13 @@ export async function submitNewsletterAction(
 
   return {
     ok: true,
-    email: data.email || normalized,
+    email: resolvedEmail,
     action,
+    status: data.status,
     message:
       data.message ||
       (action === "subscribe"
-        ? "You're subscribed to industry insights and updates from Yedii."
+        ? "Please check your inbox to confirm your newsletter subscription."
         : "You have been unsubscribed from Yedii marketing emails."),
   };
 }
-

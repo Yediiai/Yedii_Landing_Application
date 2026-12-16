@@ -10,6 +10,7 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 /** Email capture widget for Yedii product updates, industry insights, and events. */
 export function FooterNewsletter() {
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [feedback, setFeedback] = useState("");
   const [subscribedEmail, setSubscribedEmail] = useState("");
@@ -23,13 +24,20 @@ export function FooterNewsletter() {
       return;
     }
 
+    if (!consent) {
+      setStatus("error");
+      setFeedback("Please agree to receive marketing communications before subscribing.");
+      return;
+    }
+
     setStatus("submitting");
     setFeedback("");
 
     try {
-      const result = await submitNewsletterAction(email, "subscribe");
+      const result = await submitNewsletterAction(email, "subscribe", { consent: true });
       setSubscribedEmail(result.email);
       setEmail("");
+      setConsent(false);
       setStatus("success");
       setFeedback(result.message);
     } catch (err) {
@@ -60,7 +68,11 @@ export function FooterNewsletter() {
           <div className="flex items-center gap-2 min-w-0">
             <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
             <span className="truncate">
-              Subscribed <strong className="font-semibold text-white">{subscribedEmail}</strong> for Yedii updates.
+              {feedback || (
+                <>
+                  Check <strong className="font-semibold text-white">{subscribedEmail}</strong> to confirm your subscription.
+                </>
+              )}
             </span>
           </div>
           <button
@@ -108,6 +120,32 @@ export function FooterNewsletter() {
               <ChevronRight className="w-4 h-4 stroke-[2.25]" aria-hidden="true" />
             </button>
           </div>
+
+          <label className="mt-2.5 flex items-start gap-2 text-[12px] leading-[1.5] text-[#A1A1AA] cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => {
+                setConsent(e.target.checked);
+                if (status === "error") {
+                  setStatus("idle");
+                  setFeedback("");
+                }
+              }}
+              disabled={status === "submitting"}
+              className="mt-0.5 h-3.5 w-3.5 rounded border-[#3F3F46] bg-[#111113] accent-white cursor-pointer shrink-0"
+            />
+            <span>
+              I agree to receive marketing communications from Yedii in accordance with the{" "}
+              <Link
+                href="/legal/privacy-policy"
+                className="underline underline-offset-2 text-white hover:text-zinc-200 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
 
           {status === "error" && feedback && (
             <p role="alert" className="mt-2 text-[12px] text-red-400">
