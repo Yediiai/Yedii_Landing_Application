@@ -137,7 +137,7 @@ export function EmbeddingModels() {
               <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-zinc-200 text-zinc-700 text-xs font-semibold mb-3 shadow-2xs">
                 <span>Data &amp; AI model training</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 font-sans leading-snug">
+              <h3 className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
                 Trained on your knowledge, never generic guesses
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
@@ -154,7 +154,7 @@ export function EmbeddingModels() {
               </div>
               <h2
                 id="embedding-models-heading"
-                className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 font-sans leading-[1.15]"
+                className="text-2xl sm:text-[32px] font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]"
               >
                 Choose how much accuracy you need
               </h2>
@@ -199,7 +199,7 @@ export function EmbeddingModels() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-bold tracking-tight">{model.name}</span>
                         <span
-                          className={`text-[11px] font-mono tabular-nums ${
+                          className={`text-[11px] font-sans tabular-nums ${
                             isSelected ? "text-zinc-300" : "text-[#6B7280]"
                           }`}
                         >
@@ -241,7 +241,7 @@ export function EmbeddingModels() {
                           role="radio"
                           aria-checked={isActive}
                           onClick={() => setSelectedDim(dim)}
-                          className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold font-mono tabular-nums transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141C2E] ${
+                          className={`px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold font-sans tabular-nums transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141C2E] ${
                             isActive
                               ? "bg-[#141C2E] text-white shadow-xs"
                               : "text-[#565C66] hover:text-[#141C2E] hover:bg-[#F4F5F7]"
@@ -292,7 +292,7 @@ export function EmbeddingModels() {
                           x={PAD_LEFT - 10}
                           y={y + 3.5}
                           textAnchor="end"
-                          className="fill-[#8A9099] text-[10px] font-mono"
+                          className="fill-[#8A9099] text-[10px] font-sans tabular-nums"
                         >
                           {tick}
                         </text>
@@ -327,7 +327,7 @@ export function EmbeddingModels() {
                           x={x}
                           y={CHART_HEIGHT - 12}
                           textAnchor="middle"
-                          className={`text-[10px] font-mono ${
+                          className={`text-[10px] font-sans tabular-nums ${
                             isActiveTick ? "fill-[#2563EB] font-bold" : "fill-[#8A9099]"
                           }`}
                         >
@@ -436,7 +436,7 @@ export function EmbeddingModels() {
                     <span className="text-2xl font-bold tracking-tight text-[#141C2E] tabular-nums">
                       {activeAcc.toFixed(1)}
                     </span>
-                    <span className="text-xs text-[#8A9099] font-mono">nDCG@10</span>
+                    <span className="text-xs text-[#8A9099] font-sans">nDCG@10</span>
                   </div>
                   <div className="mt-3 h-1.5 w-full rounded-full bg-[#F0F1F3] overflow-hidden">
                     <div
@@ -455,7 +455,7 @@ export function EmbeddingModels() {
                     <span className="text-2xl font-bold tracking-tight text-[#141C2E] tabular-nums">
                       {activeLat}
                     </span>
-                    <span className="text-xs text-[#8A9099] font-mono">ms</span>
+                    <span className="text-xs text-[#8A9099] font-sans">ms</span>
                   </div>
                   <div className="mt-3 h-1.5 w-full rounded-full bg-[#F0F1F3] overflow-hidden">
                     <div
@@ -474,7 +474,7 @@ export function EmbeddingModels() {
                     <span className="text-2xl font-bold tracking-tight text-[#141C2E] tabular-nums">
                       {activeStorage.label}
                     </span>
-                    <span className="text-xs text-[#8A9099] font-mono">float32</span>
+                    <span className="text-xs text-[#8A9099] font-sans">float32</span>
                   </div>
                   <div className="mt-3 h-1.5 w-full rounded-full bg-[#F0F1F3] overflow-hidden">
                     <div
