@@ -167,7 +167,7 @@ export function Navbar() {
           <div className="flex items-center gap-6 lg:gap-8">
             <Link href="/" className="flex items-center gap-2 group cursor-pointer shrink-0">
               <Image
-                src="/images/Yedii.svg"
+                src="/Yedii.svg"
                 alt="Yedii Logo"
                 width={26}
                 height={26}
