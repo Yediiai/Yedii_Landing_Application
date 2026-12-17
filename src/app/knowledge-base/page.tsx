@@ -163,40 +163,6 @@ export default function KnowledgeBasePage() {
           },
         ],
       }}
-      useCases={{
-        title: "Knowledge bases in active enterprise production",
-        subtitle: "How organizations turn scattered documentation into unified conversational agents.",
-        items: [
-          {
-            industry: "B2B SaaS",
-            title: "400-Page Internal Notion Handbook",
-            desc: "Attio connected their internal onboarding and product handbook so customer agents answer complex integration questions.",
-            outcome: "74% tier-1 deflection with verified citations",
-          },
-          {
-            industry: "Cloud Infrastructure",
-            title: "Kubernetes & GitHub Documentation",
-            desc: "HyperCloud connected technical architectural guides so developers receive accurate code guidance without hallucinations.",
-            outcome: "320+ engineering hours saved quarterly",
-          },
-          {
-            industry: "Regulated FinTech",
-            title: "Compliance & Banking Policy Manuals",
-            desc: "Nova FinTech ingested strict regulatory documentation with zero model retention to ensure compliance across 2.5M transactions.",
-            outcome: "0 compliance or privacy breaches",
-          },
-        ],
-      }}
-      benefits={{
-        title: "The business value of grounded institutional knowledge",
-        subtitle: "Turn stagnant documents into dynamic, 24/7 self-service customer answers.",
-        items: [
-          { value: "0", label: "Hallucinations", desc: "Every word grounded exclusively on approved sources." },
-          { value: "< 200ms", label: "Vector Search Latency", desc: "Instant semantic retrieval across millions of tokens." },
-          { value: "100%", label: "Data Isolation", desc: "Customer records never shared or used to train public LLMs." },
-          { value: "Auto", label: "Continuous Sync", desc: "Always up-to-date with your latest product and pricing revisions." },
-        ],
-      }}
       faqs={{
         title: "Knowledge Base & RAG FAQs",
         subtitle: "Common technical questions regarding data ingestion and security.",
