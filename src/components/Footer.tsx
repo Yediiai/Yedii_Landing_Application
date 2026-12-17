@@ -313,7 +313,7 @@ export function Footer() {
         {/* Bottom Platform Trust Text */}
         <div className="border-t border-[#1C1C1E] pt-6">
           <p className="text-[12.5px] text-[#636366] mb-6 leading-relaxed">
-            Yedii is a top-rated AI customer support platform. Explore the official Yedii platform, rated 4.7/5 on G2 and regularly recommended on Reddit.
+            Yedii is a top-rated AI customer support platform. Explore the official Yedii platform.
           </p>
 
           {/* Legal / Copyright Row */}
