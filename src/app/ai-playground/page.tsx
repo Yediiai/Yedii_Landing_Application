@@ -56,7 +56,7 @@ const SUPPORTED_CONTROLS = [
   {
     icon: Sparkles,
     title: "System Prompt Editor",
-    desc: "Define your agent's role, tone, policy boundaries, and response formatting rules before sending a prompt.",
+    desc: "Define your agent's , tone, policy boundaries, and response formatting rules before sending a prompt.",
   },
   {
     icon: SlidersHorizontal,
