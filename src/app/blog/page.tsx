@@ -229,35 +229,6 @@ export default function BlogPage() {
             ))}
           </div>
         </section>
-
-        {/* Newsletter CTA */}
-        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <span className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-semibold">
-              Stay Informed
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold font-sans mt-2 mb-3">
-              Get the latest AI architecture breakthroughs in your inbox
-            </h2>
-            <p className="text-zinc-400 text-xs md:text-sm max-w-xl mx-auto mb-6">
-              Bi-weekly engineering essays on vector retrieval, evaluation metrics, and multi-agent coordination. No marketing spam.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your work email"
-                className="w-full sm:flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-zinc-400 text-xs focus:outline-none focus:border-white"
-              />
-              <button
-                type="button"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white text-[#141C2E] font-semibold text-xs hover:bg-zinc-100 transition-colors cursor-pointer"
-              >
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
