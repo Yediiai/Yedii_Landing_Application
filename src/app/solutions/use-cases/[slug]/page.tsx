@@ -274,32 +274,6 @@ async function UseCaseContent({ params }: PageProps) {
         </div>
       </section>
 
-      {/* 8. BUSINESS OUTCOMES */}
-      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[20px] bg-[#141C2E] text-white p-8 sm:p-12 shadow-xs">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[11.5px] font-semibold uppercase tracking-wider text-zinc-400">
-              Measurable Impact
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-              Expected business outcomes
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            {uc.outcomes.map((out, i) => (
-              <div key={i} className="space-y-1">
-                <div className="text-3xl sm:text-4xl font-mono font-bold text-white">
-                  {out.metric}
-                </div>
-                <div className="text-sm font-semibold text-zinc-200">{out.label}</div>
-                <div className="text-xs text-zinc-400 leading-relaxed">{out.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 9. RELATED USE CASES */}
       <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8">
