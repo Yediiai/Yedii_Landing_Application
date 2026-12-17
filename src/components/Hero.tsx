@@ -21,7 +21,7 @@ export function Hero() {
 
             {/* Subtitle */}
             <p className="hero-subtitle text-zinc-600 font-normal leading-relaxed">
-              Yedii transforms your business knowledge into intelligent AI agents that guide customers, answer questions, and help resolve problems.
+              Yedii transforms your business Data  into intelligent AI agents that guide customers, answer questions, and help resolve problems.
             </p>
 
             {/* Hero Action Buttons */}
