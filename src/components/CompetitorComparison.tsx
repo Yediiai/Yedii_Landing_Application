@@ -224,11 +224,11 @@ export function CompetitorComparison() {
     <section
       id="competitor-comparison"
       aria-labelledby="comparison-heading"
-      className="w-full bg-transparent py-16 sm:py-20 md:py-24 text-zinc-950 font-sans border-t border-[#E5E7EB]"
+      className="w-full bg-transparent py-10 sm:py-12 md:py-14 text-zinc-950 font-sans border-t border-[#E5E7EB]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. Heading & One-line Subheading */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <h2
             id="comparison-heading"
             className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]"
@@ -345,7 +345,7 @@ export function CompetitorComparison() {
         </div>
 
         {/* 3. Competitor Cards (4 on desktop, 2x2 on tablet, 1 on mobile) */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {COMPETITOR_CARDS.map((card) => (
             <article
               key={card.id}

@@ -4,7 +4,7 @@ import { CompetitorComparison } from "@/data/comparisons/types";
 
 export function AICapabilitiesComparison({ comparison }: { comparison: CompetitorComparison }) {
   return (
-    <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
+    <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
       <div className="mb-10 text-center max-w-2xl mx-auto">
         <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
           Core AI Benchmark

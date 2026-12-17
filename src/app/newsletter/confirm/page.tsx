@@ -109,7 +109,7 @@ export default function NewsletterConfirmPage() {
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#141C2E] flex flex-col font-sans">
       <Navbar />
-      <main className="flex-1 pt-32 pb-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <main className="flex-1 pt-24 pb-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <Suspense fallback={<div className="text-sm text-[#6B7280]">Loading...</div>}>
           <ConfirmContent />
         </Suspense>

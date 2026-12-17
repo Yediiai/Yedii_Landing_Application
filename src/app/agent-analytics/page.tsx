@@ -52,7 +52,7 @@ export default function AgentAnalyticsPage() {
 
       <main className="flex-1 product-showcase-scope">
         {/* Hero */}
-        <section className="pt-28 pb-12 md:pt-36 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+        <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-4 shadow-2xs">
             Agent Analytics
           </div>
@@ -84,12 +84,12 @@ export default function AgentAnalyticsPage() {
         </section>
 
         {/* Interactive Showcase */}
-        <section id="analytics-preview" className="pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section id="analytics-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <ProductAnalyticsShowcase />
         </section>
 
         {/* Pillars */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">

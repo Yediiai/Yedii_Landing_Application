@@ -6,7 +6,7 @@ import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
 export function ComparisonHero({ comparison }: { comparison: CompetitorComparison }) {
   return (
-    <section className="pt-28 pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80">
+    <section className="pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80">
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-zinc-500">
         <Link href="/" className="hover:text-zinc-900 transition-colors">

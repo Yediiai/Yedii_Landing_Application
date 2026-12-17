@@ -94,7 +94,7 @@ export default function LegalDocumentPage({ params }: PageProps) {
     <div className="min-h-screen bg-white text-zinc-900 flex flex-col font-sans selection:bg-black selection:text-white">
       <Navbar />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-20">
+      <main className="flex-1 pt-22 sm:pt-24 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Suspense fallback={<LegalLoadingShell />}>
             <LegalDocumentContent params={params} />

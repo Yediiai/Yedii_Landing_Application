@@ -3,7 +3,7 @@ import { ArrowRight, Users } from "lucide-react";
 
 export function TeamHero() {
   return (
-    <section className="pt-28 pb-12 md:pt-36 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+    <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-5 shadow-2xs">
         <Users className="w-3.5 h-3.5 text-[#141C2E]" />
         <span>Our Team</span>

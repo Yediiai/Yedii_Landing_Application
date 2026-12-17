@@ -56,7 +56,7 @@ async function IndustryContent({ params }: PageProps) {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
           <Building2 className="w-3.5 h-3.5 text-zinc-900" />
           <span>{ind.badge}</span>
@@ -273,7 +273,7 @@ async function IndustryContent({ params }: PageProps) {
 
 function IndustryLoadingShell() {
   return (
-    <div className="py-24 max-w-5xl mx-auto px-4 text-center animate-pulse space-y-4">
+    <div className="py-12 max-w-5xl mx-auto px-4 text-center animate-pulse space-y-4">
       <div className="h-6 w-48 bg-zinc-200 rounded-full mx-auto" />
       <div className="h-12 w-3/4 bg-zinc-200 rounded-xl mx-auto" />
       <div className="h-5 w-1/2 bg-zinc-100 rounded-lg mx-auto" />
@@ -286,7 +286,7 @@ export default function IndustryDetailPage({ params }: PageProps) {
     <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full pt-20 pb-16">
+      <main className="flex-1 w-full pt-20 pb-10">
         <Suspense fallback={<IndustryLoadingShell />}>
           <IndustryContent params={params} />
         </Suspense>

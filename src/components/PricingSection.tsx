@@ -37,15 +37,12 @@ export function PricingSection() {
   };
 
   return (
-    <section id="pricing" className="py-6 md:py-10 relative">
+    <section id="pricing" className="py-8 md:py-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        {/* Subtle pill badge */}
-        <div className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold w-fit">
-          Transparent Pricing
-        </div>
-
         {/* Header & Toggle */}
         <PlansHeader
+          centered
+          badge="Transparent Pricing"
           billingCycle={billingCycle}
           onBillingCycleChange={setBillingCycle}
           title="Plans & pricing"

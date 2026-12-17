@@ -363,8 +363,8 @@ html.lenis body {
 
 .hero-section {
   position: relative;
-  padding-top: clamp(88px, 8vw, 136px);
-  padding-bottom: clamp(40px, 5vw, 88px);
+  padding-top: clamp(76px, 6.5vw, 104px);
+  padding-bottom: clamp(28px, 3vw, 48px);
   overflow-x: clip;
   background: transparent;
 }

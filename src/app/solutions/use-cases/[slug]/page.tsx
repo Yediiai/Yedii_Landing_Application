@@ -55,7 +55,7 @@ async function UseCaseContent({ params }: PageProps) {
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#141C2E] leading-tight max-w-4xl mx-auto">
           {uc.heroTitle}
         </h1>
@@ -114,7 +114,7 @@ async function UseCaseContent({ params }: PageProps) {
       </section>
 
       {/* 3. HOW YEDII HELPS */}
-      <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-[#EAEAEC] rounded-[20px] my-8 shadow-xs">
+      <section className="py-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-[#EAEAEC] rounded-[20px] my-8 shadow-xs">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
             Architecture Workflow
@@ -330,7 +330,7 @@ async function UseCaseContent({ params }: PageProps) {
 
 function UseCaseLoadingShell() {
   return (
-    <div className="py-24 max-w-5xl mx-auto px-4 text-center animate-pulse space-y-4">
+    <div className="py-12 max-w-5xl mx-auto px-4 text-center animate-pulse space-y-4">
       <div className="h-6 w-48 bg-zinc-200 rounded-full mx-auto" />
       <div className="h-12 w-3/4 bg-zinc-200 rounded-xl mx-auto" />
       <div className="h-5 w-1/2 bg-zinc-100 rounded-lg mx-auto" />
@@ -343,7 +343,7 @@ export default function UseCaseDetailPage({ params }: PageProps) {
     <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full pt-20 pb-16">
+      <main className="flex-1 w-full pt-20 pb-10">
         <Suspense fallback={<UseCaseLoadingShell />}>
           <UseCaseContent params={params} />
         </Suspense>

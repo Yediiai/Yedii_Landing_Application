@@ -128,7 +128,7 @@ export default function ChangelogPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 md:px-8 max-w-4xl mx-auto border-b border-[#141C2E]/10">
+        <section className="pt-24 pb-10 px-4 md:px-8 max-w-4xl mx-auto border-b border-[#141C2E]/10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
             <History className="w-3.5 h-3.5 text-zinc-600" />
             Product Updates & Release Log
@@ -142,7 +142,7 @@ export default function ChangelogPage() {
         </section>
 
         {/* Timeline Section */}
-        <section className="py-16 px-4 md:px-8 max-w-4xl mx-auto">
+        <section className="py-10 px-4 md:px-8 max-w-4xl mx-auto">
           <div className="space-y-12 relative before:absolute before:inset-0 before:left-4 md:before:left-32 before:w-0.5 before:bg-zinc-200">
             {releases.map((rel, idx) => (
               <div key={idx} className="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start">
@@ -193,7 +193,7 @@ export default function ChangelogPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="py-16 px-4 md:px-8 bg-[#141C2E] text-white">
+        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold font-sans mb-3">
               Want to request a feature or integration?

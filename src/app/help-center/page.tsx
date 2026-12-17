@@ -129,7 +129,7 @@ export default function HelpCenterPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
+        <section className="pt-24 pb-10 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E]">
               <LifeBuoy className="w-3.5 h-3.5 text-zinc-600" />
@@ -162,7 +162,7 @@ export default function HelpCenterPage() {
         </section>
 
         {/* Categories Grid */}
-        <section className="py-16 px-4 md:px-8 max-w-6xl mx-auto">
+        <section className="py-10 px-4 md:px-8 max-w-6xl mx-auto">
           <div className="mb-10">
             <h2 className="text-2xl md:text-3xl font-bold font-sans mb-2">Browse by Topic</h2>
             <p className="text-[#141C2E]/70 text-sm">Select a category to find targeted answers and guides.</p>
@@ -199,7 +199,7 @@ export default function HelpCenterPage() {
         </section>
 
         {/* Top FAQs Section */}
-        <section className="py-16 px-4 md:px-8 max-w-4xl mx-auto border-t border-[#141C2E]/10">
+        <section className="py-10 px-4 md:px-8 max-w-4xl mx-auto border-t border-[#141C2E]/10">
           <h2 className="text-2xl md:text-3xl font-bold font-sans mb-8 text-center">
             Frequently Asked Help Questions
           </h2>
@@ -217,7 +217,7 @@ export default function HelpCenterPage() {
         </section>
 
         {/* Contact Support Channels */}
-        <section className="py-16 px-4 md:px-8 bg-[#141C2E] text-white">
+        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-semibold">

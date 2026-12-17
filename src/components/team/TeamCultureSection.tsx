@@ -10,9 +10,9 @@ const PILLAR_ICON = {
 
 export function TeamCultureSection() {
   return (
-    <section className="pb-20 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-16">
+    <section className="pb-12 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10">
       {/* Engineering Pillars */}
-      <div className="border-t border-[#E8E9EC] pt-16">
+      <div className="border-t border-[#E8E9EC] pt-10">
         <div className="max-w-2xl mb-10">
           <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#6B7280] mb-2">
             How We Ship

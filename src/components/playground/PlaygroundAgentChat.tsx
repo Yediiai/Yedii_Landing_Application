@@ -609,7 +609,7 @@ export function PlaygroundAgentChat({
           <div className="w-full max-w-[990.4px] flex-1 min-h-0 pt-3.5 mx-auto overflow-y-auto scrollbar-hide">
             <div className="grid grid-cols-2 gap-6 sm:gap-8 h-full min-h-0">
               {/* Model 1 Column */}
-              <div className="w-full flex flex-col overflow-y-auto scrollbar-hide group">
+              <div className="w-full min-h-0 flex flex-col overflow-y-auto scrollbar-hide group">
                 <div>
                   {/* Model 1 Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-[#F2F3F6] mb-3">
@@ -654,7 +654,7 @@ export function PlaygroundAgentChat({
               </div>
 
               {/* Model 2 Column */}
-              <div className="w-full flex flex-col overflow-y-auto scrollbar-hide group">
+              <div className="w-full min-h-0 flex flex-col overflow-y-auto scrollbar-hide group">
                 <div>
                   {/* Model 2 Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-[#F2F3F6] mb-3">

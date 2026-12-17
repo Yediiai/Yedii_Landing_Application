@@ -5,7 +5,7 @@ import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
 export function PlatformOverview({ comparison }: { comparison: CompetitorComparison }) {
   return (
-    <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <div className="mb-10 text-center max-w-2xl mx-auto">
         <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
           Executive Summary

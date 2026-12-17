@@ -57,7 +57,7 @@ export function Footer() {
   const industriesHref = process.env.NEXT_PUBLIC_INDUSTRIES_URL || "/customers";
 
   return (
-    <footer className="bg-black text-[#8E8E93] pt-16 pb-12 border-t border-[#1C1C1E]">
+    <footer className="bg-black text-[#8E8E93] pt-10 pb-8 border-t border-[#1C1C1E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid: Left Brand Block & Right 1-Row Multi-Column Links */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12">
@@ -278,7 +278,7 @@ export function Footer() {
         </div>
 
         {/* Ask AI about Yedii & Newsletter Updates */}
-        <div className="border-t border-[#1C1C1E] mt-14 pt-8 pb-8">
+        <div className="border-t border-[#1C1C1E] mt-10 pt-6 pb-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-6">
               <h3 className="text-[18px] sm:text-[20px] font-bold text-white tracking-tight">

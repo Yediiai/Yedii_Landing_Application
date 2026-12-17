@@ -574,9 +574,9 @@ export function BuilderPreview({
   const isChatVisible = !launcher?.enabled || isChatOpen;
 
   return (
-    <div className="flex-1 h-full flex flex-col bg-[#F9FAFB] relative overflow-hidden select-none">
+    <div className="flex-1 min-h-0 min-w-0 h-full flex flex-col bg-[#F9FAFB] relative overflow-hidden select-none">
       {/* Main Preview Area */}
-      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto builder-scrollbar relative">
+      <div className="flex-1 min-h-0 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto builder-scrollbar relative">
         {isChatVisible ? (
           <div
             className={cn(
@@ -689,7 +689,7 @@ export function BuilderPreview({
                   <div
                     ref={chatScrollContainerRef}
                     className={cn(
-                      "flex-1 overflow-y-auto leading-relaxed scroll-smooth flex flex-col",
+                      "flex-1 min-h-0 overflow-y-auto leading-relaxed scroll-smooth flex flex-col",
                       isDark ? "builder-scrollbar-dark" : "builder-scrollbar",
                       getDensityClass()
                     )}
