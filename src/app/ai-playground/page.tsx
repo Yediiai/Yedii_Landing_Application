@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Check,
   SlidersHorizontal,
   MessageSquare,
   Copy,
@@ -77,25 +76,6 @@ const CONVERSATION_CAPABILITIES = [
   { icon: Copy, title: "Copy AI-generated responses", desc: "One-click clipboard copy on any output." },
   { icon: RotateCcw, title: "Regenerate responses", desc: "Re-run any individual model response on demand." },
   { icon: History, title: "Manage conversation history", desc: "Switch between saved test runs in the sidebar." },
-];
-
-const USE_CASES = [
-  {
-    title: "Customer Support",
-    desc: "Test different models for customer question answering, policy citations, and escalation tone.",
-  },
-  {
-    title: "Content Generation",
-    desc: "Compare different writing styles, conciseness, and formatting outputs across providers.",
-  },
-  {
-    title: "Technical Troubleshooting",
-    desc: "Benchmark developer-focused models on API debugging, SDK snippets, and error resolution.",
-  },
-  {
-    title: "Sales & Lead Qualification",
-    desc: "Evaluate persuasive clarity and pricing accuracy before deploying customer-facing agents.",
-  },
 ];
 
 export default function AiPlaygroundPage() {
@@ -275,36 +255,6 @@ export default function AiPlaygroundPage() {
                   </div>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 07: BUSINESS USE CASES */}
-        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
-                Business Use Cases
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E]">
-                Built for Real-World AI Workflows.
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {USE_CASES.map((uc) => (
-                <div
-                  key={uc.title}
-                  className="rounded-2xl bg-white border border-[#E8E9EC] p-6 space-y-2.5 hover:border-zinc-300 transition-colors"
-                >
-                  <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-[#EAF8EE] px-2 py-0.5 rounded-full">
-                    <Check className="w-3 h-3" />
-                    <span>Production ready</span>
-                  </div>
-                  <h3 className="text-base font-bold text-[#141C2E]">{uc.title}</h3>
-                  <p className="text-sm text-[#6B7280] leading-relaxed">{uc.desc}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
