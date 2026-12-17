@@ -186,9 +186,6 @@ export default function AiPlaygroundPage() {
         <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
-                Side-by-Side Comparison
-              </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E]">
                 One Prompt. Multiple Perspectives.
               </h2>
