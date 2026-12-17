@@ -5,8 +5,6 @@ import {
   Database,
   Sliders,
   PlaySquare,
-  ShieldCheck,
-  Layers,
   ArrowRight,
 } from "lucide-react";
 
@@ -47,20 +45,6 @@ const differentiators: DifferentiatorCard[] = [
     linkText: "Try the Playground",
     linkHref: "#playground",
   },
-  {
-    icon: ShieldCheck,
-    title: "Enterprise-Ready Support",
-    description: "Deliver consistent, reliable customer service across all communication channels.",
-    linkText: "Learn About Enterprise",
-    linkHref: "/pricing",
-  },
-  {
-    icon: Layers,
-    title: "Continuous Learning",
-    description: "Improve response accuracy and customer satisfaction through continuous interaction insights.",
-    linkText: "Read Case Studies",
-    linkHref: "/customers",
-  },
 ];
 
 export function WhyChooseYediiSection() {
@@ -80,8 +64,8 @@ export function WhyChooseYediiSection() {
           </p>
         </div>
 
-        {/* 6 Feature Cards Grid: 3 cols on desktop, 2 on tablet, 1 on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 4 Feature Cards Grid: 2 cols on tablet/desktop, 1 on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {differentiators.map((card, idx) => {
             const Icon = card.icon;
             return (
