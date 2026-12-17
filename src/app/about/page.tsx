@@ -76,7 +76,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 01: HERO                                                  */}
         {/* ================================================================= */}
-        <section className="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section className="pt-24 pb-10 md:pt-28 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] shadow-2xs">
@@ -171,7 +171,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 02: OUR STORY                                             */}
         {/* ================================================================= */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
@@ -250,7 +250,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 03: MISSION & VISION                                      */}
         {/* ================================================================= */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Our Mission */}
             <div className="rounded-2xl bg-white border border-[#E8E9EC] p-8 sm:p-10 flex flex-col justify-between shadow-xs">
@@ -287,7 +287,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 04: WHAT WE DO                                            */}
         {/* ================================================================= */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
@@ -321,7 +321,7 @@ export default function AboutPage() {
         {/* ================================================================= */}
         {/* SECTION 05: OUR VALUES                                            */}
         {/* ================================================================= */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-2xl mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">

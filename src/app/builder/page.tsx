@@ -29,7 +29,7 @@ export default function BuilderPage() {
 
       <main className="flex-1 product-showcase-scope">
         {/* Section 01 – Hero */}
-        <section className="pt-28 pb-12 md:pt-36 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+        <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-4 shadow-2xs">
             Yedii Builder
           </div>
@@ -61,7 +61,7 @@ export default function BuilderPage() {
         </section>
 
         {/* Section 02 – Builder Workspace */}
-        <section id="builder-workspace" className="pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section id="builder-workspace" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <ProductBuilderShowcase />
         </section>
       </main>

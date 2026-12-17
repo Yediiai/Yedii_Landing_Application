@@ -79,16 +79,13 @@ export function Testimonials() {
     <section id="customers" className="py-8 md:py-12 bg-transparent border-t border-[#E5E7EB] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
-              What our customers say?
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#6B7280] max-w-2xl leading-relaxed">
-              Brands that deploy autonomous agents with Yedii resolve support tickets faster, eliminate hallucinations, and scale operations effortlessly.
-            </p>
-          </div>
-
+        <div className="mb-8 text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
+            What our customers say?
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#6B7280] leading-relaxed">
+            Brands that deploy autonomous agents with Yedii resolve support tickets faster, eliminate hallucinations, and scale operations effortlessly.
+          </p>
         </div>
       </div>
 

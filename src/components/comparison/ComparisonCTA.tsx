@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export function ComparisonCTA() {
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <div className="bg-[#141C2E] rounded-3xl p-8 sm:p-14 text-center text-white space-y-5 shadow-lg relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />

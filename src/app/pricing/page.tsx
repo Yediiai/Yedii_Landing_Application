@@ -39,7 +39,7 @@ export default function PricingPage() {
     <div className="min-h-screen bg-[#F9FAFB] text-[#111827] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full pt-20 pb-16">
+      <main className="flex-1 w-full pt-20 pb-10">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <PlansView />
         </div>

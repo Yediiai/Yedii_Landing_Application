@@ -55,7 +55,7 @@ export default function CareersPage() {
       <Navbar />
 
       <main className="flex-1">
-        <section className="pt-32 pb-16 px-4 md:px-8 max-w-5xl mx-auto border-b border-[#141C2E]/10">
+        <section className="pt-24 pb-10 px-4 md:px-8 max-w-5xl mx-auto border-b border-[#141C2E]/10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
             <Briefcase className="w-3.5 h-3.5 text-zinc-600" />
             We&apos;re Hiring
@@ -69,8 +69,8 @@ export default function CareersPage() {
         </section>
 
         {/* Culture / Perks */}
-        <section className="py-16 px-4 md:px-8 max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <section className="py-10 px-4 md:px-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             <div className="bg-white border border-[#141C2E]/10 rounded-2xl p-6 shadow-sm">
               <Globe className="w-6 h-6 text-[#141C2E] mb-3" />
               <h3 className="font-bold text-base mb-1">Remote-First Culture</h3>

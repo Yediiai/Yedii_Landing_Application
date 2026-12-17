@@ -105,7 +105,7 @@ export default function AiPlaygroundPage() {
 
       <main className="flex-1 ai-playground-scope">
         {/* SECTION 01: PRODUCT HERO */}
-        <section className="pt-28 pb-12 md:pt-36 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+        <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-4 shadow-2xs">
             Yedii AI Playground
           </div>
@@ -138,12 +138,12 @@ export default function AiPlaygroundPage() {
         </section>
 
         {/* SECTION 02: INTERACTIVE AI PLAYGROUND PREVIEW */}
-        <section id="playground-preview" className="pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section id="playground-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <ProductPlaygroundShowcase />
         </section>
 
         {/* SECTION 03: MODEL SELECTION FREEDOM */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
@@ -185,7 +185,7 @@ export default function AiPlaygroundPage() {
         </section>
 
         {/* SECTION 04: COMPARE AI MODELS SIDE BY SIDE */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
@@ -216,7 +216,7 @@ export default function AiPlaygroundPage() {
         </section>
 
         {/* SECTION 05: CUSTOMIZE YOUR AI EXPERIENCE */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
@@ -251,7 +251,7 @@ export default function AiPlaygroundPage() {
         </section>
 
         {/* SECTION 06: CONVERSATION & RESPONSE MANAGEMENT */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-2xl mb-10">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
@@ -285,7 +285,7 @@ export default function AiPlaygroundPage() {
         </section>
 
         {/* SECTION 07: BUSINESS USE CASES */}
-        <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
+        <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">

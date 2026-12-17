@@ -102,7 +102,7 @@ export function UnsubscribeClient() {
     <div className="min-h-screen bg-[#FDFBF7] text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <main className="flex-1 pt-24 pb-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <div className="w-full max-w-lg bg-white border border-[#E4E5E8] p-7 sm:p-9 shadow-xs">
           <div className="w-10 h-10 bg-[#141C2E]/5 border border-[#141C2E]/10 flex items-center justify-center mb-5">
             <MailX className="w-5 h-5 text-[#141C2E]" aria-hidden="true" />

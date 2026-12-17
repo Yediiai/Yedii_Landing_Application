@@ -167,7 +167,7 @@ export default async function CompareDynamicPage({
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 md:px-8 max-w-5xl mx-auto border-b border-[#141C2E]/10">
+        <section className="pt-24 pb-10 px-4 md:px-8 max-w-5xl mx-auto border-b border-[#141C2E]/10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
             <Sparkles className="w-3.5 h-3.5 text-zinc-600" />
             Product Comparison • Yedii vs {data.competitorName}
@@ -196,7 +196,7 @@ export default async function CompareDynamicPage({
         </section>
 
         {/* Comparison Table */}
-        <section className="py-16 px-4 md:px-8 max-w-5xl mx-auto">
+        <section className="py-10 px-4 md:px-8 max-w-5xl mx-auto">
           <div className="mb-8">
             <h2 className="text-2xl font-bold font-sans mb-2">Side-by-Side Capability Comparison</h2>
             <p className="text-xs md:text-sm text-[#141C2E]/70">
@@ -244,7 +244,7 @@ export default async function CompareDynamicPage({
         </section>
 
         {/* Why Choose Yedii Section */}
-        <section className="py-16 px-4 md:px-8 max-w-5xl mx-auto border-t border-[#141C2E]/10">
+        <section className="py-10 px-4 md:px-8 max-w-5xl mx-auto border-t border-[#141C2E]/10">
           <h2 className="text-2xl font-bold font-sans mb-8 text-center">
             Why Modern Brands Switch to Yedii
           </h2>

@@ -32,7 +32,7 @@ export function ComparisonFAQ({
   };
 
   return (
-    <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-zinc-200/80">
+    <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-zinc-200/80">
       {/* Structured Data Script */}
       <script
         type="application/ld+json"

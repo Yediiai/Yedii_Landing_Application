@@ -107,9 +107,9 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
     <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full pt-20 pb-16">
+      <main className="flex-1 w-full pt-20 pb-10">
         {/* A. Hero Section */}
-        <section className="py-12 md:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-8 md:py-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {props.badge && BadgeIcon && (
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
               <BadgeIcon className="w-3.5 h-3.5 text-zinc-900" />
@@ -149,7 +149,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
 
         {/* Visual / Interface Illustration */}
         {props.mockPreview && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
             <div className="rounded-[18px] border border-[#E8E9EC] bg-white p-4 sm:p-6 shadow-xs overflow-hidden">
               {props.mockPreview}
             </div>

@@ -105,7 +105,7 @@ export default function BlogPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="pt-32 pb-16 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
+        <section className="pt-24 pb-10 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
             <BookOpen className="w-3.5 h-3.5 text-zinc-600" />
             Yedii Engineering & Research
@@ -185,7 +185,7 @@ export default function BlogPage() {
         </section>
 
         {/* Blog Posts Grid */}
-        <section className="py-8 pb-20 px-4 md:px-8 max-w-6xl mx-auto">
+        <section className="py-6 pb-12 px-4 md:px-8 max-w-6xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-xl md:text-2xl font-bold font-sans">Latest Articles</h3>
             <span className="text-xs text-zinc-500 font-mono">Showing 6 articles</span>
@@ -231,7 +231,7 @@ export default function BlogPage() {
         </section>
 
         {/* Newsletter CTA */}
-        <section className="py-16 px-4 md:px-8 bg-[#141C2E] text-white">
+        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
           <div className="max-w-4xl mx-auto text-center">
             <span className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-semibold">
               Stay Informed

@@ -95,11 +95,11 @@ export default function UseCasesLandingPage() {
     <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full pt-20 pb-16">
+      <main className="flex-1 w-full pt-20 pb-10">
         {/* ======================================================== */}
         {/* A. HERO SECTION                                          */}
         {/* ======================================================== */}
-        <section className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
             <ShieldCheck className="w-3.5 h-3.5 text-zinc-900" />
             <span>Enterprise Solutions &amp; Use Cases</span>
@@ -134,7 +134,7 @@ export default function UseCasesLandingPage() {
         {/* ======================================================== */}
         {/* B. USE CASE CARDS (6 PREMIUM CARDS)                      */}
         {/* ======================================================== */}
-        <section id="use-cases" className="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="use-cases" className="py-8 md:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
               By Use Case
@@ -204,7 +204,7 @@ export default function UseCasesLandingPage() {
         {/* ======================================================== */}
         {/* C. SOLUTIONS BY INDUSTRY (6 CARDS)                       */}
         {/* ======================================================== */}
-        <section id="by-industry" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="by-industry" className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
               By Industry
@@ -276,7 +276,7 @@ export default function UseCasesLandingPage() {
         {/* ======================================================== */}
         {/* E. SOLUTIONS BY TEAM (4 EDITORIAL CARDS)                 */}
         {/* ======================================================== */}
-        <section id="by-team" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="by-team" className="py-10 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
               By Team

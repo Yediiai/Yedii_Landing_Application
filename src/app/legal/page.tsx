@@ -41,7 +41,7 @@ export default function LegalHubPage() {
     <div className="min-h-screen bg-white text-zinc-900 flex flex-col font-sans selection:bg-black selection:text-white">
       <Navbar />
 
-      <main className="flex-1 pt-28 pb-20">
+      <main className="flex-1 pt-24 pb-12">
         {/* Hero Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 border-b border-zinc-200">
           <div className="max-w-3xl space-y-4">
@@ -56,7 +56,7 @@ export default function LegalHubPage() {
         </section>
 
         {/* Categories & Document Cards */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
           {LEGAL_CATEGORIES.map((cat) => {
             const docs = ALL_LEGAL_DOCUMENTS.filter((d) => d.category === cat.id);
 
