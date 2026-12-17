@@ -8,8 +8,6 @@ import {
   Sparkles,
   Bot,
   User,
-  Plug,
-  ShieldAlert,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -204,70 +202,6 @@ async function UseCaseContent({ params }: PageProps) {
                 <div className="rounded-[12px] bg-white border border-[#E4E5E8] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#374151] leading-relaxed">
                   {sc.resolution}
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 6. KNOWLEDGE SOURCE INTEGRATIONS */}
-      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[16px] border border-[#EAEAEC] bg-white p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#141C2E]">
-              <Plug className="w-4 h-4 text-zinc-600" />
-              <span>Connected Ecosystem</span>
-            </div>
-            <h3 className="text-lg font-bold text-[#141C2E]">
-              Plug into your active support stack
-            </h3>
-            <p className="text-xs text-[#6B7280]">
-              Ingest knowledge and sync ticket status directly with your existing tools.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            {uc.integrations.map((tool, i) => (
-              <span
-                key={i}
-                className="px-3.5 py-1.5 rounded-[8px] bg-[#F4F5F7] border border-[#EAEAEC] text-xs font-semibold text-[#141C2E]"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. HUMAN ESCALATION & FALLBACK */}
-      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
-            Safety Guardrails
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
-            Context-aware human escalation
-          </h2>
-          <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
-            When empathy, complex judgment, or policy exceptions occur, Yedii transfers seamlessly.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {uc.escalationPolicy.map((esc, i) => (
-            <div
-              key={i}
-              className="rounded-[14px] border border-[#EAEAEC] bg-white p-6 shadow-xs space-y-2"
-            >
-              <div className="flex items-center gap-2 text-xs font-bold text-[#141C2E]">
-                <ShieldAlert className="w-4 h-4 text-[#141C2E]" />
-                <span>Trigger Condition</span>
-              </div>
-              <div className="text-xs sm:text-[13px] font-medium text-[#141C2E]">
-                {esc.trigger}
-              </div>
-              <div className="pt-2 border-t border-[#F0F1F3] text-xs text-[#6B7280]">
-                <strong className="text-[#141C2E]">Automated Action:</strong> {esc.action}
               </div>
             </div>
           ))}
