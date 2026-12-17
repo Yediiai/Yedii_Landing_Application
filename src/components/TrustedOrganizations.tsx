@@ -39,7 +39,7 @@ function PixelCrossIcon() {
 
 export function TrustedOrganizations() {
   return (
-    <section className="py-14 md:py-20 bg-transparent">
+    <section className="py-8 md:py-12 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Copy */}
@@ -51,12 +51,12 @@ export function TrustedOrganizations() {
 
           {/* Right 3x3 Organization Grid */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-3 border border-zinc-200/70 bg-white/60">
+            <div className="grid grid-cols-3 border border-[#E4E5E8] bg-white rounded-2xl overflow-hidden shadow-xs">
               {/* Row 1 */}
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-[#E4E5E8]">
                 <PixelZeroIcon />
               </div>
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-[#E4E5E8]">
                 <div className="flex items-center gap-2 text-[#4B5563]">
                   <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 shrink-0" aria-hidden="true">
                     <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="2.6" />
@@ -66,12 +66,12 @@ export function TrustedOrganizations() {
                   </span>
                 </div>
               </div>
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-b border-[#E4E5E8]">
                 <PixelCrossIcon />
               </div>
 
               {/* Row 2 */}
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-[#E4E5E8]">
                 <div className="flex items-center gap-1.5 text-[#4B5563]">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
                     <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13V2Z" />
@@ -81,10 +81,10 @@ export function TrustedOrganizations() {
                   </span>
                 </div>
               </div>
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-b border-[#E4E5E8]">
                 <PixelCrossIcon />
               </div>
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-b border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-b border-[#E4E5E8]">
                 <div className="flex items-center gap-2 text-[#4B5563]">
                   <svg viewBox="0 0 32 18" fill="none" className="w-6 h-4 shrink-0" aria-hidden="true">
                     <path
@@ -102,10 +102,10 @@ export function TrustedOrganizations() {
               </div>
 
               {/* Row 3 */}
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-[#E4E5E8]">
                 <PixelZeroIcon />
               </div>
-              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-zinc-200/70">
+              <div className="h-24 sm:h-28 flex items-center justify-center p-4 border-r border-[#E4E5E8]">
                 <div className="flex items-center gap-1.5 text-[#4B5563]">
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4.5 h-4.5 shrink-0" aria-hidden="true">
                     <path d="M12 2.5a9.5 9.5 0 1 0 6.72 16.22l-1.9-1.9A6.8 6.8 0 1 1 18.8 12h-2.6l-2.7-2.7-3 3V15h3v-1.8l1.2-1.2 1.8 1.8h4.9A9.5 9.5 0 0 0 12 2.5Z" />

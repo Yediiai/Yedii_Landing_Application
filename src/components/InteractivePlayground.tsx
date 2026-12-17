@@ -95,10 +95,10 @@ export function InteractivePlayground({
   }
 
   return (
-    <section id="playground" className="py-10 md:py-16 relative">
+    <section id="playground" className="py-8 md:py-10 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6">
+        <div className="text-center max-w-2xl mx-auto mb-5">
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-zinc-100 text-zinc-800 text-xs font-semibold mb-2">
             Live Platform Showcase
           </div>
