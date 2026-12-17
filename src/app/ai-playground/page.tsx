@@ -115,9 +115,7 @@ export default function AiPlaygroundPage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-[#565C66] max-w-2xl mx-auto leading-relaxed">
-            Explore, experiment, and compare AI models in one powerful workspace. Yedii gives you
-            the flexibility to test different models, refine prompts, and discover the right AI
-            experience for your business.
+            Bring your business knowledge to life. Test AI models, experiment with prompts, and see how your AI agent understands and responds to real customer questions.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
