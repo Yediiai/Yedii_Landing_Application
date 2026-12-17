@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   History,
 } from "lucide-react";
@@ -189,32 +188,6 @@ export default function ChangelogPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold font-sans mb-3">
-              Want to request a feature or integration?
-            </h2>
-            <p className="text-zinc-400 text-xs md:text-sm max-w-xl mx-auto mb-6">
-              Our engineering team ships weekly updates based directly on customer feedback and enterprise requirements.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="https://app.yedii.com/signup"
-                className="px-5 py-3 rounded-xl bg-white text-[#141C2E] text-xs font-semibold hover:bg-zinc-100 transition-colors"
-              >
-                Try Latest Release Free
-              </Link>
-              <a
-                href="mailto:product@yedii.com"
-                className="px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/15 transition-colors"
-              >
-                Submit Feature Request
-              </a>
-            </div>
           </div>
         </section>
       </main>
