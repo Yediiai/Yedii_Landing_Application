@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { env } from "@/env";
 
 export async function POST(request: Request) {
   let body: {
@@ -71,18 +72,18 @@ export async function POST(request: Request) {
         : undefined,
   };
 
-  // Determine backend URL to send to
-  const backendBase =
-    process.env.YEDII_BACKEND_API_URL?.trim().replace(/\/$/, "") ||
-    "http://localhost:3000";
-
-  const targetUrl = /^https?:\/\//i.test(backendBase)
-    ? `${backendBase}/api/v1/enterprise-inquiries`
-    : `http://localhost:3000/api/v1/enterprise-inquiries`;
+  if (!env.YEDII_BACKEND_API_URL) {
+    return NextResponse.json(
+      { error: "YEDII_BACKEND_API_URL is not configured." },
+      { status: 500 }
+    );
+  }
 
   try {
-    const upstreamRes = await fetch(targetUrl, {
-      method: "POST",
+    const upstreamRes = await fetch(
+      `${env.YEDII_BACKEND_API_URL}/enterprise-inquiries`,
+      {
+        method: "POST",
       headers: {
         "Content-Type": "application/json",
       },

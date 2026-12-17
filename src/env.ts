@@ -27,6 +27,13 @@ const appUrl =
   process.env.NEXT_PUBLIC_APP_URL ||
   (nodeEnv === "production" ? "https://yedii.com" : `http://localhost:${port}`);
 
+const rawBackendUrl = (process.env.YEDII_BACKEND_API_URL || "")
+  .trim()
+  .replace(/^["']|["']$/g, "")
+  .trim()
+  .replace(/\/+$/, "");
+const backendApiUrl = /^https?:\/\//i.test(rawBackendUrl) ? rawBackendUrl : undefined;
+
 export const env: EnvConfig = {
   NODE_ENV: nodeEnv,
   PORT: Number.isNaN(port) ? 4001 : port,
@@ -40,7 +47,7 @@ export const env: EnvConfig = {
   REDDIT_URL: process.env.NEXT_PUBLIC_REDDIT_URL || process.env.REDDIT_URL || "https://reddit.com/r/yedii",
   INDUSTRIES_URL: process.env.NEXT_PUBLIC_INDUSTRIES_URL || process.env.INDUSTRIES_URL || "/customers",
   YEDII_API_KEY: process.env.YEDII_API_KEY,
-  YEDII_BACKEND_API_URL: process.env.YEDII_BACKEND_API_URL,
+  YEDII_BACKEND_API_URL: backendApiUrl,
   isDevelopment: nodeEnv === "development",
   isProduction: nodeEnv === "production",
   isTest: nodeEnv === "test",
