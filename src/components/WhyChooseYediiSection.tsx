@@ -26,24 +26,24 @@ const differentiators: DifferentiatorCard[] = [
   },
   {
     icon: Database,
-    title: "Your Knowledge, Your AI",
+    title: "Your Data, Your AI",
     description: "Connect websites, PDFs, and text content to build knowledge-grounded AI agents.",
     linkText: "View Knowledge Base",
-    linkHref: "#features",
+    linkHref: "/knowledge-base",
   },
   {
     icon: Sliders,
     title: "Complete Customization",
     description: "Customize agent personality, instructions, behavior, appearance, and customer experiences.",
     linkText: "See Customization",
-    linkHref: "#playground",
+    linkHref: "/builder",
   },
   {
     icon: PlaySquare,
-    title: "Safe Testing Playground",
+    title: "Ai Playground",
     description: "Test your AI agents safely with realistic customer interactions before deployment.",
     linkText: "Try the Playground",
-    linkHref: "#playground",
+    linkHref: "/ai-playground",
   },
 ];
 
