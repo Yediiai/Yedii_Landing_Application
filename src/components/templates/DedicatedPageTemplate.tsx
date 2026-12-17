@@ -77,12 +77,12 @@ export interface DedicatedPageProps {
     subtitle: string;
     steps: StepItem[];
   };
-  useCases: {
+  useCases?: {
     title: string;
     subtitle: string;
     items: UseCaseItem[];
   };
-  benefits: {
+  benefits?: {
     title: string;
     subtitle: string;
     items: BenefitMetric[];
@@ -296,81 +296,85 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
         </section>
 
         {/* E. Use Cases */}
-        <section className="py-12 bg-white border-y border-[#E8E9EC]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {props.useCases && (
+          <section className="py-12 bg-white border-y border-[#E8E9EC]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-2xl mx-auto mb-10">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+                  Real-World Scenarios
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
+                  {props.useCases.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
+                  {props.useCases.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {props.useCases.items.map((uc, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#FAFAFA] rounded-[14px] border border-[#E8E9EC] p-6 flex flex-col justify-between shadow-2xs hover:border-[#D0D3D9] transition-all"
+                  >
+                    <div>
+                      <span className="text-[11px] font-semibold text-[#141C2E] bg-white border border-[#E0E2E6] px-2.5 py-0.5 rounded-full">
+                        {uc.industry}
+                      </span>
+                      <h3 className="text-[16px] font-bold text-[#141C2E] mt-3">
+                        {uc.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#6B7280] mt-2 leading-relaxed">
+                        {uc.desc}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-xs font-semibold text-[#141C2E] flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#141C2E] shrink-0" />
+                      <span>{uc.outcome}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* F. Benefits */}
+        {props.benefits && (
+          <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
-                Real-World Scenarios
+                Measurable Outcomes
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
-                {props.useCases.title}
+                {props.benefits.title}
               </h2>
               <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
-                {props.useCases.subtitle}
+                {props.benefits.subtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {props.useCases.items.map((uc, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {props.benefits.items.map((b, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#FAFAFA] rounded-[14px] border border-[#E8E9EC] p-6 flex flex-col justify-between shadow-2xs hover:border-[#D0D3D9] transition-all"
+                  className="bg-white rounded-[14px] border border-[#E8E9EC] p-6 text-center shadow-2xs"
                 >
-                  <div>
-                    <span className="text-[11px] font-semibold text-[#141C2E] bg-white border border-[#E0E2E6] px-2.5 py-0.5 rounded-full">
-                      {uc.industry}
-                    </span>
-                    <h3 className="text-[16px] font-bold text-[#141C2E] mt-3">
-                      {uc.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#6B7280] mt-2 leading-relaxed">
-                      {uc.desc}
-                    </p>
+                  <div className="text-3xl sm:text-4xl font-extrabold text-[#141C2E]">
+                    {b.value}
                   </div>
-
-                  <div className="mt-4 pt-3 border-t border-[#E8E9EC] text-xs font-semibold text-[#141C2E] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#141C2E] shrink-0" />
-                    <span>{uc.outcome}</span>
+                  <div className="text-xs font-bold text-[#141C2E] mt-1.5">
+                    {b.label}
                   </div>
+                  <p className="text-[11.5px] text-[#6B7280] mt-1 leading-snug">
+                    {b.desc}
+                  </p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* F. Benefits */}
-        <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
-              Measurable Outcomes
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
-              {props.benefits.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
-              {props.benefits.subtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {props.benefits.items.map((b, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-[14px] border border-[#E8E9EC] p-6 text-center shadow-2xs"
-              >
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#141C2E]">
-                  {b.value}
-                </div>
-                <div className="text-xs font-bold text-[#141C2E] mt-1.5">
-                  {b.label}
-                </div>
-                <p className="text-[11.5px] text-[#6B7280] mt-1 leading-snug">
-                  {b.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* G. FAQ Section */}
         {props.faqs && (

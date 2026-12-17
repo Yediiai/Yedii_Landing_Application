@@ -107,40 +107,6 @@ export default function AiAgentsPage() {
           },
         ],
       }}
-      useCases={{
-        title: "Specialized agent roles in active production",
-        subtitle: "See how organizations structure multi-agent workflows.",
-        items: [
-          {
-            industry: "Enterprise SaaS",
-            title: "Developer Onboarding Agent",
-            desc: "Answers complex REST API questions, formats curl code examples, and explains authentication flows.",
-            outcome: "92% developer satisfaction rating",
-          },
-          {
-            industry: "B2B E-Commerce",
-            title: "Wholesale Order Specialist",
-            desc: "Checks warehouse inventory levels, calculates volume discounts, and generates custom quote links in real time.",
-            outcome: "+22% faster quote turnaround",
-          },
-          {
-            industry: "Healthcare Tech",
-            title: "Patient Intake & Triage Agent",
-            desc: "Collects intake information, verifies insurance coverage documents, and routes complex cases to clinical staff.",
-            outcome: "Zero HIPAA compliance breaches",
-          },
-        ],
-      }}
-      benefits={{
-        title: "Why enterprise leaders scale with Yedii AI Agents",
-        subtitle: "Measurable impact across efficiency, response speed, and customer satisfaction.",
-        items: [
-          { value: "10 mins", label: "Time to Deploy", desc: "No custom coding or machine learning pipelines required." },
-          { value: "95+", label: "Languages Handled", desc: "Native multi-language understanding across all touchpoints." },
-          { value: "75%", label: "Deflection Rate", desc: "Frees support teams from repetitive tier-1 triage." },
-          { value: "100%", label: "Role Alignment", desc: "Strict system instructions guarantee brand-safe answers." },
-        ],
-      }}
       cta={{
         title: "Build your first specialized AI agent today",
         subtitle: "Deploy production-grade conversational agents in 10 minutes with our 14-day free trial.",
