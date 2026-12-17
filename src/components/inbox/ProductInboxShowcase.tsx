@@ -175,9 +175,9 @@ export function ProductInboxShowcase() {
 
   return (
     <div className="product-showcase-scope w-full rounded-2xl border border-[#E8E9EC] bg-white shadow-sm overflow-hidden text-[#17181C]">
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[520px] lg:h-[540px]">
         {/* A. Left Column: Conversation Sidebar */}
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EAEAEC] flex flex-col">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EAEAEC] flex flex-col min-h-0">
           <div className="p-4 border-b border-[#F0F1F3] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-[#141C2E]">Inbox</span>
@@ -211,7 +211,7 @@ export function ProductInboxShowcase() {
             </div>
           </div>
 
-          <div className="divide-y divide-[#F4F5F7] overflow-y-auto flex-1">
+          <div className="divide-y divide-[#F4F5F7] overflow-y-auto flex-1 min-h-0">
             {filteredThreads.map((thread) => {
               const active = thread.id === activeThread.id;
               const lastMsg = thread.messages[thread.messages.length - 1];
@@ -267,7 +267,7 @@ export function ProductInboxShowcase() {
         </div>
 
         {/* B. Middle Column: Conversation Workspace */}
-        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#EAEAEC] flex flex-col bg-[#FAFAFA]">
+        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#EAEAEC] flex flex-col min-h-0 bg-[#FAFAFA]">
           <div className="bg-white px-4 py-3 border-b border-[#F0F1F3] flex items-center justify-between gap-2">
             <div>
               <div className="text-xs font-semibold text-[#17181C]">{activeThread.customer}</div>
@@ -296,7 +296,7 @@ export function ProductInboxShowcase() {
             </button>
           </div>
 
-          <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px]">
+          <div className="flex-1 min-h-0 p-4 space-y-3 overflow-y-auto max-h-[340px] lg:max-h-none">
             {activeThread.messages.map((msg) => (
               <div
                 key={msg.id}

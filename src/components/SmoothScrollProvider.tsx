@@ -31,6 +31,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         touchMultiplier: 1.6,
         autoRaf: true,
         anchors: true,
+        allowNestedScroll: true,
         prevent: (node) => {
           return (
             node.id === "yedii-chat-widget" ||
@@ -39,7 +40,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
             Boolean(node.closest?.("[data-lenis-prevent]")) ||
             node.tagName === "TEXTAREA" ||
             node.tagName === "SELECT" ||
-            Boolean(node.closest?.('[role="dialog"], dialog, pre, .overflow-y-auto, .overflow-x-auto'))
+            Boolean(node.closest?.('[role="dialog"], dialog'))
           );
         },
       });

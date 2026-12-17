@@ -190,9 +190,9 @@ Step 2 – Test & Deploy
       </div>
 
       {/* 2. Main Canvas */}
-      <div className="flex-1 flex flex-col justify-between bg-white">
+      <div className="flex-1 min-h-0 min-w-0 h-full flex flex-col justify-between bg-white">
         {/* Top Header Bar */}
-        <div className="h-[48px] px-5 border-b border-[#E8E9EC] flex items-center justify-between">
+        <div className="h-[48px] px-5 border-b border-[#E8E9EC] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <PanelLeft className="w-4 h-4 text-[#8A9099] hidden sm:block" />
             <h3 className="text-[14px] font-semibold text-[#141C2E]">Playground</h3>
@@ -276,7 +276,7 @@ Step 2 – Test & Deploy
         </div>
 
         {/* Bottom Input Area & Model Bar */}
-        <div className="p-4 sm:p-5 border-t border-[#F0F1F3] bg-white">
+        <div className="p-4 sm:p-5 border-t border-[#F0F1F3] bg-white shrink-0">
           {/* Quick Prompts Chips */}
           <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
             <span className="text-[11px] text-[#8A9099] font-medium mr-1">Suggested:</span>

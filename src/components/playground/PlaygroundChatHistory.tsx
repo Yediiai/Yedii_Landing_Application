@@ -113,7 +113,7 @@ export function PlaygroundChatHistory({
       </div>
 
       {/* Wrap Container */}
-      <div className="w-full p-[6px] pb-[10px] gap-[4px] flex flex-col flex-1 overflow-y-auto scrollbar-hide">
+      <div className="w-full p-[6px] pb-[10px] gap-[4px] flex flex-col flex-1 min-h-0 overflow-y-auto scrollbar-hide">
         {(isLoadingConversations || (isLoadingHistory && !hasConversations)) ? (
           <div className="flex flex-col gap-1 w-full animate-pulse">
             {Array.from({ length: 8 }).map((_, i) => (

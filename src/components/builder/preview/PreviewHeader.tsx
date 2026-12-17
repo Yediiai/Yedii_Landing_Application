@@ -385,7 +385,7 @@ export function PreviewHeader({
 
       {/* History Drawer View */}
       {showHistory && (
-        <div className="flex-1 overflow-y-auto px-4 py-3 space-y-1 builder-scrollbar select-none animate-in fade-in duration-150">
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-1 builder-scrollbar select-none animate-in fade-in duration-150">
           <button
             type="button"
             onClick={handleNewChat}

@@ -117,9 +117,9 @@ export function BuilderSidebar({
   };
 
   return (
-    <aside className="w-[360px] h-full bg-white border-l border-[#EAEAEC] flex flex-col shrink-0 select-none z-10">
+    <aside className="w-full lg:w-[360px] h-[280px] lg:h-full min-h-0 bg-white border-t lg:border-t-0 lg:border-l border-[#EAEAEC] flex flex-col shrink-0 select-none z-10">
       {/* Scrollable Settings Panel */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[#F0F1F3] text-[13.5px] builder-scrollbar">
+      <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#F0F1F3] text-[13.5px] builder-scrollbar">
         {/* 1. Color Scheme & Colors */}
         <SidebarColorSection config={config} onChange={onChange} />
 
