@@ -23,7 +23,7 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
             {member.initials}
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#F4F5F7] border border-[#E8E9EC] text-[11px] font-semibold text-[#141C2E] uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#E8E9EC] text-[11px] font-semibold text-[#141C2E] uppercase tracking-wider">
             <Icon className="w-3.5 h-3.5 text-[#141C2E]" />
             <span>{member.accentBadge}</span>
           </span>
