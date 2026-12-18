@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Cookie, Shield, X, Check } from "lucide-react";
+import { Shield, X, Check } from "lucide-react";
 import {
   CookiePreferences,
   COOKIE_CONSENT_STORAGE_KEY,
@@ -182,99 +182,83 @@ export function CookieConsentManager() {
   return (
     <>
       {/* ========================================================================= */}
-      {/* 1. INITIAL BOTTOM-RIGHT COOKIE CONSENT BANNER                             */}
-      {/* (Non-blocking, no full-screen blur/backdrop, 20-24px from bottom-right)  */}
+      {/* 1. INITIAL BOTTOM-CENTER COOKIE CONSENT BANNER                            */}
+      {/* (Compact floating card centered at bottom, non-blocking)                  */}
       {/* ========================================================================= */}
       {isBannerOpen && !isPreferencesOpen && (
         <aside
           role="region"
           aria-label="Privacy and Cookie Preferences"
-          className="cookie-consent-scope fixed z-50 bottom-5 right-5 sm:bottom-6 sm:right-6 w-[calc(100vw-32px)] sm:w-[420px] max-w-[440px] bg-[#111113] text-zinc-200 border border-zinc-800/90 rounded-2xl shadow-[0_20px_45px_rgba(0,0,0,0.6)] p-5 animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-auto"
+          className="cookie-consent-scope fixed z-50 bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] sm:w-[calc(100vw-48px)] max-w-[540px] bg-[#161618]/98 backdrop-blur-md text-zinc-200 border border-zinc-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] px-5 py-4 animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-auto"
           style={{ borderRadius: "16px" }}
         >
-          {/* Header */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div
-                className="w-7 h-7 rounded-lg bg-zinc-850 border border-zinc-750 flex items-center justify-center text-zinc-300 shrink-0"
-                style={{ borderRadius: "8px" }}
+          {/* Body + Close Button */}
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-[12.5px] sm:text-[13px] text-zinc-300 leading-[1.55]">
+              We use essential cookies to keep Yedii working smoothly and securely. Optional cookies help us improve performance and understand usage — accept, reject, or manage them anytime. Learn more in our{" "}
+              <Link
+                href="/legal/cookie-policy"
+                className="font-medium text-white underline underline-offset-2 hover:text-zinc-200 transition-colors"
               >
-                <Cookie className="w-4 h-4 text-zinc-300" />
-              </div>
-              <h3 className="text-[13.5px] sm:text-[14px] font-semibold tracking-tight text-white">
-                Privacy &amp; Cookie Preferences
-              </h3>
-            </div>
+                Cookie Policy
+              </Link>
+              ,{" "}
+              <Link
+                href="/legal/privacy-policy"
+                className="font-medium text-white underline underline-offset-2 hover:text-zinc-200 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              , and{" "}
+              <Link
+                href="/legal/terms-of-service"
+                className="font-medium text-white underline underline-offset-2 hover:text-zinc-200 transition-colors"
+              >
+                Terms of Service
+              </Link>
+              .
+            </p>
             <button
               type="button"
               onClick={() => setIsBannerOpen(false)}
               aria-label="Close cookie banner"
-              className="text-zinc-400 hover:text-white p-1 rounded-md transition-colors cursor-pointer"
-              style={{ borderRadius: "6px" }}
+              className="text-zinc-400 hover:text-white p-1 -mr-1 -mt-0.5 rounded-full transition-colors cursor-pointer shrink-0"
+              style={{ borderRadius: "9999px" }}
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Body Description */}
-          <p className="text-[12.5px] text-zinc-400 leading-relaxed mt-2.5">
-            We use cookies to improve your experience, analyze website usage, and provide relevant updates. You can manage your preferences at any time.
-          </p>
-
-          {/* Policy Links */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500 mt-2.5">
-            <span>Learn more:</span>
-            <Link
-              href="/legal/privacy-policy"
-              className="text-zinc-400 hover:text-zinc-200 underline underline-offset-2 transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <Link
-              href="/legal/cookie-policy"
-              className="text-zinc-400 hover:text-zinc-200 underline underline-offset-2 transition-colors"
-            >
-              Cookie Policy
-            </Link>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <Link
-              href="/legal/terms-of-service"
-              className="text-zinc-400 hover:text-zinc-200 underline underline-offset-2 transition-colors"
-            >
-              Terms of Service
-            </Link>
-          </div>
-
-          {/* Action Buttons: Reject All, Customize, Accept All */}
-          <div className="flex items-center justify-between gap-2 pt-3.5 mt-3 border-t border-zinc-800/80">
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 mt-4">
             <button
               type="button"
               onClick={() => {
                 setIsBannerOpen(false);
                 setIsPreferencesOpen(true);
               }}
-              className="text-[12px] font-medium text-zinc-400 hover:text-white underline-offset-4 hover:underline transition-colors cursor-pointer py-1.5 px-1"
+              className="px-4 py-2 text-[12px] font-medium text-zinc-200 hover:text-white bg-transparent hover:bg-zinc-800/80 border border-zinc-700 rounded-full transition-all cursor-pointer active:scale-[0.98]"
+              style={{ borderRadius: "9999px" }}
             >
-              Customize
+              Cookies Settings
             </button>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleRejectOptional}
-                className="px-3 py-1.5 text-[12px] font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-750 hover:border-zinc-650 rounded-lg transition-all cursor-pointer shadow-xs active:scale-[0.98]"
-                style={{ borderRadius: "8px" }}
+                className="px-4 py-2 text-[12px] font-semibold text-zinc-950 bg-zinc-100 hover:bg-white rounded-full transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+                style={{ borderRadius: "9999px" }}
               >
                 Reject All
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="px-3.5 py-1.5 text-[12px] font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-lg transition-all cursor-pointer shadow-sm hover:shadow active:scale-[0.98]"
-                style={{ borderRadius: "8px" }}
+                className="px-4 py-2 text-[12px] font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-all cursor-pointer shadow-sm active:scale-[0.98]"
+                style={{ borderRadius: "9999px" }}
               >
-                Accept All
+                Accept All Cookies
               </button>
             </div>
           </div>
