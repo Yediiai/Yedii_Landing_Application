@@ -45,7 +45,7 @@ export function TrustedOrganizations() {
           {/* Left Copy */}
           <div className="lg:col-span-5">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15] max-w-md">
-              Trusted by 1000+ large and small next generation modern organizations across the globe.
+              From growing startups to established businesses, we&apos;re here to make support better.
             </h2>
           </div>
 
