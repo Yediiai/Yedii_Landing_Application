@@ -88,7 +88,7 @@ export function FaqSection() {
               Frequently Asked Questions
             </h2>
             <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-sm">
-              Learn how Yedii autonomous agents automate support, ground responses on company documents, and deliver verified zero-hallucination customer experiences.
+              Find answers to common questions about Yedii, how AI agents work, and how you can use your business knowledge to provide better customer support.
             </p>
           </div>
 
@@ -107,9 +107,8 @@ export function FaqSection() {
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#6B7280] shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#111827]" : ""
-                      }`}
+                      className={`w-4 h-4 text-[#6B7280] shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#111827]" : ""
+                        }`}
                     />
                   </button>
 
