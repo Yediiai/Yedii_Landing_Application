@@ -7,7 +7,7 @@ import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 export const metadata: Metadata = {
   title: "Our Team | Yedii — Engineering & Leadership",
   description:
-    "Meet the builders behind Yedii—Prashant Talele (Co-Founder & Backend Architect), Ansari Rehan (Frontend Engineer), and Rutik Khairnar (DevOps & Cloud Engineer).",
+    "Meet the builders behind Yedii—Prashant Talele (Founder & Backend Architect), Ansari Rehan (Frontend Engineer), and Rutik Khairnar (DevOps & Cloud Engineer).",
   alternates: { canonical: `${SITE_URL}/our-team` },
   openGraph: {
     title: "Our Team | Yedii",
