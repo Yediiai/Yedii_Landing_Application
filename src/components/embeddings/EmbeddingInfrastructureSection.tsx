@@ -312,11 +312,10 @@ export function EmbeddingInfrastructureSection() {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setDimension(d)}
-                          className={`px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold font-mono tabular-nums transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141C2E] ${
-                            active
-                              ? "bg-[#141C2E] text-white shadow-xs"
-                              : "text-zinc-500 hover:text-[#141C2E] hover:bg-zinc-50"
-                          }`}
+                          className={`px-2.5 sm:px-3.5 py-1.5 rounded-[7px] text-xs sm:text-[13px] font-semibold font-mono tabular-nums transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141C2E] ${active
+                            ? "bg-[#141C2E] text-white shadow-xs"
+                            : "text-zinc-500 hover:text-[#141C2E] hover:bg-zinc-50"
+                            }`}
                         >
                           {d}
                         </button>
@@ -325,7 +324,7 @@ export function EmbeddingInfrastructureSection() {
                   </div>
                 </div>
                 <p className="mt-2.5 text-[11.5px] text-zinc-500 leading-snug">
-                  Illustrative configurations. Available dimensions depend on the selected provider and model.
+                  Available dimensions depend on the selected provider and model.
                 </p>
               </div>
             </div>
