@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, Search, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles, Search } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductInboxShowcase } from "@/components/inbox/ProductInboxShowcase";
@@ -32,11 +32,6 @@ const INBOX_CAPABILITIES = [
     icon: Sparkles,
     title: "AI Summary & Sentiment",
     desc: "Inspect automatic conversation summaries, resolution status, and customer sentiment without reading every line.",
-  },
-  {
-    icon: Users,
-    title: "Seamless Team Handoff",
-    desc: "Step into any live AI conversation, reply directly from the composer, and resolve tickets in one place.",
   },
   {
     icon: CheckCircle2,
@@ -97,7 +92,7 @@ export default function InboxPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {INBOX_CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
