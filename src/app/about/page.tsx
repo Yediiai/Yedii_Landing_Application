@@ -28,19 +28,19 @@ export const metadata: Metadata = {
 const CAPABILITIES = [
   {
     title: "AI Support Agents",
-    description: "Intelligent agents that answer customer questions.",
+    description: "AI agents that help answer customer questions and provide support.",
   },
   {
     title: "Data Intelligence",
-    description: "Turn business knowledge into useful answers.",
+    description: "Connect your business information to give AI agents the context they need.",
   },
   {
     title: "Performance Insights",
-    description: "Understand conversations and support performance.",
+    description: "See how your AI agents perform and understand customer conversations.",
   },
   {
-    title: "Seamless Integration",
-    description: "Bring AI support to websites and customer touchpoints.",
+    title: "Easy Integration",
+    description: "Add AI-powered support to your website with a simple integration.",
   },
 ];
 
@@ -287,7 +287,7 @@ export default function AboutPage() {
                 What We Do
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans">
-                One Platform. Smarter Customer Experiences.
+                Everything You Need for Better Customer Support.
               </h2>
             </div>
 
