@@ -47,23 +47,25 @@ const CAPABILITIES = [
 const VALUES = [
   {
     number: "01",
-    title: "Trust First",
-    description: "Reliable answers, responsible AI, and customer data protection.",
+    title: "Built on Trust",
+    description:
+      "We take data privacy seriously and focus on delivering reliable AI experiences while keeping your business information protected.",
   },
   {
     number: "02",
-    title: "Innovation With Purpose",
-    description: "Build technology that solves real business problems.",
+    title: "Innovation That Matters",
+    description: "Building practical technology that helps businesses solve everyday challenges.",
   },
   {
     number: "03",
-    title: "Customer Obsessed",
-    description: "Every decision starts with the customer experience and measurable impact.",
+    title: "Customer First",
+    description:
+      "Everything we build starts with understanding customers and making their experience better.",
   },
   {
     number: "04",
-    title: "Clarity & Craft",
-    description: "Simple, fast, and dependable software built with care.",
+    title: "Simple by Design",
+    description: "We believe software should be easy to use, reliable, and built with care.",
   },
 ];
 
