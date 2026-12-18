@@ -34,14 +34,14 @@ const differentiators: DifferentiatorCard[] = [
   {
     icon: Sliders,
     title: "Complete Customization",
-    description: "Customize agent personality, instructions, behavior, appearance, and customer experiences.",
+    description: "Choose a chat template and customize its colors, layout, and appearance to fit your website and brand.",
     linkText: "See Customization",
     linkHref: "/builder",
   },
   {
     icon: PlaySquare,
     title: "Ai Playground",
-    description: "See how your AI agent handles real customer questions before launching it.",
+    description: "Try different customer questions, see how your AI agent responds, and make improvements before making it available to your customers.",
     linkText: "Try the Playground",
     linkHref: "/ai-playground",
   },
