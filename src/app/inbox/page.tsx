@@ -53,10 +53,6 @@ export default function InboxPage() {
       <main className="flex-1 product-showcase-scope">
         {/* Hero */}
         <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-4 shadow-2xs">
-            Shared Team Inbox
-          </div>
-
           <h1 className="text-3xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-[#141C2E] leading-[1.1] max-w-4xl mx-auto">
             Every Customer Conversation. One Unified Inbox.
           </h1>
