@@ -81,7 +81,7 @@ export default function AiPlaygroundPage() {
     <div className="min-h-screen bg-transparent text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white relative z-10">
       <Navbar />
 
-      <main className="flex-1 ai-playground-scope">
+      <main className="flex-1">
         {/* SECTION 01: ONE PLAYGROUND. MULTIPLE WAYS TO TEST AI. */}
         <PlaygroundModesSection />
 

@@ -104,7 +104,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
   const BadgeIcon = props.badge?.icon;
 
   return (
-    <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col relative z-10">
       <Navbar />
 
       <main className="flex-1 w-full pt-20 pb-10">
@@ -207,7 +207,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
 
         {/* C. Key Features */}
         {props.features && (
-          <section className="py-12 bg-white border-y border-[#E8E9EC]">
+          <section className="py-12 bg-transparent border-y border-[#E8E9EC]">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-2xl mx-auto mb-10">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
@@ -297,7 +297,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
 
         {/* E. Use Cases */}
         {props.useCases && (
-          <section className="py-12 bg-white border-y border-[#E8E9EC]">
+          <section className="py-12 bg-transparent border-y border-[#E8E9EC]">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-2xl mx-auto mb-10">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
@@ -378,7 +378,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
 
         {/* G. FAQ Section */}
         {props.faqs && (
-          <section className="py-12 bg-white border-t border-[#E8E9EC]">
+          <section className="py-12 bg-transparent border-t border-[#E8E9EC]">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-10">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">

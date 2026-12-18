@@ -162,8 +162,8 @@ const PROMPT_PRESETS: {
 
 function BezelFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="builder-preview-scope rounded-[22px] p-1.5 sm:p-2 bg-zinc-100/90 border border-zinc-200/90 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_24px_48px_-28px_rgba(20,28,46,0.22)] transition-all duration-300 hover:border-zinc-300/90">
-      <div className="rounded-[16px] bg-white border border-zinc-200/80 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+    <div className="p-1.5 sm:p-2 bg-zinc-100/90 border border-zinc-200 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_20px_40px_-24px_rgba(20,28,46,0.18)] transition-all duration-300 hover:border-zinc-300">
+      <div className="bg-white border border-zinc-200/90 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         {children}
       </div>
     </div>
@@ -741,7 +741,7 @@ export function PlaygroundModesSection() {
           </p>
 
           {/* Quick Anchor Navigation */}
-          <div className="builder-preview-scope mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-xl border border-zinc-200 bg-zinc-100/80 shadow-2xs">
+          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1 border border-zinc-200 bg-zinc-100/80 shadow-2xs">
             <a
               href="#mode-single"
               className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-[#141C2E] hover:bg-white transition-all"
@@ -771,8 +771,8 @@ export function PlaygroundModesSection() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-24"
           >
             <div className="lg:col-span-4 space-y-4">
-              <div className="builder-preview-scope inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                <span className="w-6 h-6 rounded-md bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
+                <span className="w-6 h-6 bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
                   01
                 </span>
                 Focused Evaluation
@@ -812,8 +812,8 @@ export function PlaygroundModesSection() {
             </div>
 
             <div className="lg:col-span-4 space-y-4 order-1 lg:order-2">
-              <div className="builder-preview-scope inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                <span className="w-6 h-6 rounded-md bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
+                <span className="w-6 h-6 bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
                   02
                 </span>
                 Side-by-Side View
@@ -845,8 +845,8 @@ export function PlaygroundModesSection() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-24"
           >
             <div className="lg:col-span-4 space-y-4">
-              <div className="builder-preview-scope inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                <span className="w-6 h-6 rounded-md bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
+                <span className="w-6 h-6 bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
                   03
                 </span>
                 Before You Deploy
