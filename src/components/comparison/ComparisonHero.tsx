@@ -1,27 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
 import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
 export function ComparisonHero({ comparison }: { comparison: CompetitorComparison }) {
   return (
     <section className="pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80">
-      {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-zinc-500">
-        <Link href="/" className="hover:text-zinc-900 transition-colors">
-          Home
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
-        <Link href="/#compare" className="hover:text-zinc-900 transition-colors">
-          Comparisons
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
-        <span className="font-medium text-zinc-900">
-          Yedii vs {comparison.name}
-        </span>
-      </nav>
-
       {/* Brand Identity Header */}
       <div className="flex items-center gap-3 mb-6">
         <div className="flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-3.5 py-1.5 shadow-2xs">
