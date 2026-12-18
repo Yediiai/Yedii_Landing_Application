@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Layers, SlidersHorizontal, Database, Plus } from "lucide-react";
+import { Layers, SlidersHorizontal, Plus } from "lucide-react";
 import {
   EMBEDDING_PROVIDERS,
   PROVIDER_SLOTS,
@@ -30,11 +30,6 @@ const FEATURES = [
     icon: SlidersHorizontal,
     title: "Custom Vector Dimensions",
     desc: "Configure supported embedding dimensions to balance retrieval quality, storage requirements, and performance.",
-  },
-  {
-    icon: Database,
-    title: "Unified Knowledge Infrastructure",
-    desc: "Transform business documents and data into searchable vector representations for intelligent AI agent responses.",
   },
 ];
 
@@ -163,14 +158,11 @@ export function EmbeddingInfrastructureSection() {
           {/* ---------------- Left: copy ---------------- */}
           <div className="lg:col-span-5 space-y-7">
             <div className="space-y-4">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-zinc-200 text-zinc-700 text-[11px] font-semibold tracking-[0.08em] uppercase shadow-2xs">
-                Flexible AI Infrastructure
-              </div>
               <h2
                 id="embedding-infra-heading"
                 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#141C2E] font-sans leading-[1.1]"
               >
-                Your Knowledge.
+                Your Data.
                 <br />
                 Your Models.
                 <br />
