@@ -31,7 +31,7 @@ const CAPABILITIES = [
     description: "Intelligent agents that answer customer questions.",
   },
   {
-    title: "Knowledge Intelligence",
+    title: "Data Intelligence",
     description: "Turn business knowledge into useful answers.",
   },
   {
@@ -223,14 +223,14 @@ export default function AboutPage() {
                         With Yedii
                       </div>
                       <div className="text-sm font-semibold text-white mt-1">
-                        Verified AI agents &amp; human focus
+                        Verified AI agents
                       </div>
-                      <p className="text-xs text-zinc-300 mt-1">
+                      <p className="text-xs text-white mt-1">
                         Agents resolve routine questions instantly while your team handles high-value
                         relationships.
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-emerald-400 shrink-0">Seconds</span>
+                    <span className="text-xs font-mono text-white shrink-0">Seconds</span>
                   </div>
                 </div>
               </div>
