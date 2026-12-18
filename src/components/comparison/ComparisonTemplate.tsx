@@ -13,7 +13,7 @@ import { ComparisonFAQ } from "./ComparisonFAQ";
 
 export function ComparisonTemplate({ comparison }: { comparison: CompetitorComparison }) {
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white">
+    <div className="min-h-screen bg-transparent text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white relative z-10">
       <Navbar />
 
       <main className="flex-1">
