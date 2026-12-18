@@ -54,12 +54,13 @@ export default function InboxPage() {
         {/* Hero */}
         <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
           <h1 className="text-3xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-[#141C2E] leading-[1.1] max-w-4xl mx-auto">
-            Every Customer Conversation. One Unified Inbox.
+            All Your Customer Conversations in One Place.
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-[#565C66] max-w-2xl mx-auto leading-relaxed">
-            Manage customer conversations in one organized workspace. Give your support team the
-            visibility and tools they need to deliver faster, more consistent customer experiences.
+            Manage customer conversations from a single inbox. Keep track of chats, review
+            conversation history, and make it easier for your team to stay organized and support
+            customers.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
