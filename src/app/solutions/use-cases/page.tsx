@@ -92,7 +92,7 @@ const TEAMS_LIST = [
 
 export default function UseCasesLandingPage() {
   return (
-    <div className="min-h-screen bg-[#FBFBFC] text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-[#141C2E] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col relative z-10">
       <Navbar />
 
       <main className="flex-1 w-full pt-20 pb-10">

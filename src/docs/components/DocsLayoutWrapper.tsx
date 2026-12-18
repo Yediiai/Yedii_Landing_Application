@@ -29,7 +29,7 @@ export function DocsLayoutWrapper({ children }: DocsLayoutWrapperProps) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white transition-colors">
+    <div className="min-h-screen bg-transparent text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white transition-colors relative z-10">
       {/* 1. Unified Single Documentation Header (No duplicate main Navbar) */}
       <DocsHeader
         onOpenSearch={() => setIsSearchOpen(true)}

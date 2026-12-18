@@ -91,7 +91,7 @@ function LegalLoadingShell() {
 
 export default function LegalDocumentPage({ params }: PageProps) {
   return (
-    <div className="min-h-screen bg-white text-zinc-900 flex flex-col font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-transparent text-zinc-900 flex flex-col font-sans selection:bg-black selection:text-white relative z-10">
       <Navbar />
 
       <main className="flex-1 pt-22 sm:pt-24 pb-12">
