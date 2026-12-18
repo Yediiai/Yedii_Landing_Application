@@ -19,8 +19,8 @@ interface DifferentiatorCard {
 const differentiators: DifferentiatorCard[] = [
   {
     icon: Brain,
-    title: "Business-Aware AI",
-    description: "AI agents understand business-specific information and deliver relevant responses.",
+    title: "Smarter Responsess",
+    description: "Your AI agents use your business information to answer customer questions and provide helpful, relevant responses.",
     linkText: "Explore Platform",
     linkHref: "#features",
   },
