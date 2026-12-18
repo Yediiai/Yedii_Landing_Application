@@ -79,7 +79,7 @@ export function LazyInteractivePlayground() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-zinc-100 text-zinc-800 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-800 text-xs font-semibold mb-2 shadow-2xs">
             Live Platform Showcase
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
