@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 interface FaqItem {
   q: string;
   a: string;
+  link?: { label: string; href: string };
 }
 
 export function FaqSection() {
@@ -13,52 +15,45 @@ export function FaqSection() {
 
   const faqs: FaqItem[] = [
     {
-      q: "1. What does Yedii do?",
-      a: "Yedii is an autonomous AI customer support and workflow agent platform. It connects directly to your company knowledge base, documentation, and operational databases to resolve up to 75% of tier-1 customer inquiries instantly with cited, zero-hallucination answers.",
+      q: "1. What is Yedii?",
+      a: "Yedii is an AI agent platform for customer support. You connect your company’s knowledge (your website, PDFs, Notion pages, help docs) and Yedii builds an AI agent that answers your customers’ questions, guides them, and helps resolve issues 24/7. Every answer is based on your own content.",
     },
     {
-      q: "2. How does Yedii prevent hallucinations and ensure accurate responses?",
-      a: "Yedii uses isolated Retrieval-Augmented Generation (RAG) with strict semantic guardrails. When an inquiry arrives, Yedii fetches exact reference passages from your approved knowledge sources and grounds every word exclusively on cited facts. If confidence is below your threshold, it automatically falls back to human escalation.",
+      q: "2. How long does it take to set up an agent?",
+      a: "Most teams go live in under 5 minutes. Sign up, add your website URL or upload documents, customize your agent’s tone and appearance, test it in the Playground, and add the widget to your site. You don’t need any coding.",
     },
     {
-      q: "3. What channels can I deploy Yedii agents to?",
-      a: "A single Yedii agent can be deployed across your website (via our embeddable web widget), WhatsApp Business API, Slack, Microsoft Teams, and email, with synchronized context and shared conversational history across all touchpoints.",
+      q: "3. What data sources can I train my agent on?",
+      a: "You can add website URLs (Yedii crawls them), PDF files, plain text, and Notion pages. On paid plans you can re-crawl and re-train at any time, so the agent stays current when your content changes.",
     },
     {
-      q: "4. How does human-in-the-loop escalation work?",
-      a: "You can configure sentiment triggers, keyword alerts, or confidence thresholds. When an escalation triggers, Yedii pauses automated responses and seamlessly routes the conversation to your team's existing helpdesk (Zendesk, Intercom, Freshdesk) or the Yedii Shared Inbox with complete conversation history and context.",
+      q: "4. Where can I deploy my Yedii agent?",
+      a: "Add Yedii to your website with our embeddable chat widget.",
     },
     {
-      q: "5. Is our company and customer data secure and private?",
-      a: "Yes. Yedii provides enterprise-grade tenant isolation with contractually enforced Zero Data Retention (ZDR). Your uploaded documents, internal tickets, and chat transcripts are never logged, exposed to third parties, or used to train public foundation models.",
+      q: "5. Can I customize how the agent looks and behaves?",
+      a: "Yes. You can set the agent’s name, personality, instructions, and widget appearance. Paid plans also let you remove Yedii branding, and the Pro plan includes advanced customization.",
     },
     {
-      q: "6. What file formats and data integrations does Yedii support?",
-      a: "Yedii natively ingests PDFs, Word documents, CSVs, Notion pages, website URLs, Confluence workspaces, and internal knowledge handbooks. Vector embeddings sync automatically whenever you update your source files.",
+      q: "6. How does Yedii make sure answers are accurate?",
+      a: "Yedii answers only from the knowledge you provide, and it shows which source each answer came from. If the agent isn’t confident, it won’t guess. It hands the conversation to your team instead. You can test any scenario in the Playground before going live.",
     },
     {
-      q: "7. Which AI foundation models power Yedii?",
-      a: "Yedii features hybrid multi-model routing supporting Claude 3.5 Sonnet, GPT-4o, GPT-4o mini, Gemini 1.5 Pro, and private fine-tuned weights. You can assign lightweight models to routine queries and frontier reasoning models to complex technical questions.",
+      q: "7. Which AI models does Yedii use? Can I choose?",
+      a: "Yes, you choose. Yedii supports leading AI models, including those from OpenAI, Anthropic (Claude), Google (Gemini), Mistral, Meta (Llama), DeepSeek, Cohere, and xAI (Grok). You can pick the model for each agent, and the models available to you depend on your plan. Higher plans unlock more advanced models.",
     },
     {
-      q: "8. What is the Model Context Protocol (MCP) support in Yedii?",
-      a: "Model Context Protocol (MCP) is an open standard allowing external AI assistants (like Claude Desktop or developer IDEs) to securely read and query your Yedii knowledge base and trigger workflows as an authenticated tool server.",
+      q: "8. What languages does Yedii support?",
+      a: "Yedii replies in your customer’s language automatically. If a customer writes in their own language, the agent answers in that same language, even if your documents are only in English. No extra setup or translation is needed.",
     },
     {
-      q: "9. How fast does it take to set up and go live with an agent?",
-      a: "Most teams deploy their first operational agent in under 10 minutes. Simply upload your knowledge files or connect your website URL, test your agent in the interactive playground, and paste our single-line JavaScript snippet into your website.",
+      q: "9. Is my company’s and my customers’ data secure?",
+      a: "Yes. Each customer’s data is kept fully isolated from other accounts. Your data is used only to train your own Yedii agent. See our Privacy Policy, DPA, and AI Usage Policy for details.",
     },
     {
-      q: "10. Can Yedii perform actions, such as checking order status or booking meetings?",
-      a: "Yes. Through custom webhooks and API actions, Yedii agents can look up real-time database records, track shipping updates, check account balances, schedule calendar invites, and trigger CRM workflows securely.",
-    },
-    {
-      q: "11. What languages does Yedii support for global customers?",
-      a: "Yedii natively supports automated multilingual comprehension and translation across 95+ languages, automatically matching the customer's native language with culturally accurate, context-aware responses.",
-    },
-    {
-      q: "12. How does pricing work, and is there a free trial?",
-      a: "Yedii offers a transparent 14-day free trial on all plans with no credit card required. Paid plans scale based on monthly conversation volume and team seats, from startup tiers to custom dedicated VPC enterprise deployments.",
+      q: "10. How does pricing work? Is there a free plan?",
+      a: "Yes, you can start on the Free plan forever, with no credit card required. Paid plans scale with the number of agents, monthly AI credits, and storage. You can choose monthly or yearly billing, and yearly billing saves you more. Enterprise has custom limits.",
+      link: { label: "See pricing →", href: "/pricing" },
     },
   ];
 
@@ -97,7 +92,7 @@ export function FaqSection() {
             </p>
           </div>
 
-          {/* Right Column: 12 Numbered Accordion FAQs */}
+          {/* Right Column: 10 Numbered Accordion FAQs */}
           <div className="lg:col-span-8 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
             {faqs.map((faq, idx) => {
               const isOpen = openIdx === idx;
@@ -121,6 +116,17 @@ export function FaqSection() {
                   {isOpen && (
                     <div className="pb-5 pt-1 text-sm sm:text-[15px] text-[#4B5563] leading-relaxed pr-8">
                       {faq.a}
+                      {faq.link && (
+                        <>
+                          {" "}
+                          <Link
+                            href={faq.link.href}
+                            className="font-semibold text-[#111827] hover:underline"
+                          >
+                            {faq.link.label}
+                          </Link>
+                        </>
+                      )}
                     </div>
                   )}
                 </div>
