@@ -17,7 +17,6 @@ import {
   Settings2,
   TrendingUp,
   HeartHandshake,
-  ShieldCheck,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -100,11 +99,6 @@ export default function UseCasesLandingPage() {
         {/* A. HERO SECTION                                          */}
         {/* ======================================================== */}
         <section className="py-10 md:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-zinc-900" />
-            <span>Enterprise Solutions &amp; Use Cases</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#141C2E] leading-tight max-w-4xl mx-auto">
             One AI platform. Multiple ways to serve your customers.
           </h1>
