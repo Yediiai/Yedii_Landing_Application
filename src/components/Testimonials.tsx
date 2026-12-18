@@ -84,7 +84,7 @@ export function Testimonials() {
             What our customers say?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#6B7280] leading-relaxed">
-            Brands that deploy autonomous agents with Yedii resolve support tickets faster, eliminate hallucinations, and scale operations effortlessly.
+            See how businesses use Yedii to improve customer support, answer questions faster, and make everyday customer interactions easier.
           </p>
         </div>
       </div>
