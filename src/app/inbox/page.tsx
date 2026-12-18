@@ -89,9 +89,6 @@ export default function InboxPage() {
         <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
-                Conversation Management
-              </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E]">
                 Full Visibility Into Every Conversation.
               </h2>
