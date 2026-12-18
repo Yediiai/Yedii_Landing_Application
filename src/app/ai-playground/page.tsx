@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   SlidersHorizontal,
   MessageSquare,
   Copy,
@@ -12,7 +10,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { ProductPlaygroundShowcase } from "@/components/playground/ProductPlaygroundShowcase";
+import { PlaygroundModesSection } from "@/components/playground/PlaygroundModesSection";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
@@ -84,37 +82,8 @@ export default function AiPlaygroundPage() {
       <Navbar />
 
       <main className="flex-1 ai-playground-scope">
-        {/* SECTION 01: PRODUCT HERO */}
-        <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-[#141C2E] leading-[1.1] max-w-4xl mx-auto">
-            One Platform. Multiple AI Models. Smarter Customer Support.
-          </h1>
-
-          <p className="mt-5 text-base sm:text-lg text-[#565C66] max-w-2xl mx-auto leading-relaxed">
-            Bring your business knowledge to life. Test AI models, experiment with prompts, and see how your AI agent understands and responds to real customer questions.
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href="#playground-preview"
-              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#141C2E] text-white text-sm font-semibold hover:bg-black transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
-            >
-              <span>Explore AI Playground</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link
-              href="https://app.yedii.com/signup"
-              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-white text-[#141C2E] text-sm font-semibold border border-[#E0E2E6] hover:bg-zinc-50 transition-colors inline-flex items-center justify-center shadow-2xs"
-            >
-              Get Started
-            </Link>
-          </div>
-        </section>
-
-        {/* SECTION 02: INTERACTIVE AI PLAYGROUND PREVIEW */}
-        <section id="playground-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <ProductPlaygroundShowcase />
-        </section>
+        {/* SECTION 01: ONE PLAYGROUND. MULTIPLE WAYS TO TEST AI. */}
+        <PlaygroundModesSection />
 
         {/* SECTION 03: MODEL SELECTION FREEDOM */}
         <section className="py-10 md:py-12 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/70">
