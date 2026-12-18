@@ -2,15 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  cacheComponents: true,
-  partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
-  },
-  experimental: {
-    cpus: 4,
-    agentUpgrade: "security",
-    optimizePackageImports: ["lucide-react"],
   },
 
   async redirects() {
