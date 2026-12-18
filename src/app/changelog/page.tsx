@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  History,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -128,10 +127,6 @@ export default function ChangelogPage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="pt-24 pb-10 px-4 md:px-8 max-w-4xl mx-auto border-b border-[#141C2E]/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
-            <History className="w-3.5 h-3.5 text-zinc-600" />
-            Product Updates & Release Log
-          </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#141C2E] mb-6 font-sans">
             Changelog
           </h1>
@@ -160,7 +155,6 @@ export default function ChangelogPage() {
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 text-[#141C2E] border border-[#E5E7EB]">
                       {rel.badge}
                     </span>
-                    <span className="text-[11px] font-mono text-zinc-400">Production Build</span>
                   </div>
 
                   <p className="text-sm text-zinc-700 font-medium mb-6 leading-relaxed">

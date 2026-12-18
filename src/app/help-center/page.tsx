@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  LifeBuoy,
   Search,
   CreditCard,
   Bot,
@@ -9,11 +7,7 @@ import {
   Sliders,
   Share2,
   AlertCircle,
-  Mail,
-  MessageSquare,
   CheckCircle2,
-  ArrowRight,
-  ExternalLink,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -130,18 +124,6 @@ export default function HelpCenterPage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="pt-24 pb-10 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E]">
-              <LifeBuoy className="w-3.5 h-3.5 text-zinc-600" />
-              Yedii Help Center & Support
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#141C2E]">
-              <span className="w-2 h-2 rounded-full bg-[#141C2E] animate-pulse" />
-              All Systems Operational (99.99%)
-            </div>
-          </div>
-
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#141C2E] mb-6 font-sans">
             How can we help you today?
           </h1>
@@ -216,66 +198,6 @@ export default function HelpCenterPage() {
           </div>
         </section>
 
-        {/* Contact Support Channels */}
-        <section className="py-10 px-4 md:px-8 bg-[#141C2E] text-white">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-wider text-emerald-400 font-mono font-semibold">
-                Direct Assistance
-              </span>
-              <h2 className="text-2xl md:text-3xl font-bold font-sans mt-2 mb-3">
-                Still need help? We’re here for you.
-              </h2>
-              <p className="text-zinc-400 text-xs md:text-sm">
-                Our customer engineering and support teams respond promptly to resolve any questions.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#1C253B] border border-white/10 rounded-2xl p-6 text-center flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
-                  <Mail className="w-5 h-5 text-emerald-400" />
-                </div>
-                <h3 className="font-bold text-base mb-1">Email Support</h3>
-                <p className="text-xs text-zinc-400 mb-4">Average response under 2 hours during business hours.</p>
-                <a
-                  href="mailto:support@yedii.com"
-                  className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 mt-auto"
-                >
-                  support@yedii.com <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-              <div className="bg-[#1C253B] border border-white/10 rounded-2xl p-6 text-center flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
-                  <MessageSquare className="w-5 h-5 text-blue-400" />
-                </div>
-                <h3 className="font-bold text-base mb-1">Live AI Assistant</h3>
-                <p className="text-xs text-zinc-400 mb-4">Chat 24/7 with our AI support agent trained on all Yedii docs.</p>
-                <Link
-                  href="/ai-playground"
-                  className="text-xs font-semibold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 mt-auto"
-                >
-                  Launch Assistant <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-              <div className="bg-[#1C253B] border border-white/10 rounded-2xl p-6 text-center flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
-                  <ExternalLink className="w-5 h-5 text-purple-400" />
-                </div>
-                <h3 className="font-bold text-base mb-1">Enterprise Slack Connect</h3>
-                <p className="text-xs text-zinc-400 mb-4">Dedicated private Slack channel for Enterprise plan customers.</p>
-                <Link
-                  href="/pricing"
-                  className="text-xs font-semibold text-purple-400 hover:text-purple-300 inline-flex items-center gap-1 mt-auto"
-                >
-                  Learn About Enterprise <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
