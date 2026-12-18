@@ -10,12 +10,13 @@ export function TeamHero() {
       </div>
 
       <h1 className="text-4xl sm:text-5xl md:text-[54px] font-bold tracking-tight text-[#141C2E] leading-[1.08] max-w-3xl mx-auto">
-        The builders behind Yedii.
+        The People Behind Yedii
       </h1>
 
       <p className="mt-5 text-base sm:text-lg text-[#565C66] max-w-2xl mx-auto leading-relaxed">
-        A focused engineering and product team building autonomous AI customer support—combining
-        resilient backend intelligence, thoughtful frontend craft, and reliable cloud infrastructure.
+        We’re a team of builders who enjoy solving real problems with technology. From AI and
+        backend engineering to product design and infrastructure, we work together to build a
+        better customer support experience.
       </p>
 
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
