@@ -27,7 +27,7 @@ const differentiators: DifferentiatorCard[] = [
   {
     icon: Database,
     title: "Your Data, Your AI",
-    description: "Connect websites, PDFs, and text content to build knowledge-grounded AI agents.",
+    description: "Connect your website, PDFs, and documents to give your AI agents the knowledge they need to understand your business and help your customers.",
     linkText: "View Knowledge Base",
     linkHref: "/knowledge-base",
   },
