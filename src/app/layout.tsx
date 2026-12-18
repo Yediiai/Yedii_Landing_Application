@@ -34,6 +34,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: [{ url: "/Yedii.svg", type: "image/svg+xml" }],
+    shortcut: "/Yedii.svg",
+    apple: "/Yedii.svg",
+  },
   title: {
     default: "Yedii | Autonomous AI Agent Platform",
     template: "%s | Yedii",
