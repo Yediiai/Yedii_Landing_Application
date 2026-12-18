@@ -9,7 +9,6 @@ import { AICapabilitiesComparison } from "./AICapabilitiesComparison";
 import { PricingComparison } from "./PricingComparison";
 import { ProsAndConsiderations } from "./ProsAndConsiderations";
 import { WhyChooseYedii } from "./WhyChooseYedii";
-import { ComparisonFAQ } from "./ComparisonFAQ";
 
 export function ComparisonTemplate({ comparison }: { comparison: CompetitorComparison }) {
   return (
@@ -37,9 +36,6 @@ export function ComparisonTemplate({ comparison }: { comparison: CompetitorCompa
 
         {/* G. Why Choose Yedii? */}
         <WhyChooseYedii />
-
-        {/* H. Frequently Asked Questions */}
-        <ComparisonFAQ faqs={comparison.faqs} competitorName={comparison.name} />
       </main>
 
       <Footer />
