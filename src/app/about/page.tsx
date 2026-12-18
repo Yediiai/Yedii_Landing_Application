@@ -79,10 +79,6 @@ export default function AboutPage() {
         <section className="pt-24 pb-10 md:pt-28 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] shadow-2xs">
-                About Yedii
-              </div>
-
               <h1 className="text-4xl sm:text-5xl md:text-[54px] font-bold tracking-tight text-[#141C2E] font-sans leading-[1.08]">
                 Better conversations. Smarter support. Powered by AI.
               </h1>
@@ -158,11 +154,6 @@ export default function AboutPage() {
                   <circle cx="180" cy="140" r="24" fill="#141C2E" />
                   <circle cx="180" cy="140" r="8" fill="#FFFFFF" />
                 </svg>
-
-                <div className="relative mt-4 pt-4 border-t border-[#E8E9EC]/80 flex items-center justify-between text-xs text-[#6B7280] font-mono">
-                  <span>Grounded Knowledge</span>
-                  <span className="text-[#141C2E] font-semibold">Autonomous Resolution</span>
-                </div>
               </div>
             </div>
           </div>
