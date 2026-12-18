@@ -71,6 +71,19 @@ const DynamicEmbeddingModels = dynamic(
   }
 );
 
+const DynamicEmbeddingInfrastructure = dynamic(
+  () =>
+    import("./embeddings/EmbeddingInfrastructureSection").then(
+      (m) => m.EmbeddingInfrastructureSection
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <SectionPlaceholder id="embeddings" minHeightClass="min-h-[880px]" />
+    ),
+  }
+);
+
 const DynamicPricingSection = dynamic(
   () => import("./PricingSection").then((m) => m.PricingSection),
   {
@@ -95,6 +108,14 @@ export function LazyEmbeddingModels() {
   return (
     <LazyViewportMount id="embeddings" minHeightClass="min-h-[680px]">
       <DynamicEmbeddingModels />
+    </LazyViewportMount>
+  );
+}
+
+export function LazyEmbeddingInfrastructure() {
+  return (
+    <LazyViewportMount id="embeddings" minHeightClass="min-h-[880px]">
+      <DynamicEmbeddingInfrastructure />
     </LazyViewportMount>
   );
 }

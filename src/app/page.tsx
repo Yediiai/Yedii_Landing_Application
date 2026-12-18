@@ -35,7 +35,7 @@ import { Hero } from "@/components/Hero";
 import { LazyInteractivePlayground } from "@/components/LazyInteractivePlayground";
 import { TrustedOrganizations } from "@/components/TrustedOrganizations";
 import {
-  LazyEmbeddingModels,
+  LazyEmbeddingInfrastructure,
   LazyPricingSection,
   LazyFaqSection,
 } from "@/components/LazyBelowFoldSections";
@@ -59,8 +59,8 @@ export default function Home() {
         {/* Trusted Organizations 3x3 Grid */}
         <TrustedOrganizations />
 
-        {/* Interactive Embedding Models Comparison */}
-        <LazyEmbeddingModels />
+        {/* Multi-Provider Embedding Infrastructure & Custom Dimensions (3D) */}
+        <LazyEmbeddingInfrastructure />
 
         {/* Why Teams Choose Yedii (6 Core Differentiator Cards) */}
         <WhyChooseYediiSection />
