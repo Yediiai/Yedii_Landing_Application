@@ -42,7 +42,6 @@ export function PricingSection() {
         {/* Header & Toggle */}
         <PlansHeader
           centered
-          badge="Transparent Pricing"
           billingCycle={billingCycle}
           onBillingCycleChange={setBillingCycle}
           title="Plans & pricing"
