@@ -341,7 +341,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="https://app.yedii.com/signin"
-              className="px-3.5 py-1.5 text-sm font-medium text-[#374151] hover:text-[#111827] transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-[#374151] hover:text-[#111827] bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-zinc-50 rounded-[8px] transition-colors"
             >
               Log in
             </Link>
@@ -564,7 +564,7 @@ export function Navbar() {
               <Link
                 href="https://app.yedii.com/signin"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 text-sm font-medium text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] hover:bg-[#EAEAEC] transition-colors"
+                className="w-full text-center py-2.5 text-sm font-medium text-[#141C2E] bg-white border border-[#E5E7EB] hover:bg-zinc-50 transition-colors"
               >
                 Log in
               </Link>
