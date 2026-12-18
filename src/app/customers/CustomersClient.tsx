@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Quote, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -98,11 +98,6 @@ export function CustomersClient() {
       <main className="flex-1 w-full pt-20 pb-10">
         {/* 1. Customers Hero */}
         <section className="py-8 md:py-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E8E9EC] text-[#141C2E] text-xs font-semibold mb-4 shadow-2xs">
-            <Quote className="w-3.5 h-3.5 text-zinc-900" />
-            <span>Customer Case Studies • Real Operational Impact</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#141C2E] leading-tight max-w-4xl mx-auto">
             How market leaders scale operations with Yedii
           </h1>
