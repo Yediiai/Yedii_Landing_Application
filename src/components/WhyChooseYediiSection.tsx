@@ -41,7 +41,7 @@ const differentiators: DifferentiatorCard[] = [
   {
     icon: PlaySquare,
     title: "Ai Playground",
-    description: "Test your AI agents safely with realistic customer interactions before deployment.",
+    description: "See how your AI agent handles real customer questions before launching it.",
     linkText: "Try the Playground",
     linkHref: "/ai-playground",
   },
