@@ -321,8 +321,12 @@ export default function AboutPage() {
                 Our Values
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans">
-                Principles Behind Everything We Build.
+                What We Believe In
               </h2>
+              <p className="mt-3 text-base text-[#565C66] leading-relaxed">
+                The principles that guide how we build, make decisions, and create better
+                experiences for our customers.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
