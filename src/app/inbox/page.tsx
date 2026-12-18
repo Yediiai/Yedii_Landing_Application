@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles, Search, MapPin } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductInboxShowcase } from "@/components/inbox/ProductInboxShowcase";
@@ -26,17 +26,22 @@ const INBOX_CAPABILITIES = [
   {
     icon: Search,
     title: "Open & Resolved Filters",
-    desc: "Filter conversations by Open or Resolved status, search across messages, and spot unread threads instantly.",
+    desc: "Filter conversations by Open or Resolved status, search messages, and quickly find unread conversations.",
   },
   {
     icon: Sparkles,
     title: "AI Summary & Sentiment",
-    desc: "Inspect automatic conversation summaries, resolution status, and customer sentiment without reading every line.",
+    desc: "Get a quick overview of conversations, see resolution status, and understand customer sentiment without reading every message.",
   },
   {
     icon: CheckCircle2,
     title: "Complete Conversation Context",
-    desc: "View assigned agent, customer metadata, country, and timestamps alongside the full message thread.",
+    desc: "View assigned agents, customer details, metadata, and timestamps alongside the full conversation.",
+  },
+  {
+    icon: MapPin,
+    title: "Customer Location",
+    desc: "See where your customers are connecting from with location details such as country and available geographic information.",
   },
 ];
 
@@ -88,11 +93,11 @@ export default function InboxPage() {
                 Conversation Management
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E]">
-                Full Visibility Over Every Thread.
+                Full Visibility Into Every Conversation.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {INBOX_CAPABILITIES.map((cap) => {
                 const Icon = cap.icon;
                 return (
