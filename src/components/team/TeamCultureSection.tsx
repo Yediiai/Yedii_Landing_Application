@@ -1,55 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Cpu, Layers, ShieldCheck } from "lucide-react";
-import { ENGINEERING_PILLARS } from "@/data/team";
-
-const PILLAR_ICON = {
-  cpu: Cpu,
-  layers: Layers,
-  shield: ShieldCheck,
-} as const;
+import { ArrowRight } from "lucide-react";
 
 export function TeamCultureSection() {
   return (
-    <section className="pb-12 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10">
-      {/* Engineering Pillars */}
-      <div className="border-t border-[#E8E9EC] pt-10">
-        <div className="max-w-2xl mb-10">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#6B7280] mb-2">
-            How We Ship
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141C2E]">
-            Built across backend intelligence, frontend craft, and resilient infrastructure.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ENGINEERING_PILLARS.map((pillar) => {
-            const Icon = PILLAR_ICON[pillar.iconName];
-            return (
-              <div
-                key={pillar.number}
-                className="bg-white border border-[#E8E9EC] p-6 space-y-3"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 bg-[#F4F5F7] border border-[#E8E9EC] flex items-center justify-center text-[#141C2E]">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-mono font-semibold text-[#8A9099]">
-                    {pillar.number}
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-[#141C2E]">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-[#565C66] leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
+    <section className="pb-12 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       {/* Bottom CTA Banner */}
       <div className="bg-[#141C2E] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="max-w-xl space-y-2">
