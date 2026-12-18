@@ -9,7 +9,6 @@ import {
   PROVIDER_SLOTS,
   DIMENSION_PRESETS,
   DEFAULT_DIMENSION,
-  storagePerMillion,
   type DimensionPreset,
   type EmbeddingProvider,
 } from "./embeddingProviders";
@@ -228,40 +227,12 @@ export function EmbeddingInfrastructureSection() {
 
           {/* ---------------- Right: visualization ---------------- */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-[20px] border border-[#E4E5E8] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_40px_-12px_rgba(16,24,40,0.12)] overflow-hidden">
-              {/* Header bar */}
-              <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#EEEFF1]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#141C2E]">
-                  <span className="relative flex w-2 h-2">
-                    {!reducedMotion && (
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
-                    )}
-                    <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
-                  </span>
-                  Vector space
-                </div>
-                <div className="text-[11px] font-mono text-zinc-500">
-                  float32 · {storagePerMillion(dimension)} / 1M vectors
-                </div>
-              </div>
-
-              {/* Canvas area — fixed aspect ratio prevents layout shift */}
+            <div className="relative space-y-4">
+              {/* Canvas area — transparent over page background, fixed aspect ratio prevents layout shift */}
               <div
                 ref={vizRef}
-                className="relative w-full aspect-square sm:aspect-[5/4] bg-[radial-gradient(ellipse_at_center,#FAFAFB_0%,#FFFFFF_70%)]"
+                className="relative w-full aspect-square sm:aspect-[5/4]"
               >
-                {/* Fine grid backdrop */}
-                <div
-                  className="absolute inset-0 opacity-[0.5] pointer-events-none"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(#F1F2F4 1px, transparent 1px), linear-gradient(90deg, #F1F2F4 1px, transparent 1px)",
-                    backgroundSize: "32px 32px",
-                    maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-                    WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-                  }}
-                  aria-hidden="true"
-                />
 
                 {showScene ? (
                   <VectorSpaceScene
@@ -322,7 +293,7 @@ export function EmbeddingInfrastructureSection() {
               </div>
 
               {/* Dimension selector */}
-              <div className="px-5 py-4 border-t border-[#EEEFF1] bg-[#FCFCFD]">
+              <div className="px-5 py-4 rounded-[16px] border border-[#E4E5E8] bg-white shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
                   <span id="dim-label" className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
                     Output dimensions

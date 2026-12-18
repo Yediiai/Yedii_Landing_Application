@@ -23,8 +23,8 @@ export const EMBEDDING_PROVIDERS: EmbeddingProvider[] = [
   { id: "jina", name: "Jina AI", logo: null, monogram: "J", accent: "#E4572E" },
 ];
 
-/** Total provider slots rendered (extra slots appear as "coming soon"). */
-export const PROVIDER_SLOTS = 5;
+/** Total provider slots rendered. */
+export const PROVIDER_SLOTS = EMBEDDING_PROVIDERS.length;
 
 export const DIMENSION_PRESETS = [768, 1024, 1536, 2048, 3072] as const;
 export type DimensionPreset = (typeof DIMENSION_PRESETS)[number];
