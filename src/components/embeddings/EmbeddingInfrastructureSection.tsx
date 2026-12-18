@@ -154,8 +154,8 @@ export function EmbeddingInfrastructureSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* ---------------- Left: copy ---------------- */}
-          <div className="lg:col-span-5 space-y-7">
+          {/* ---------------- Copy (right on desktop) ---------------- */}
+          <div className="lg:col-span-5 lg:order-2 space-y-7">
             <div className="space-y-4">
               <h2
                 id="embedding-infra-heading"
@@ -225,8 +225,8 @@ export function EmbeddingInfrastructureSection() {
             </ul>
           </div>
 
-          {/* ---------------- Right: visualization ---------------- */}
-          <div className="lg:col-span-7">
+          {/* ---------------- Visualization (left on desktop) ---------------- */}
+          <div className="lg:col-span-7 lg:order-1">
             <div className="relative space-y-4">
               {/* Canvas area — transparent over page background, fixed aspect ratio prevents layout shift */}
               <div
