@@ -3,12 +3,12 @@ import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: { absolute: "Yedii | Autonomous AI Agent Platform" },
+  title: { absolute: "Yedii - AI-Powered Customer Support Platform" },
   description:
     "Deploy production-grade conversational and workflow AI agents grounded on your company data. Automate customer support, sales, and operations with zero hallucination.",
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "Yedii | Autonomous AI Agent Platform",
+    title: "Yedii - AI-Powered Customer Support Platform",
     description:
       "Deploy production-grade conversational and workflow AI agents grounded on your company data.",
     url: SITE_URL,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yedii | Autonomous AI Agent Platform",
+    title: "Yedii - AI-Powered Customer Support Platform",
     description:
       "Deploy production-grade conversational and workflow AI agents grounded on your company data.",
     images: [DEFAULT_OG_IMAGE],

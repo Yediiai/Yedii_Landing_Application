@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Yedii | Autonomous AI Agent Platform",
+    title: "Yedii - AI-Powered Customer Support Platform",
     description: SITE_DESCRIPTION,
     images: [
       {
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yedii | Autonomous AI Agent Platform",
+    title: "Yedii - AI-Powered Customer Support Platform",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
