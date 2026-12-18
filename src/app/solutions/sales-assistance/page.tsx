@@ -28,10 +28,6 @@ export const metadata: Metadata = {
 export default function SalesAssistanceSolutionPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: TrendingUp,
-        text: "Solutions • AI Sales Assistance & Inbound Qualification",
-      }}
       hero={{
         title: "Engage high-intent website visitors and book qualified meetings 24/7",
         subtitle:

@@ -28,10 +28,6 @@ export const metadata: Metadata = {
 export default function EcommerceSolutionPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: ShoppingBag,
-        text: "Solutions • E-Commerce & Retail Automation",
-      }}
       hero={{
         title: "Turn customer support into a 24/7 revenue driver for your store",
         subtitle:

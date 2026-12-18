@@ -28,10 +28,6 @@ export const metadata: Metadata = {
 export default function TechnicalSupportSolutionPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: Terminal,
-        text: "Solutions • Technical Support & Developer Triage",
-      }}
       hero={{
         title: "Intelligent technical support that debugs code and resolves API issues",
         subtitle:

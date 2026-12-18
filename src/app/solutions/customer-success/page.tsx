@@ -29,10 +29,6 @@ export const metadata: Metadata = {
 export default function CustomerSuccessSolutionPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: HeartHandshake,
-        text: "Solutions • AI Customer Success & Product Adoption",
-      }}
       hero={{
         title: "Proactive user onboarding, feature adoption, and retention at scale",
         subtitle:

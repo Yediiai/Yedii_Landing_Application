@@ -28,10 +28,6 @@ export const metadata: Metadata = {
 export default function CustomerSupportSolutionPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: Headphones,
-        text: "Solutions • Automated Customer Support",
-      }}
       hero={{
         title: "Deliver 24/7 customer support that feels human and never hallucinates",
         subtitle:
