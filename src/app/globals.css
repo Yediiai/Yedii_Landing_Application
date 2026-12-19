@@ -45,7 +45,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* Cookie consent UI exemption for modern enterprise rounded corners */
-.cookie-consent-scope,
 .cookie-consent-scope [class*="rounded-full"],
 .cookie-consent-scope button.rounded-full {
   border-radius: 9999px !important;
@@ -72,7 +71,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* Embedding models comparison UI exemption for rounded corners */
-.embedding-models-scope,
 .embedding-models-scope .rounded-full,
 .embedding-models-scope button.rounded-full {
   border-radius: 9999px !important;
@@ -98,7 +96,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* Create Agent Flow preview exemption for rounded corners */
-.create-agent-flow-scope,
 .create-agent-flow-scope .rounded-full,
 .create-agent-flow-scope button.rounded-full {
   border-radius: 9999px !important;
@@ -126,7 +123,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* About page exemption for rounded corners */
-.about-page-scope,
 .about-page-scope .rounded-full {
   border-radius: 9999px !important;
 }
@@ -145,7 +141,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* AI Playground Showcase exemption for rounded corners */
-.ai-playground-scope,
 .ai-playground-scope .rounded-full,
 .ai-playground-scope button.rounded-full {
   border-radius: 9999px !important;
@@ -175,7 +170,6 @@ select[class*="rounded"]:not(.builder-preview-scope *),
 }
 
 /* Product Showcases (Website Chat, Inbox, Agent Analytics) rounded corners */
-.product-showcase-scope,
 .product-showcase-scope .rounded-full,
 .product-showcase-scope button.rounded-full {
   border-radius: 9999px !important;

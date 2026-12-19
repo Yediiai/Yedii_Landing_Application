@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
+  ArrowRight,
   SlidersHorizontal,
   MessageSquare,
   Copy,
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ProductPlaygroundShowcase } from "@/components/playground/ProductPlaygroundShowcase";
 import { PlaygroundModesSection } from "@/components/playground/PlaygroundModesSection";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
@@ -82,6 +85,43 @@ export default function AiPlaygroundPage() {
       <Navbar />
 
       <main className="flex-1">
+        {/* Hero */}
+        <section className="pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 border border-[#E8E9EC] text-xs font-semibold text-[#141C2E] mb-4 shadow-2xs">
+            AI Playground
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-[#141C2E] leading-[1.1] max-w-4xl mx-auto">
+            Test, Compare, and Fine-Tune AI Agents Before Going Live.
+          </h1>
+
+          <p className="mt-5 text-base sm:text-lg text-[#565C66] max-w-2xl mx-auto leading-relaxed">
+            Run live prompts against your knowledge base, compare models side-by-side, tune
+            temperature and system instructions, and inspect cited sources in real time.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="#playground-preview"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#141C2E] text-white text-sm font-semibold hover:bg-black transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
+            >
+              <span>Try Live Playground</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <Link
+              href="https://app.yedii.com/signup"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-white text-[#141C2E] text-sm font-semibold border border-[#E0E2E6] hover:bg-zinc-50 transition-colors inline-flex items-center justify-center shadow-2xs"
+            >
+              Get Started
+            </Link>
+          </div>
+        </section>
+
+        {/* Interactive Yedii Playground Showcase */}
+        <section id="playground-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+          <ProductPlaygroundShowcase />
+        </section>
+
         {/* SECTION 01: ONE PLAYGROUND. MULTIPLE WAYS TO TEST AI. */}
         <PlaygroundModesSection />
 

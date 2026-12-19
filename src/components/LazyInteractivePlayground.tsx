@@ -48,8 +48,19 @@ const DynamicInteractivePlayground = dynamic(
 );
 
 export function LazyInteractivePlayground() {
+  const trackRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const scaleWrapRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -74,28 +85,100 @@ export function LazyInteractivePlayground() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <section id="playground" className="py-8 md:py-10 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-800 text-xs font-semibold mb-2 shadow-2xs">
-            Live Platform Showcase
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-            Experience Yedii in action
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-zinc-600">
-            Watch the real Yedii Agent Playground and live real-time Analytics cycle dynamically.
-          </p>
-        </div>
+  useEffect(() => {
+    const track = trackRef.current;
+    const target = scaleWrapRef.current;
+    if (!track || !target) return;
 
-        <div ref={containerRef}>
-          {shouldLoad ? (
-            <DynamicInteractivePlayground embedded />
-          ) : (
-            <ShowcaseSkeleton />
-          )}
+    if (prefersReducedMotion) {
+      target.style.transform = "scale(1)";
+      target.style.opacity = "1";
+      return;
+    }
+
+    let rafId: number | null = null;
+
+    const updateScale = () => {
+      rafId = null;
+      const rect = track.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const stickyRunway = Math.max(120, rect.height - vh);
+      const startY = vh * 0.78;
+      const endY = -stickyRunway * 0.55;
+      const raw = (startY - rect.top) / (startY - endY);
+      const clamped = Math.min(1, Math.max(0, raw));
+      // Smooth ease-out curve from 0.2 -> 1
+      const eased = 1 - Math.pow(1 - clamped, 2.2);
+      const scale = 0.2 + 0.8 * eased;
+      const opacity = 0.35 + 0.65 * Math.min(1, clamped * 1.45);
+
+      target.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
+      target.style.opacity = opacity.toFixed(3);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateScale);
+    };
+
+    updateScale();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [prefersReducedMotion]);
+
+  return (
+    <section id="playground" className="py-6 md:py-8 relative">
+      <div
+        ref={trackRef}
+        className={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ${
+          prefersReducedMotion ? "" : "min-h-[155vh] sm:min-h-[165vh]"
+        }`}
+      >
+        <div
+          className={
+            prefersReducedMotion
+              ? ""
+              : "sticky top-16 sm:top-20 pt-2 pb-4"
+          }
+        >
+          {/* Section Header */}
+          <div className="text-center max-w-2xl mx-auto mb-5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-800 text-xs font-semibold mb-2 shadow-2xs">
+              Live Platform Showcase
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+              Experience Yedii in action
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-zinc-600">
+              Watch the real Yedii Agent Playground and live real-time Analytics cycle dynamically.
+            </p>
+          </div>
+
+          <div
+            ref={scaleWrapRef}
+            style={{
+              transform: prefersReducedMotion ? "scale(1)" : "translate3d(0, 0, 0) scale(0.2)",
+              opacity: prefersReducedMotion ? 1 : 0.35,
+              transformOrigin: "center top",
+            }}
+            className="will-change-transform"
+          >
+            <div ref={containerRef}>
+              {shouldLoad ? (
+                <DynamicInteractivePlayground embedded />
+              ) : (
+                <ShowcaseSkeleton />
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>
