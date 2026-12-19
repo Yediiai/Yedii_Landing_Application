@@ -93,7 +93,7 @@ export function CreateAgentFlowPreview() {
   };
 
   return (
-    <div className="create-agent-flow-scope space-y-12 sm:space-y-16 text-[#17181C]">
+    <div className="builder-preview-scope create-agent-flow-scope space-y-12 sm:space-y-16 text-[#17181C]">
       {/* ===================================================================== */}
       {/* STEP 1: LEFT BOX (Agent Details) + RIGHT DESCRIPTION                  */}
       {/* ===================================================================== */}
