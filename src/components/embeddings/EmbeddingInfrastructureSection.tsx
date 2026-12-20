@@ -274,22 +274,6 @@ export function EmbeddingInfrastructureSection() {
                       </div>
                     );
                   })}
-
-                {/* Selected dimension readout */}
-                <div className="absolute left-5 bottom-5 pointer-events-none">
-                  <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#8A9099]">
-                    Selected configuration
-                  </div>
-                  <div className="mt-0.5 flex items-baseline gap-1.5" aria-live="polite">
-                    <span
-                      key={dimension}
-                      className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-[#141C2E] tabular-nums motion-safe:animate-[fadeUp_400ms_ease-out]"
-                    >
-                      {dimension.toLocaleString()}
-                    </span>
-                    <span className="text-sm font-medium text-zinc-500">dimensions</span>
-                  </div>
-                </div>
               </div>
 
               {/* Dimension selector */}
