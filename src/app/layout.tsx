@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     apple: "/Yedii.svg",
   },
   title: {
-    default: "Yedii | Autonomous AI Agent Platform",
+    default: "Yedii | AI-Powered Customer Support Platform",
     template: "%s | Yedii",
   },
   description: SITE_DESCRIPTION,
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Yedii — Autonomous AI Agent Platform",
+        alt: "Yedii — AI-Powered Customer Support Platform",
       },
     ],
   },
