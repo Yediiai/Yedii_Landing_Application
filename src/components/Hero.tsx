@@ -15,7 +15,7 @@ export function Hero() {
           <div className="hero-copy">
             {/* Hero Main Headline (Formatted in two clean lines) */}
             <h1 className="hero-title font-bold tracking-tight text-zinc-950">
-              <span className="block">AI that understands your business.</span>
+              <span className="block"><span className="text-orange-500">AI</span> that understands your business.</span>
               <span className="block">Support that understands your customers.</span>
             </h1>
 
