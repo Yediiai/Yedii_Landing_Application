@@ -57,7 +57,7 @@ export function Footer() {
   const industriesHref = process.env.NEXT_PUBLIC_INDUSTRIES_URL || "/customers";
 
   return (
-    <footer className="bg-black text-[#8E8E93] pt-10 pb-8 border-t border-[#1C1C1E]">
+    <footer className="w-full overflow-x-clip bg-black text-[#8E8E93] pt-10 pb-8 border-t border-[#1C1C1E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid: Left Brand Block & Right 1-Row Multi-Column Links */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12">
