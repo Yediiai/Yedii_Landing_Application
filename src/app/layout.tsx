@@ -102,8 +102,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Yedii",
-  url: "https://www.yedii.com",
-  logo: "https://www.yedii.com/Yedii.svg",
+  url: SITE_URL,
+  logo: `${SITE_URL}/Yedii.svg`,
   sameAs: [LINKEDIN_URL, REDDIT_URL],
   description:
     "AI-powered autonomous agent platform for customer support automation",
@@ -113,10 +113,10 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Yedii",
-  url: "https://www.yedii.com",
+  url: SITE_URL,
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://www.yedii.com/?q={search_term_string}",
+    target: `${SITE_URL}/?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 };
