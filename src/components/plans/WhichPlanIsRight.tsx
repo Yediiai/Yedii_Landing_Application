@@ -53,13 +53,7 @@ export function WhichPlanIsRight({
       {/* Heading & Subtitle */}
       <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <h2 className="text-2xl sm:text-3xl md:text-[38px] font-bold text-[#141C2E] tracking-tight leading-tight">
-          {title || (
-            <>
-              Which plan is{" "}
-              <span className="italic text-[#141C2E]">right</span>{" "}
-              for you?
-            </>
-          )}
+          {title || "Which plan is right for you?"}
         </h2>
         {subtitle && (
           <p className="mt-2.5 text-[14.5px] sm:text-[15.5px] text-[#6B7280] font-normal leading-relaxed">
