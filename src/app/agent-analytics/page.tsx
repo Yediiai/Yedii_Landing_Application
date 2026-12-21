@@ -7,18 +7,18 @@ import { ProductAnalyticsShowcase } from "@/components/analytics/ProductAnalytic
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Agent Analytics | Resolution Rates, Sentiment & CSAT",
+  title: "Analytics | Resolution Rates, Sentiment & CSAT",
   description:
     "Monitor AI agent resolution rates, conversation volume, customer satisfaction, confidence scores, and geographic usage in real time.",
   alternates: { canonical: `${SITE_URL}/agent-analytics` },
   openGraph: {
-    title: "Yedii Agent Analytics | Real-Time AI Support Insights",
+    title: "Yedii Analytics | Real-Time AI Support Insights",
     description:
       "Filter by AI agent and date range to measure resolution rates, sentiment, and user satisfaction.",
     url: `${SITE_URL}/agent-analytics`,
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Yedii Agent Analytics" }],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Yedii Analytics" }],
   },
 };
 
@@ -67,7 +67,7 @@ export default function AgentAnalyticsPage() {
               href="#analytics-preview"
               className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#141C2E] text-white text-sm font-semibold hover:bg-black transition-colors inline-flex items-center justify-center gap-2 shadow-xs"
             >
-              <span>Explore Agent Analytics</span>
+              <span>Explore Analytics</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <Link
@@ -80,7 +80,7 @@ export default function AgentAnalyticsPage() {
         </section>
 
         {/* Interactive Showcase */}
-        <section id="analytics-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section id="analytics-preview" className="pb-12 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1260px] mx-auto">
           <ProductAnalyticsShowcase />
         </section>
 
