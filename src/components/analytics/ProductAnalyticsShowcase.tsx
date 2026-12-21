@@ -320,8 +320,7 @@ export function ProductAnalyticsShowcase() {
 
   return (
     <div
-      className="product-showcase-scope w-full max-w-[1216px] mx-auto bg-[#FBFBFC] border border-[#E8E9EC] p-4 sm:p-6 shadow-[0px_1px_3px_0px_rgba(16,24,40,0.04)] flex flex-col gap-4 font-sans text-[#141C2E]"
-      style={{ borderRadius: "16px" }}
+      className="product-showcase-scope w-full max-w-[1216px] mx-auto bg-transparent flex flex-col gap-4 font-sans text-[#141C2E]"
     >
       {/* TOP ROW: TITLE, SUBTITLE & HEADER CONTROLS */}
       <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
