@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ChevronUp, ChevronDown, Check, Minus } from "lucide-react";
+import { ChevronUp, ChevronDown, Check, Minus, X } from "lucide-react";
 import { PlanItem, BillingCycle, YEDII_APPLICATION_PLANS } from "./types";
 
 interface CompareFeaturesTableProps {
@@ -475,10 +475,11 @@ export function CompareFeaturesTable({
                       }`}
                     >
                       <div className="flex items-center justify-center w-full">
-                        {hasFeature(plan.features || [], /remove branding|custom branding|branding/i) ? (
+                        {!plan.isFree &&
+                        hasFeature(plan.features || [], /remove branding|custom branding|branding/i) ? (
                           <Check className="w-[18px] h-[18px] text-[#141C2E] stroke-[2.5]" />
                         ) : (
-                          <Minus className="w-4 h-4 text-[#9AA0A8] stroke-[2]" />
+                          <X className="w-[18px] h-[18px] text-[#6B7280] stroke-[2.5]" />
                         )}
                       </div>
                     </td>

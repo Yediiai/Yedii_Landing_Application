@@ -6,7 +6,7 @@ export type ModelProviderId =
   | "kimi"
   | "qwen";
 
-export type ModelCategory = "chat" | "embedding";
+export type ModelCategory = "chat" | "embedding" | "reranking";
 
 export type ModelTier = "fast" | "balanced" | "advanced";
 
