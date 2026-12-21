@@ -73,7 +73,7 @@ export function WhichPlanIsRight({
         {items.map((item, idx) => (
           <div
             key={idx}
-            className={`keep-round p-6 sm:p-7 flex flex-col justify-start text-left transition-all duration-200 ${
+            className={`rounded-none p-6 sm:p-7 flex flex-col justify-start text-left transition-all duration-200 ${
               item.isHighlighted
                 ? "bg-white border-[1.5px] border-[#141C2E] shadow-[0_4px_16px_rgba(20,28,46,0.08)]"
                 : "bg-white border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:border-[#D1D5DB]"
