@@ -3,12 +3,12 @@
 import Link from "next/link";
 import {
   Bot,
-  Database,
-  Terminal,
-  SlidersHorizontal,
-  Inbox,
-  BarChart3,
+  CodeXml,
+  MessageSquareMore,
+  Mail,
+  BarChart2,
 } from "lucide-react";
+import { BuilderIcon } from "./icons/BuilderIcon";
 
 interface ProductMegaMenuProps {
   isOpen: boolean;
@@ -28,13 +28,13 @@ const BUILD_TRAIN_ITEMS = [
     href: "/knowledge-base",
     title: "Data Source",
     desc: "Train AI using websites, PDFs, text & RAG",
-    icon: Database,
+    icon: CodeXml,
   },
   {
     href: "/ai-playground",
     title: "AI Playground",
     desc: "Test prompts, models & preview conversations",
-    icon: Terminal,
+    icon: MessageSquareMore,
   },
 ];
 
@@ -43,19 +43,19 @@ const DEPLOY_OPTIMIZE_ITEMS = [
     href: "/builder",
     title: "Builder",
     desc: "Create, customize, and deploy AI agents",
-    icon: SlidersHorizontal,
+    icon: BuilderIcon,
   },
   {
     href: "/inbox",
     title: "Inbox",
     desc: "Shared team inbox for live and escalated chats",
-    icon: Inbox,
+    icon: Mail,
   },
   {
     href: "/agent-analytics",
     title: "Analytics",
     desc: "Monitor resolution rates, sentiment & CSAT",
-    icon: BarChart3,
+    icon: BarChart2,
   },
 ];
 
@@ -94,7 +94,7 @@ export function ProductMegaMenu({
                   onClick={onClose}
                   className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#F9FAFB] transition-colors"
                 >
-                  <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 group-hover:border-[#141C2E] transition-colors">
+                  <div className="w-6 h-6 mt-0.5 text-[#141C2E] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -129,7 +129,7 @@ export function ProductMegaMenu({
                   onClick={onClose}
                   className="group flex items-start gap-3 p-2 -mx-2 hover:bg-[#F9FAFB] transition-colors"
                 >
-                  <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 group-hover:border-[#141C2E] transition-colors">
+                  <div className="w-6 h-6 mt-0.5 text-[#141C2E] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">

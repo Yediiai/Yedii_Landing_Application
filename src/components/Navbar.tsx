@@ -9,11 +9,10 @@ import {
   ChevronDown,
   ArrowRight,
   Bot,
-  Database,
-  Terminal,
-  SlidersHorizontal,
-  Inbox,
-  BarChart3,
+  CodeXml,
+  MessageSquareMore,
+  Mail,
+  BarChart2,
   FileText,
   LifeBuoy,
   History,
@@ -24,6 +23,7 @@ import {
   HeartHandshake,
   Building2,
 } from "lucide-react";
+import { BuilderIcon } from "./icons/BuilderIcon";
 import { ProductMegaMenu } from "./ProductMegaMenu";
 import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
 
@@ -31,11 +31,11 @@ type MobileSection = "product" | "resources" | "solutions" | null;
 
 const MOBILE_PRODUCT_ITEMS = [
   { href: "/ai-agents", title: "AI Agents", desc: "Autonomous support agents", icon: Bot },
-  { href: "/knowledge-base", title: "Data Source", desc: "Vector RAG on docs & PDFs", icon: Database },
-  { href: "/ai-playground", title: "AI Playground", desc: "Prompt & model sandbox", icon: Terminal },
-  { href: "/builder", title: "Builder", desc: "Customize & deploy widgets", icon: SlidersHorizontal },
-  { href: "/inbox", title: "Inbox", desc: "Shared live & escalated inbox", icon: Inbox },
-  { href: "/agent-analytics", title: "Analytics", desc: "CSAT, resolution & latency", icon: BarChart3 },
+  { href: "/knowledge-base", title: "Data Source", desc: "Vector RAG on docs & PDFs", icon: CodeXml },
+  { href: "/ai-playground", title: "AI Playground", desc: "Prompt & model sandbox", icon: MessageSquareMore },
+  { href: "/builder", title: "Builder", desc: "Customize & deploy widgets", icon: BuilderIcon },
+  { href: "/inbox", title: "Inbox", desc: "Shared live & escalated inbox", icon: Mail },
+  { href: "/agent-analytics", title: "Analytics", desc: "CSAT, resolution & latency", icon: BarChart2 },
 ];
 
 const MOBILE_RESOURCES_ITEMS = [
@@ -415,7 +415,7 @@ export function Navbar() {
                         className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 text-[#141C2E] flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -471,7 +471,7 @@ export function Navbar() {
                         className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 text-[#141C2E] flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -539,7 +539,7 @@ export function Navbar() {
                         className="flex items-center justify-between px-2.5 py-2 hover:bg-[#F9FAFB] active:bg-[#F3F4F6] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-8 h-8 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 text-[#141C2E] flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
