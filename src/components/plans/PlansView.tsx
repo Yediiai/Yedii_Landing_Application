@@ -67,6 +67,7 @@ export function PlansView({
       <PlansHeader
         billingCycle={billingCycle}
         onBillingCycleChange={setBillingCycle}
+        centered
       />
 
       {/* 2. Helper Text & Slider Arrows Controls (Matching Yedii_Application CurrentPlanBanner.tsx) */}
