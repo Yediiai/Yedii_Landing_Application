@@ -1,3 +1,5 @@
+import { newsletterService } from "@/services/newsletter.service";
+
 export type NewsletterAction = "subscribe" | "unsubscribe";
 
 export interface NewsletterResponse {
@@ -44,27 +46,12 @@ export async function submitNewsletterAction(
 ): Promise<NewsletterResponse> {
   const normalized = email ? normalizeEmail(email) : "";
 
-  const response = await fetch("/api/newsletter", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...(normalized ? { email: normalized } : {}),
-      action,
-      ...(action === "subscribe" ? { consent: options?.consent ?? true } : {}),
-      ...(options?.token ? { token: options.token } : {}),
-    }),
+  const data = await newsletterService.submit({
+    ...(normalized ? { email: normalized } : {}),
+    action,
+    ...(action === "subscribe" ? { consent: options?.consent ?? true } : {}),
+    ...(options?.token ? { token: options.token } : {}),
   });
-
-  const data = (await response.json().catch(() => ({}))) as Partial<NewsletterResponse> & {
-    error?: string;
-    message?: string;
-  };
-
-  if (!response.ok) {
-    throw new Error(
-      data.error || data.message || "Unable to update email preferences right now. Please try again.",
-    );
-  }
 
   const resolvedEmail = data.email || normalized;
 

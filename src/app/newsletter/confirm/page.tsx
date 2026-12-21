@@ -2,6 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
+import { newsletterService } from "@/services/newsletter.service";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -23,27 +24,22 @@ function ConfirmContent() {
     }
 
     let cancelled = false;
-    fetch(`/api/newsletter/confirm?token=${encodeURIComponent(token)}`)
-      .then(async (res) => {
-        const data = (await res.json().catch(() => ({}))) as {
-          message?: string;
-          error?: string;
-          email?: string;
-        };
+    newsletterService
+      .confirm(token)
+      .then((data) => {
         if (cancelled) return;
-        if (!res.ok) {
-          setState("error");
-          setMessage(data.error || "Invalid or expired confirmation link.");
-          return;
-        }
         setState("success");
         setEmail(data.email || "");
         setMessage(data.message || "Your newsletter subscription is now confirmed.");
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (cancelled) return;
         setState("error");
-        setMessage("Unable to verify confirmation link right now. Please try again.");
+        setMessage(
+          err instanceof Error && err.message
+            ? err.message
+            : "Unable to verify confirmation link right now. Please try again.",
+        );
       });
 
     return () => {
