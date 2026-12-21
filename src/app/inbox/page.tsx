@@ -81,7 +81,7 @@ export default function InboxPage() {
         </section>
 
         {/* Interactive Showcase */}
-        <section id="inbox-preview" className="pb-10 md:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <section id="inbox-preview" className="pb-12 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-[1260px] mx-auto">
           <ProductInboxShowcase />
         </section>
 
