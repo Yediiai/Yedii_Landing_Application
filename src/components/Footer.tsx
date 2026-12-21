@@ -118,7 +118,7 @@ export function Footer() {
                   </li>
                   <li>
                     <Link href="/knowledge-base" className="hover:text-white transition-colors">
-                      Agent Memory
+                      Data Source
                     </Link>
                   </li>
                   <li>

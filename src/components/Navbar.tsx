@@ -31,11 +31,11 @@ type MobileSection = "product" | "resources" | "solutions" | null;
 
 const MOBILE_PRODUCT_ITEMS = [
   { href: "/ai-agents", title: "AI Agents", desc: "Autonomous support agents", icon: Bot },
-  { href: "/knowledge-base", title: "Agent Memory", desc: "Vector RAG on docs & PDFs", icon: Database },
+  { href: "/knowledge-base", title: "Data Source", desc: "Vector RAG on docs & PDFs", icon: Database },
   { href: "/ai-playground", title: "AI Playground", desc: "Prompt & model sandbox", icon: Terminal },
   { href: "/builder", title: "Builder", desc: "Customize & deploy widgets", icon: SlidersHorizontal },
   { href: "/inbox", title: "Inbox", desc: "Shared live & escalated inbox", icon: Inbox },
-  { href: "/agent-analytics", title: "Agent Analytics", desc: "CSAT, resolution & latency", icon: BarChart3 },
+  { href: "/agent-analytics", title: "Analytics", desc: "CSAT, resolution & latency", icon: BarChart3 },
 ];
 
 const MOBILE_RESOURCES_ITEMS = [

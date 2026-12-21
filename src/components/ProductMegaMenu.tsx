@@ -26,7 +26,7 @@ const BUILD_TRAIN_ITEMS = [
   },
   {
     href: "/knowledge-base",
-    title: "Agent Memory",
+    title: "Data Source",
     desc: "Train AI using websites, PDFs, text & RAG",
     icon: Database,
   },
@@ -53,7 +53,7 @@ const DEPLOY_OPTIMIZE_ITEMS = [
   },
   {
     href: "/agent-analytics",
-    title: "Agent Analytics",
+    title: "Analytics",
     desc: "Monitor resolution rates, sentiment & CSAT",
     icon: BarChart3,
   },
