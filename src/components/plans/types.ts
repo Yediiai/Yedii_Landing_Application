@@ -20,6 +20,12 @@ export interface PlanItem {
   isFree?: boolean;
   metrics: PlanMetrics;
   features: string[];
+  featureValues?: {
+    retraining?: string;
+    recrawling?: string;
+    conversationSummary?: string;
+    branding?: boolean;
+  };
 }
 
 export interface ModelUsageItem {
@@ -50,6 +56,11 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       "Community support",
       "No credit card required",
     ],
+    featureValues: {
+      retraining: "Anytime",
+      recrawling: "Anytime",
+      conversationSummary: "Anytime",
+    },
   },
   {
     id: "starter",

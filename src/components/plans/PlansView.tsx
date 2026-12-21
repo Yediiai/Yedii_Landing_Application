@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { BillingCycle, PlanId, YEDII_APPLICATION_PLANS } from "./types";
+import { BillingCycle, PlanId, PlanItem, YEDII_APPLICATION_PLANS } from "./types";
+import { pricingService } from "@/services/pricing.service";
 import { PlansHeader } from "./PlansHeader";
 import { PlanCardsCarousel, PlanCardsCarouselRef } from "./PlanCardsCarousel";
 import { WhichPlanIsRight } from "./WhichPlanIsRight";
@@ -23,8 +24,26 @@ export function PlansView({
 }: PlansViewProps) {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>(initialCycle);
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>(initialPlanId);
+  const [plans, setPlans] = useState<PlanItem[]>(YEDII_APPLICATION_PLANS);
   const [isEnterpriseModalOpen, setIsEnterpriseModalOpen] = useState(false);
   const carouselRef = useRef<PlanCardsCarouselRef>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    pricingService
+      .getPlans()
+      .then((fetched) => {
+        if (!cancelled && fetched.length > 0) {
+          setPlans(fetched);
+        }
+      })
+      .catch(() => {
+        // Keep fallback YEDII_APPLICATION_PLANS on network/config error
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSelectPlan = (planId: PlanId) => {
     if (planId === "enterprise") {
@@ -53,7 +72,7 @@ export function PlansView({
       {/* 2. Helper Text & Slider Arrows Controls (Matching Yedii_Application CurrentPlanBanner.tsx) */}
       <div className="w-full flex items-center justify-between px-1">
         <span className="text-[13.5px] font-normal text-[#6B7280]">
-          {YEDII_APPLICATION_PLANS.length} plans · use the arrows or scroll sideways to see them all
+          {plans.length} plans · use the arrows or scroll sideways to see them all
         </span>
 
         <div className="flex items-center gap-1.5">
@@ -79,7 +98,7 @@ export function PlansView({
       {/* 3. Horizontal Carousel Slider with 296px spacious cards */}
       <PlanCardsCarousel
         ref={carouselRef}
-        plans={YEDII_APPLICATION_PLANS}
+        plans={plans}
         billingCycle={billingCycle}
         selectedPlanId={selectedPlanId}
         onSelectPlan={handleSelectPlan}
@@ -92,7 +111,7 @@ export function PlansView({
       {/* 4. Compare All Features Table */}
       {showCompareTable && (
         <CompareFeaturesTable
-          plans={YEDII_APPLICATION_PLANS}
+          plans={plans}
           billingCycle={billingCycle}
         />
       )}

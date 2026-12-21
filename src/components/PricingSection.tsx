@@ -1,24 +1,44 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import {
   BillingCycle,
   PlanId,
+  PlanItem,
   YEDII_APPLICATION_PLANS,
   PlansHeader,
   PlanCardsCarousel,
   PlanCardsCarouselRef,
   EnterpriseInquiryDialog,
 } from "@/components/plans";
+import { pricingService } from "@/services/pricing.service";
 
 export function PricingSection() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const [selectedPlanId, setSelectedPlanId] = useState<PlanId>("growth");
+  const [plans, setPlans] = useState<PlanItem[]>(YEDII_APPLICATION_PLANS);
   const [isEnterpriseModalOpen, setIsEnterpriseModalOpen] = useState(false);
 
   const carouselRef = useRef<PlanCardsCarouselRef>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    pricingService
+      .getPlans()
+      .then((fetched) => {
+        if (!cancelled && fetched.length > 0) {
+          setPlans(fetched);
+        }
+      })
+      .catch(() => {
+        // Keep fallback YEDII_APPLICATION_PLANS on network/config error
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSelectPlan = (planId: PlanId) => {
     if (planId === "enterprise") {
@@ -51,7 +71,7 @@ export function PricingSection() {
         {/* Helper Text & Arrows Slider Controls */}
         <div className="w-full flex items-center justify-between px-1">
           <span className="text-[13.5px] font-normal text-[#6B7280]">
-            {YEDII_APPLICATION_PLANS.length} plans · use the arrows or scroll sideways to see them all
+            {plans.length} plans · use the arrows or scroll sideways to see them all
           </span>
 
           <div className="flex items-center gap-1.5">
@@ -77,7 +97,7 @@ export function PricingSection() {
         {/* Plan Cards Horizontal Slider Carousel */}
         <PlanCardsCarousel
           ref={carouselRef}
-          plans={YEDII_APPLICATION_PLANS}
+          plans={plans}
           billingCycle={billingCycle}
           selectedPlanId={selectedPlanId}
           onSelectPlan={handleSelectPlan}

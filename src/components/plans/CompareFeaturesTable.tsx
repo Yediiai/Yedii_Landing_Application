@@ -34,6 +34,20 @@ function hasFeature(features: string[], pattern: RegExp): boolean {
   return features.some((f) => pattern.test(f));
 }
 
+function formatFeatureValue(
+  value: string | boolean | undefined,
+  fallbackAvailable: boolean,
+  fallbackLabel = "Anytime"
+): string {
+  if (typeof value === "string" && value.trim().length > 0) {
+    return value.trim();
+  }
+  if (typeof value === "boolean") {
+    return value ? "Included" : "—";
+  }
+  return fallbackAvailable ? fallbackLabel : "—";
+}
+
 export function CompareFeaturesTable({
   plans,
   billingCycle = "yearly",
@@ -50,6 +64,7 @@ export function CompareFeaturesTable({
     /re-?crawl/i,
     /quick summary|summary/i,
     /remove branding|custom branding|branding/i,
+    /no credit card required/i,
   ];
 
   const extraFeatures = Array.from(
@@ -387,19 +402,16 @@ export function CompareFeaturesTable({
                   {displayPlans.map((plan) => (
                     <td
                       key={plan.id}
-                      className={`p-[13px_20px] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
+                      className={`p-[13px_20px] text-center font-medium text-[#1F2937] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
                         plan.isRecommended
                           ? "bg-[#FAFBFD] group-hover:bg-[#F0F3FA]"
                           : "bg-white group-hover:bg-[#F9FAFB]"
                       }`}
                     >
-                      <div className="flex items-center justify-center w-full">
-                        {hasFeature(plan.features || [], /re-?train/i) ? (
-                          <Check className="w-[18px] h-[18px] text-[#141C2E] stroke-[2.5]" />
-                        ) : (
-                          <Minus className="w-4 h-4 text-[#9AA0A8] stroke-[2]" />
-                        )}
-                      </div>
+                      {formatFeatureValue(
+                        plan.featureValues?.retraining,
+                        hasFeature(plan.features || [], /re-?train/i)
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -412,19 +424,16 @@ export function CompareFeaturesTable({
                   {displayPlans.map((plan) => (
                     <td
                       key={plan.id}
-                      className={`p-[13px_20px] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
+                      className={`p-[13px_20px] text-center font-medium text-[#1F2937] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
                         plan.isRecommended
                           ? "bg-[#FAFBFD] group-hover:bg-[#F0F3FA]"
                           : "bg-white group-hover:bg-[#F9FAFB]"
                       }`}
                     >
-                      <div className="flex items-center justify-center w-full">
-                        {hasFeature(plan.features || [], /re-?crawl/i) ? (
-                          <Check className="w-[18px] h-[18px] text-[#141C2E] stroke-[2.5]" />
-                        ) : (
-                          <Minus className="w-4 h-4 text-[#9AA0A8] stroke-[2]" />
-                        )}
-                      </div>
+                      {formatFeatureValue(
+                        plan.featureValues?.recrawling,
+                        hasFeature(plan.features || [], /re-?crawl/i)
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -437,19 +446,16 @@ export function CompareFeaturesTable({
                   {displayPlans.map((plan) => (
                     <td
                       key={plan.id}
-                      className={`p-[13px_20px] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
+                      className={`p-[13px_20px] text-center font-medium text-[#1F2937] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
                         plan.isRecommended
                           ? "bg-[#FAFBFD] group-hover:bg-[#F0F3FA]"
                           : "bg-white group-hover:bg-[#F9FAFB]"
                       }`}
                     >
-                      <div className="flex items-center justify-center w-full">
-                        {hasFeature(plan.features || [], /quick summary|summary/i) ? (
-                          <Check className="w-[18px] h-[18px] text-[#141C2E] stroke-[2.5]" />
-                        ) : (
-                          <Minus className="w-4 h-4 text-[#9AA0A8] stroke-[2]" />
-                        )}
-                      </div>
+                      {formatFeatureValue(
+                        plan.featureValues?.conversationSummary,
+                        hasFeature(plan.features || [], /quick summary|summary/i)
+                      )}
                     </td>
                   ))}
                 </tr>
