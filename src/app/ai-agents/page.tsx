@@ -31,36 +31,6 @@ export default function AiAgentsPage() {
       }}
       heroBox={<AgentsOverviewBox />}
       mockPreview={<CreateAgentFlowPreview />}
-      howItWorks={{
-        title: "Inside the Create Your Agent flow",
-        subtitle: "Every step from agent details to verified vector training takes under 10 minutes.",
-        steps: [
-          {
-            step: "01",
-            title: "Agent Details & Role",
-            desc: "Name your agent, describe its mission, and assign a specialized role from the role selector.",
-            badge: "Step 1 · Setup",
-          },
-          {
-            step: "02",
-            title: "Add Knowledge Sources",
-            desc: "Connect Website pages or Sitemap crawls and PDF documents, then review extracted pages.",
-            badge: "Step 2 · Knowledge",
-          },
-          {
-            step: "03",
-            title: "Configure Model & Train",
-            desc: "Pick your embedding model and vector dimensions, then run live 4-stage semantic indexing.",
-            badge: "Step 3 · Training",
-          },
-          {
-            step: "04",
-            title: "Agent Ready & Playground",
-            desc: "Verify indexed sources and launch directly into the Playground or deploy to your channels.",
-            badge: "Step 4 · Ready",
-          },
-        ],
-      }}
       cta={{
         title: "Build your first specialized AI agent today",
         subtitle: "Deploy production-grade conversational agents in 10 minutes with our 14-day free trial.",

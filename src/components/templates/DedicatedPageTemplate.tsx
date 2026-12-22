@@ -73,7 +73,7 @@ export interface DedicatedPageProps {
     subtitle: string;
     items: FeatureItem[];
   };
-  howItWorks: {
+  howItWorks?: {
     title: string;
     subtitle: string;
     steps: StepItem[];
@@ -259,47 +259,49 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
         )}
 
         {/* D. How It Works */}
-        <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
-              Workflow Execution
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
-              {props.howItWorks.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
-              {props.howItWorks.subtitle}
-            </p>
-          </div>
+        {props.howItWorks && (
+          <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+                Workflow Execution
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
+                {props.howItWorks.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5">
+                {props.howItWorks.subtitle}
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {props.howItWorks.steps.map((st, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-[14px] border border-[#E8E9EC] p-5 flex flex-col justify-between shadow-2xs"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs font-bold text-zinc-900 bg-zinc-100 px-2.5 py-0.5 rounded">
-                      {st.step}
-                    </span>
-                    {st.badge && (
-                      <span className="text-[10px] font-semibold text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] px-2 py-0.5 rounded-full">
-                        {st.badge}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {props.howItWorks.steps.map((st, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-[14px] border border-[#E8E9EC] p-5 flex flex-col justify-between shadow-2xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-mono text-xs font-bold text-zinc-900 bg-zinc-100 px-2.5 py-0.5 rounded">
+                        {st.step}
                       </span>
-                    )}
+                      {st.badge && (
+                        <span className="text-[10px] font-semibold text-[#141C2E] bg-[#F4F5F7] border border-[#E5E7EB] px-2 py-0.5 rounded-full">
+                          {st.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-[15px] font-bold text-[#141C2E]">
+                      {st.title}
+                    </h3>
+                    <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
+                      {st.desc}
+                    </p>
                   </div>
-                  <h3 className="text-[15px] font-bold text-[#141C2E]">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
-                    {st.desc}
-                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* E. Use Cases */}
         {props.useCases && (
