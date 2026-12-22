@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Bot } from "lucide-react";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 import { DedicatedPageTemplate } from "@/components/templates/DedicatedPageTemplate";
 import { CreateAgentFlowPreview } from "@/components/agents/CreateAgentFlowPreview";
@@ -21,10 +22,16 @@ export const metadata: Metadata = {
 export default function AiAgentsPage() {
   return (
     <DedicatedPageTemplate
+      badge={{
+        icon: Bot,
+        text: "Autonomous AI Agents • Role-Based Automation",
+      }}
       hero={{
+        title: "Build specialized AI agents grounded on your knowledge",
         subtitle:
           "Configure intelligent agents tailored to specific operational domains — customer support, technical troubleshooting, sales assistance, or internal knowledge triage. Define exact roles, assign isolated knowledge bases, and deploy everywhere.",
-        hideCtas: true,
+        primaryCta: { text: "Deploy an Agent in 5 Minutes", href: "https://app.yedii.com/signup" },
+        secondaryCta: { text: "View Pricing & Plans", href: "/pricing" },
       }}
       mockPreview={<CreateAgentFlowPreview />}
       howItWorks={{
