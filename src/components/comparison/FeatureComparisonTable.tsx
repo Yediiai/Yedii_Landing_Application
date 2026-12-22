@@ -7,10 +7,7 @@ export function FeatureComparisonTable({ comparison }: { comparison: CompetitorC
   return (
     <section id="features-table" className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto scroll-mt-20">
       <div className="mb-8 text-center max-w-2xl mx-auto">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
-          Side-By-Side Audit
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold font-sans text-zinc-950 mt-1">
+        <h2 className="text-2xl sm:text-3xl font-bold font-sans text-zinc-950">
           Detailed Feature Comparison
         </h2>
         <p className="text-xs sm:text-sm text-zinc-600 mt-2">
