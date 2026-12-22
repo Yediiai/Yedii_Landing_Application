@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 import { DedicatedPageTemplate } from "@/components/templates/DedicatedPageTemplate";
+import { AgentsOverviewBox } from "@/components/agents/AgentsOverviewBox";
 import { CreateAgentFlowPreview } from "@/components/agents/CreateAgentFlowPreview";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function AiAgentsPage() {
         primaryCta: { text: "Deploy an Agent in 5 Minutes", href: "https://app.yedii.com/signup" },
         secondaryCta: { text: "View Pricing & Plans", href: "/pricing" },
       }}
+      heroBox={<AgentsOverviewBox />}
       mockPreview={<CreateAgentFlowPreview />}
       howItWorks={{
         title: "Inside the Create Your Agent flow",
