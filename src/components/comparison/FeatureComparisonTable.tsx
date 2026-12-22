@@ -93,22 +93,6 @@ export function FeatureComparisonTable({ comparison }: { comparison: CompetitorC
             </tbody>
           </table>
         </div>
-
-        {/* Legend */}
-        <div className="p-4 bg-zinc-50 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-4 text-[11px] text-zinc-500 font-mono">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Fully Supported
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Add-on or Limited
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-zinc-400" /> Not Native
-            </span>
-          </div>
-          <span>Swipe horizontally on mobile to view all columns →</span>
-        </div>
       </div>
     </section>
   );
