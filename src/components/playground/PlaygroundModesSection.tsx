@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import {
+  ArrowLeft,
   ArrowLeftRight,
   ArrowUp,
   Check,
@@ -15,7 +16,6 @@ import {
   User,
 } from "lucide-react";
 
-type CompareModelId = "claude-3.7" | "gemini-2.5" | "deepseek";
 type PromptPresetId = "concise" | "warm" | "strict";
 
 interface ModelMeta {
@@ -49,31 +49,6 @@ const MODELS: Record<string, ModelMeta> = {
     name: "DeepSeek",
     provider: "DeepSeek",
     logo: "/images/providers/deepseek.svg",
-  },
-};
-
-const COMPARE_QUESTION =
-  "Write a polite reply to a customer asking to cancel an order that already shipped.";
-
-const COMPARE_REPLIES: Record<
-  "gpt-4o" | CompareModelId,
-  { styleTag: string; text: string }
-> = {
-  "gpt-4o": {
-    styleTag: "Balanced & clear",
-    text: "Your order has already left our warehouse, so we aren't able to cancel it in transit. Once it arrives, you can return it within 30 days using our prepaid return portal for a full refund. Reply if you'd like the tracking link or return steps.",
-  },
-  "claude-3.7": {
-    styleTag: "Warm & empathetic",
-    text: "I completely understand wanting to make a quick change, and I'm sorry this order is already on its way to you. Because it has shipped, we can't cancel it right now—but as soon as it arrives, we'll be happy to help you start a free 30-day return for a full refund. Would you like me to send over your tracking details?",
-  },
-  "gemini-2.5": {
-    styleTag: "Structured & direct",
-    text: "Because your order has already shipped, it can no longer be canceled. Here are your options:\n1. Refuse delivery if you're available when the carrier arrives.\n2. Accept delivery and submit a free return within 30 days for a full refund.\nLet me know which works best and I'll share the next step.",
-  },
-  deepseek: {
-    styleTag: "Concise & factual",
-    text: "We can't cancel orders once they have been handed to the carrier. After delivery, you have 30 days to request a return and receive a full refund at no cost. Share your order number if you need your tracking number or return link.",
   },
 };
 
@@ -293,125 +268,167 @@ function SingleModelPreview() {
 }
 
 function ModelComparisonPreview() {
-  const [rightModelId, setRightModelId] =
-    useState<CompareModelId>("claude-3.7");
-
-  const leftReply = COMPARE_REPLIES["gpt-4o"];
-  const rightReply = COMPARE_REPLIES[rightModelId];
-  const rightModel = MODELS[rightModelId];
-
   return (
-    <BezelFrame>
-      <WindowChrome
-        label="AI Playground · Side-by-Side Comparison"
-        rightSlot={
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-600 shrink-0">
-            <ArrowLeftRight className="w-3 h-3" />
-            <span>Compare Mode</span>
-          </div>
-        }
-      />
-
-      {/* Shared Prompt Bar */}
-      <div className="px-4 sm:px-5 py-3.5 border-b border-zinc-100 bg-white flex items-start gap-3">
-        <div className="w-7 h-7 rounded-lg bg-[#141C2E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+    <div className="rounded-2xl border border-[#ECEEF2] bg-white px-6 py-5 sm:px-7 sm:py-6 shadow-[0_2px_12px_rgba(16,24,40,0.04)]">
+      {/* Top Prompt Row */}
+      <div className="pb-4 border-b border-[#F0F1F3] flex items-center gap-3">
+        <div
+          className="w-7 h-7 rounded-lg border border-[#E5E7EB] bg-white flex items-center justify-center text-[#6B7280] shrink-0"
+          aria-hidden="true"
+        >
           <User className="w-3.5 h-3.5" />
         </div>
-        <div className="min-w-0">
-          <div className="text-[10.5px] font-semibold uppercase tracking-wider text-zinc-400">
-            Shared prompt sent to both models
-          </div>
-          <p className="text-[13px] font-medium text-[#141C2E] leading-snug mt-0.5">
-            {COMPARE_QUESTION}
-          </p>
-        </div>
-      </div>
-
-      {/* Model B Switcher */}
-      <div className="px-4 sm:px-5 py-2.5 border-b border-zinc-100 bg-zinc-50/70 flex flex-wrap items-center justify-between gap-2.5">
-        <span className="text-[11.5px] text-zinc-500">
-          Comparing <strong className="text-[#141C2E]">GPT-4o</strong> against:
+        <span className="text-[13.5px] font-medium text-[#111827]">
+          How can Yedii help my business?
         </span>
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-zinc-200/50 border border-zinc-200/70">
-          {(["claude-3.7", "gemini-2.5", "deepseek"] as CompareModelId[]).map(
-            (id) => {
-              const m = MODELS[id];
-              const active = rightModelId === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setRightModelId(id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
-                    active
-                      ? "bg-white text-[#141C2E] shadow-2xs ring-1 ring-zinc-200/80"
-                      : "text-zinc-500 hover:text-[#141C2E]"
-                  }`}
-                >
-                  <img
-                    src={m.logo}
-                    alt={`${m.provider} logo`}
-                    className="w-3 h-3 object-contain shrink-0"
-                  />
-                  <span>{m.name}</span>
-                </button>
-              );
-            }
-          )}
+      </div>
+
+      {/* Side-by-Side Comparison */}
+      <div className="pt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Left: GPT 4o */}
+        <div className="min-w-0">
+          <div className="pb-3 border-b border-[#F0F1F3] flex items-center gap-2.5">
+            <img
+              src="/images/providers/openai.svg"
+              alt="OpenAI logo"
+              className="w-5 h-5 object-contain shrink-0"
+            />
+            <div className="leading-tight">
+              <div className="text-[13px] font-semibold text-[#111827]">
+                GPT 4o
+              </div>
+              <div className="text-[11.5px] text-[#6B7280]">OpenAI</div>
+            </div>
+          </div>
+
+          <div className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-[#6B7280]">
+            <span>Worked for 12s, 1 search, 2 documents</span>
+            <ChevronDown className="w-3 h-3" />
+          </div>
+
+          <div className="mt-3 text-[12.5px] leading-[1.6] text-[#374151] space-y-2.5">
+            <p>
+              Yedii can significantly enhance your business operations by
+              transforming your business knowledge into intelligent AI agents.
+              Here&apos;s how Yedii can help:
+            </p>
+            <ul className="list-disc pl-4 space-y-1.5">
+              <li>
+                <strong className="font-semibold text-[#111827]">
+                  Automated Customer Support:
+                </strong>{" "}
+                Yedii can resolve up to 75% of tier-1 customer inquiries
+                instantly by connecting directly to your company knowledge
+                base, documentation, and operational databases. This reduces the
+                workload on your support team and improves response times.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Right: Deepseek V4.1 Flash */}
+        <div className="min-w-0">
+          <div className="pb-3 border-b border-[#F0F1F3] flex items-center gap-2.5">
+            <img
+              src="/images/providers/deepseek.svg"
+              alt="DeepSeek logo"
+              className="w-5 h-5 object-contain shrink-0"
+            />
+            <div className="leading-tight">
+              <div className="text-[13px] font-semibold text-[#111827]">
+                Deepseek V4.1 Flash
+              </div>
+              <div className="text-[11.5px] text-[#6B7280]">DeepSeek</div>
+            </div>
+          </div>
+
+          <div className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-[#6B7280]">
+            <span>Worked for 12s, 1 search, 2 documents</span>
+            <ChevronDown className="w-3 h-3" />
+          </div>
+
+          <div className="mt-3 text-[12.5px] leading-[1.6] text-[#374151] space-y-2.5">
+            <p>Great question! Here&apos;s how Yedii can help your business:</p>
+            <p className="font-semibold text-[#111827]">
+              Resolve support tickets faster
+            </p>
+            <ul className="list-disc pl-4 space-y-1.5">
+              <li>
+                Yedii is an autonomous AI customer support and workflow agent
+                platform that resolves up to
+              </li>
+            </ul>
+            <p className="font-semibold text-[#111827]">
+              75% of tier-1 customer inquiries instantly.
+            </p>
+            <ul className="list-disc pl-4 space-y-1.5">
+              <li>Answers are</li>
+            </ul>
+            <p>
+              <strong className="font-semibold text-[#111827]">
+                cited and grounded
+              </strong>{" "}
+              in your own company knowledge, so
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Side-by-Side Response Panels */}
-      <div className="p-4 sm:p-5 bg-[#FCFCFD] grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        {/* Left Panel: GPT-4o */}
-        <div className="rounded-xl border border-zinc-200/90 bg-white p-4 flex flex-col justify-between gap-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-100">
-              <ModelBadge model={MODELS["gpt-4o"]} />
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">
-                Model A
-              </span>
-            </div>
-            <p className="text-[12.5px] text-zinc-700 leading-[1.65] whitespace-pre-line">
-              {leftReply.text}
-            </p>
-          </div>
-
-          <div className="pt-2.5 border-t border-zinc-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-zinc-500">
-              {leftReply.styleTag}
+      {/* Bottom Composer & Toolbar */}
+      <div className="mt-5 pt-2">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-2.5 shadow-2xs">
+          <span className="text-[13px] text-[#9AA0A8] truncate">
+            Ask one question of every selected model...
+          </span>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Mic className="w-4 h-4 text-[#6B7280]" aria-hidden="true" />
+            <span
+              className="w-8 h-8 rounded-full bg-[#EAECEF] text-[#9AA0A8] flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <ArrowUp className="w-4 h-4" />
             </span>
-            <CopyButton text={leftReply.text} />
           </div>
         </div>
 
-        {/* Right Panel: Selectable Model B */}
-        <div
-          key={rightModelId}
-          style={{ animation: "fadeUp 0.28s ease-out" }}
-          className="rounded-xl border border-zinc-900/15 bg-white p-4 flex flex-col justify-between gap-3.5 shadow-[0_2px_10px_-4px_rgba(20,28,46,0.12)] ring-1 ring-inset ring-zinc-900/5"
-        >
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-zinc-100">
-              <ModelBadge model={rightModel} />
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-white bg-[#141C2E] px-2 py-0.5 rounded-full">
-                Model B
-              </span>
-            </div>
-            <p className="text-[12.5px] text-zinc-700 leading-[1.65] whitespace-pre-line">
-              {rightReply.text}
-            </p>
+        <div className="mt-3 px-1 flex flex-wrap items-center justify-between gap-3 text-[12px]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-[#6B7280]">Compare:</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#111827]">
+              <img
+                src="/images/providers/openai.svg"
+                alt="OpenAI logo"
+                className="w-4 h-4 object-contain shrink-0"
+              />
+              <span>GPT 4o</span>
+              <ChevronDown className="w-3 h-3 text-[#6B7280]" />
+            </span>
+
+            <span className="text-[#6B7280]">vs</span>
+
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#111827]">
+              <img
+                src="/images/providers/deepseek.svg"
+                alt="DeepSeek logo"
+                className="w-4 h-4 object-contain shrink-0"
+              />
+              <span>Deepseek V4.1 Flash</span>
+              <ChevronDown className="w-3 h-3 text-[#6B7280]" />
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 text-[#6B7280] font-medium ml-2">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Settings</span>
+            </span>
           </div>
 
-          <div className="pt-2.5 border-t border-zinc-100 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-zinc-500">
-              {rightReply.styleTag}
-            </span>
-            <CopyButton text={rightReply.text} />
-          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[12px] font-medium text-[#374151]">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to single model</span>
+          </span>
         </div>
       </div>
-    </BezelFrame>
+    </div>
   );
 }
 
