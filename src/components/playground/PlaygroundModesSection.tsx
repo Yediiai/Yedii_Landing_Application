@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -8,177 +8,14 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  Copy,
   MessageSquareText,
   Mic,
+  RotateCcw,
   SlidersHorizontal,
   Sparkles,
   User,
+  X,
 } from "lucide-react";
-
-type PromptPresetId = "concise" | "warm" | "strict";
-
-interface ModelMeta {
-  id: string;
-  name: string;
-  provider: string;
-  logo: string;
-}
-
-const MODELS: Record<string, ModelMeta> = {
-  "gpt-4o": {
-    id: "gpt-4o",
-    name: "GPT-4o",
-    provider: "OpenAI",
-    logo: "/images/providers/openai.svg",
-  },
-  "claude-3.7": {
-    id: "claude-3.7",
-    name: "Claude 3.7",
-    provider: "Anthropic",
-    logo: "/images/providers/anthropic.svg",
-  },
-  "gemini-2.5": {
-    id: "gemini-2.5",
-    name: "Gemini 2.5",
-    provider: "Google",
-    logo: "/images/providers/gemini.svg",
-  },
-  deepseek: {
-    id: "deepseek",
-    name: "DeepSeek",
-    provider: "DeepSeek",
-    logo: "/images/providers/deepseek.svg",
-  },
-};
-
-const PROMPT_PRESETS: {
-  id: PromptPresetId;
-  label: string;
-  temperature: number;
-  systemPrompt: string;
-  response: string;
-  responseExpressive: string;
-}[] = [
-  {
-    id: "concise",
-    label: "Concise & Direct",
-    temperature: 0.2,
-    systemPrompt:
-      "You are a customer support assistant. Answer in 2–3 short sentences using only verified store policies. Avoid filler phrasing and ask for the order number only when needed.",
-    response:
-      "If your promo code didn't apply, share your order number and the code you used. If the order qualifies, we can apply the discount adjustment directly to your payment method.",
-    responseExpressive:
-      "Share your order number and promo code and we'll check eligibility right away—if it qualifies, we'll apply the discount back to your original payment method.",
-  },
-  {
-    id: "warm",
-    label: "Warm & Supportive",
-    temperature: 0.65,
-    systemPrompt:
-      "You are a friendly support specialist. Acknowledge the customer's frustration, explain next steps clearly, and invite them to reply with any follow-up questions.",
-    response:
-      "I'm glad you reached out—missing a promo code is always frustrating. Send over your order number and the code you tried to use, and we'll check whether we can apply the discount for you.",
-    responseExpressive:
-      "Thanks for flagging this! We definitely want to make sure you get every savings you're eligible for. Reply with your order number and the promo code, and I'll be happy to look into applying it to your order.",
-  },
-  {
-    id: "strict",
-    label: "Policy-Strict",
-    temperature: 0.1,
-    systemPrompt:
-      "Strictly follow store policy: do not promise a refund or retroactive discount before verification. State eligibility conditions clearly and escalate exceptions to a human agent.",
-    response:
-      "Promo codes are subject to order eligibility and expiration dates. Please provide your order number and code so our team can verify whether a retroactive adjustment is permitted under policy. Exceptions are reviewed by a support specialist.",
-    responseExpressive:
-      "Promo codes require verification against expiration and eligibility rules before any adjustment can be confirmed. Share your order number and code so a support specialist can review your order.",
-  },
-];
-
-function BezelFrame({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="p-1.5 sm:p-2 bg-zinc-100/90 border border-zinc-200 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_20px_40px_-24px_rgba(20,28,46,0.18)] transition-all duration-300 hover:border-zinc-300">
-      <div className="bg-white border border-zinc-200/90 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function WindowChrome({
-  label,
-  rightSlot,
-}: {
-  label: string;
-  rightSlot?: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70">
-      <div className="flex items-center gap-2.5 min-w-0">
-        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 border border-zinc-300/60" />
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 border border-zinc-300/60" />
-          <span className="w-2.5 h-2.5 rounded-full bg-zinc-200 border border-zinc-300/60" />
-        </div>
-        <span className="h-3 w-px bg-zinc-200 shrink-0" aria-hidden="true" />
-        <span className="text-[11.5px] font-medium text-zinc-600 truncate">
-          {label}
-        </span>
-      </div>
-      {rightSlot}
-    </div>
-  );
-}
-
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(() => {});
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-zinc-500 hover:text-[#141C2E] hover:bg-zinc-100 transition-colors cursor-pointer"
-      aria-label="Copy sample response"
-    >
-      {copied ? (
-        <>
-          <Check className="w-3 h-3 text-[#141C2E]" />
-          <span className="text-[#141C2E]">Copied</span>
-        </>
-      ) : (
-        <>
-          <Copy className="w-3 h-3" />
-          <span>Copy</span>
-        </>
-      )}
-    </button>
-  );
-}
-
-function ModelBadge({ model }: { model: ModelMeta }) {
-  return (
-    <div className="flex items-center gap-2 min-w-0">
-      <div className="w-5 h-5 rounded-md border border-zinc-200/80 bg-white flex items-center justify-center shrink-0">
-        <img
-          src={model.logo}
-          alt={`${model.provider} logo`}
-          className="w-3.5 h-3.5 object-contain"
-        />
-      </div>
-      <span className="text-[12.5px] font-semibold text-[#141C2E] truncate">
-        {model.name}
-      </span>
-    </div>
-  );
-}
 
 function SingleModelPreview() {
   const starterPrompts = [
@@ -433,167 +270,74 @@ function ModelComparisonPreview() {
 }
 
 function PromptTestingPreview() {
-  const [presetId, setPresetId] = useState<PromptPresetId>("concise");
-  const [customPrompts, setCustomPrompts] = useState<
-    Record<PromptPresetId, string>
-  >({
-    concise: PROMPT_PRESETS[0].systemPrompt,
-    warm: PROMPT_PRESETS[1].systemPrompt,
-    strict: PROMPT_PRESETS[2].systemPrompt,
-  });
-  const [temperature, setTemperature] = useState<number>(
-    PROMPT_PRESETS[0].temperature
-  );
-
-  const activePreset =
-    PROMPT_PRESETS.find((p) => p.id === presetId) || PROMPT_PRESETS[0];
-
-  const handleSelectPreset = (preset: (typeof PROMPT_PRESETS)[number]) => {
-    setPresetId(preset.id);
-    setTemperature(preset.temperature);
-  };
-
-  const previewResponse =
-    temperature >= 0.55
-      ? activePreset.responseExpressive
-      : activePreset.response;
-
-  const pct = Math.min(Math.max(temperature * 100, 0), 100);
-
   return (
-    <BezelFrame>
-      <WindowChrome
-        label="AI Playground · System Prompt & Controls"
-        rightSlot={
-          <div className="inline-flex items-center gap-1.5 text-[11px] text-zinc-600 shrink-0">
-            <SlidersHorizontal className="w-3 h-3" />
-            <span className="font-mono">temp {temperature.toFixed(2)}</span>
-          </div>
-        }
-      />
+    <div className="relative rounded-2xl overflow-hidden border border-[#ECEEF2] bg-white shadow-[0_2px_12px_rgba(16,24,40,0.04)]">
+      {/* Blurred Playground Background */}
+      <div className="pointer-events-none select-none blur-[2.5px] opacity-80">
+        <SingleModelPreview />
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12">
-        {/* Left: System Prompt Editor */}
-        <div className="md:col-span-6 p-4 sm:p-5 border-b md:border-b-0 md:border-r border-zinc-100 bg-white space-y-4">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="playground-system-prompt"
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
-              >
-                <Sparkles className="w-3 h-3 text-[#141C2E]" />
-                System Prompt
-              </label>
-              <span className="text-[10.5px] text-zinc-400">Editable</span>
-            </div>
-
-            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-zinc-100/90 border border-zinc-200/70">
-              {PROMPT_PRESETS.map((preset) => {
-                const active = preset.id === presetId;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handleSelectPreset(preset)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
-                      active
-                        ? "bg-white text-[#141C2E] shadow-2xs ring-1 ring-zinc-200/80"
-                        : "text-zinc-500 hover:text-[#141C2E]"
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <textarea
-            id="playground-system-prompt"
-            rows={4}
-            value={customPrompts[presetId]}
-            onChange={(e) =>
-              setCustomPrompts((prev) => ({
-                ...prev,
-                [presetId]: e.target.value,
-              }))
-            }
-            className="w-full rounded-xl border border-zinc-200/90 bg-zinc-50/70 px-3.5 py-2.5 text-[12px] leading-relaxed text-zinc-700 font-mono focus:outline-none focus:border-[#141C2E] focus:bg-white transition-colors resize-none"
-          />
-
-          {/* Temperature Slider matching Yedii Playground */}
-          <div className="space-y-2 pt-1">
-            <div className="flex items-center justify-between text-[11.5px]">
-              <span className="font-medium text-[#141C2E]">Temperature</span>
-              <span className="font-mono text-[11px] text-zinc-700 bg-zinc-100 px-2 py-0.5 rounded-md border border-zinc-200/70">
-                {temperature.toFixed(2)}
-              </span>
-            </div>
-            <div className="relative h-5 flex items-center">
-              <div className="absolute left-0 right-0 h-[3px] bg-zinc-200 rounded-full" />
-              <div
-                className="absolute left-0 h-[3px] bg-[#141C2E] rounded-full pointer-events-none transition-all duration-75"
-                style={{ width: `${pct}%` }}
-              />
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={temperature}
-                onChange={(e) => setTemperature(parseFloat(e.target.value))}
-                aria-label="Temperature control"
-                className="relative w-full h-5 appearance-none bg-transparent cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#141C2E] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-sm"
-              />
-            </div>
-            <div className="flex items-center justify-between text-[10.5px] text-zinc-400">
-              <span>More deterministic</span>
-              <span>More expressive</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Output Preview */}
-        <div className="md:col-span-6 p-4 sm:p-5 bg-[#FCFCFD] flex flex-col justify-between gap-4">
-          <div className="space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                Response Preview
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-zinc-600 bg-white border border-zinc-200/80 px-2.5 py-0.5 rounded-full shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#141C2E]" />
-                {activePreset.label}
-              </span>
-            </div>
-
-            <div className="flex justify-end">
-              <div className="max-w-[92%] rounded-2xl rounded-tr-sm bg-[#141C2E] text-white px-3.5 py-2 text-[12px] leading-relaxed shadow-2xs">
-                My promo code didn&apos;t apply to my order. Can you help?
+      {/* Dimmed Backdrop + Centered System Prompt Modal */}
+      <div className="absolute inset-0 bg-[#141C2E]/35 backdrop-blur-[1.5px] flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-[540px] rounded-2xl bg-white border border-[#E8E9EC] shadow-[0_20px_50px_-12px_rgba(20,28,46,0.28)] p-5 sm:p-6">
+          {/* Modal Header */}
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 text-[15px] font-bold text-[#111827]">
+                <MessageSquareText className="w-4 h-4 text-[#111827]" />
+                <span>System Prompt</span>
               </div>
-            </div>
-
-            <div
-              key={`${presetId}-${temperature >= 0.55 ? "exp" : "det"}`}
-              style={{ animation: "fadeUp 0.25s ease-out" }}
-              className="rounded-xl border border-zinc-200/90 bg-white p-4 space-y-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-            >
-              <div className="flex items-center justify-between">
-                <ModelBadge model={MODELS["gpt-4o"]} />
-                <CopyButton text={previewResponse} />
-              </div>
-              <p className="text-[12.5px] text-zinc-700 leading-[1.6]">
-                {previewResponse}
+              <p className="text-[12px] text-[#6B7280] mt-1">
+                Review the instructions that guide your AI agent&apos;s responses.
               </p>
             </div>
+            <X className="w-4 h-4 text-[#6B7280] shrink-0 mt-0.5" aria-hidden="true" />
           </div>
 
-          <div className="pt-2.5 border-t border-zinc-200/70 flex items-center justify-between gap-2 text-[11px] text-zinc-500">
-            <span>Review tone &amp; policy fit before deploying</span>
-            <span className="font-mono text-zinc-400">Pre-deploy</span>
+          {/* Prompt Editor Card */}
+          <div className="mt-4 rounded-xl border border-[#E5E7EB] bg-white overflow-hidden">
+            <div className="p-4 text-[12px] leading-[1.6] text-[#1F2937] space-y-2.5 max-h-[205px] overflow-y-auto">
+              <div className="font-medium text-[#111827]">## Goal</div>
+              <p>
+                Your primary objective is to efficiently address and resolve
+                customer inquiries, provide meticulously accurate information,
+                and guide users toward the best possible outcomes using
+                Yedii&apos;s solutions. You will achieve this through a highly
+                structured, analytical support framework:
+              </p>
+              <div className="pt-1 font-medium text-[#111827]">
+                1. **Initial Inquiry Classification:**
+              </div>
+              <p>
+                - Immediately identify the customer&apos;s core intent (e.g.,
+                pricing, feature inquiry, technical troubleshooting, account
+                management, or general feedback).
+              </p>
+              <p className="text-[#4B5563]">
+                - Determine if the user is a prospective buyer, a new user in
+                the onboarding phase, or
+              </p>
+            </div>
+
+            {/* Footer Status Bar */}
+            <div className="px-4 py-2.5 border-t border-[#F0F1F3] bg-white flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+              <span className="inline-flex items-center gap-1.5 text-[#6B7280]">
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Saved</span>
+              </span>
+
+              <div className="flex items-center gap-3.5">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#111827]">
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Revert to Yedii suggested prompt</span>
+                </span>
+                <span className="text-[#9AA0A8]">4246 characters</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </BezelFrame>
+    </div>
   );
 }
 
