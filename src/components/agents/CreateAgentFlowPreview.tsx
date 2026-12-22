@@ -212,7 +212,7 @@ export function CreateAgentFlowPreview() {
           </p>
         </div>
 
-        <div className="lg:col-span-7 order-1 lg:order-2 bg-[#F9FAFB] rounded-2xl border border-[#E8E9EC] p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-7 order-1 lg:order-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <button
               type="button"
