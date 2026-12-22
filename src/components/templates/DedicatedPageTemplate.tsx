@@ -151,9 +151,7 @@ export function DedicatedPageTemplate(props: DedicatedPageProps) {
         {/* Hero Box (Optional standalone box below hero) */}
         {props.heroBox && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-            <div className="rounded-[18px] border border-[#E8E9EC] bg-white p-4 sm:p-6 shadow-xs overflow-hidden">
-              {props.heroBox}
-            </div>
+            {props.heroBox}
           </section>
         )}
 
