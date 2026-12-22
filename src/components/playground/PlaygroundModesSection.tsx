@@ -682,12 +682,6 @@ export function PlaygroundModesSection() {
             </div>
 
             <div className="lg:col-span-4 space-y-4 order-1 lg:order-2">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                <span className="w-6 h-6 bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
-                  02
-                </span>
-                Side-by-Side View
-              </div>
               <h3 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#141C2E] leading-tight">
                 Model Comparison
               </h3>
