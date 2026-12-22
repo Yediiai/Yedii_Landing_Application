@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DedicatedFaqAccordion } from "@/components/templates/DedicatedFaqAccordion";
 import { USE_CASES_LIST } from "@/data/solutions/use-cases-data";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
@@ -230,6 +231,50 @@ async function UseCaseContent({ params }: PageProps) {
               <ArrowRight className="w-4 h-4 text-[#8A9099] group-hover:text-black group-hover:translate-x-1 transition-all" />
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* 10. FAQS */}
+      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 text-left">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+              Questions &amp; Answers
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
+              {uc.title} FAQs
+            </h2>
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+              Common questions about automating {uc.title} with Yedii.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8">
+            <DedicatedFaqAccordion
+              items={[
+                {
+                  q: `How does Yedii automate ${uc.title} workflows?`,
+                  a: `Yedii connects to your verified documentation, policies, and help center content so AI agents can resolve ${uc.title} inquiries instantly with grounded, accurate answers.`,
+                },
+                {
+                  q: "Can we test responses before deploying to customers?",
+                  a: "Yes. You can test prompts, compare AI models side by side, and review responses in the AI Playground before going live.",
+                },
+                {
+                  q: "What happens when a conversation needs human attention?",
+                  a: "Conversations are seamlessly handed off to your team inside the Yedii Inbox with full message history, AI summaries, and sentiment context.",
+                },
+                {
+                  q: "How do we keep the agent updated when policies change?",
+                  a: "Update or re-sync your website, sitemap, or PDF documents in the knowledge base, and your agent reflects the latest information automatically.",
+                },
+                {
+                  q: "Can we measure performance and resolution rates?",
+                  a: "Yes. Yedii Analytics tracks conversation volume, AI resolution rates, confidence scores, and customer satisfaction in real time.",
+                },
+              ]}
+            />
+          </div>
         </div>
       </section>
     </>

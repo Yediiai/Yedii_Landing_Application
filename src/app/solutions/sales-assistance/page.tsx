@@ -203,6 +203,10 @@ export default function SalesAssistanceSolutionPage() {
             q: "Can we customize the qualification questions asked by the agent?",
             a: "Yes! You can configure exact qualification rules (e.g., minimum company size, budget thresholds, supported platforms) in your agent instructions.",
           },
+          {
+            q: "How quickly can we deploy the sales assistant on our marketing site?",
+            a: "Connect your pricing pages, product docs, and case studies, test responses in the AI Playground, and embed the chat widget on your site in under 10 minutes.",
+          },
         ],
       }}
       cta={{

@@ -203,6 +203,10 @@ export default function EcommerceSolutionPage() {
             q: "How does the WhatsApp integration work for retail brands?",
             a: "Yedii connects to your official WhatsApp Business API phone number. Customers message your verified business profile and receive instant AI answers.",
           },
+          {
+            q: "Can the agent answer sizing, shipping, and return policy questions automatically?",
+            a: "Yes. Upload your product catalogs, size charts, and return policies, and Yedii delivers instant, accurate answers 24/7 while escalating complex cases to your team.",
+          },
         ],
       }}
       cta={{

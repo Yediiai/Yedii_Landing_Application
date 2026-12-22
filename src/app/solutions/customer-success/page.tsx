@@ -221,6 +221,10 @@ export default function CustomerSuccessSolutionPage() {
             q: "How fast can we launch the Customer Success agent?",
             a: "Most teams connect their existing documentation or knowledge base and embed the widget in under 15 minutes without writing custom backend code.",
           },
+          {
+            q: "Can we track onboarding questions and customer sentiment over time?",
+            a: "Yes. Yedii Analytics tracks conversation volume, resolution rates, confidence scores, and customer sentiment so your team can spot friction points early.",
+          },
         ],
       }}
       cta={{

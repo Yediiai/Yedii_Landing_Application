@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DedicatedFaqAccordion } from "@/components/templates/DedicatedFaqAccordion";
 import { SolutionsWorkflowDemo } from "@/components/solutions/SolutionsWorkflowDemo";
 import { USE_CASES_LIST } from "@/data/solutions/use-cases-data";
 import { INDUSTRIES_LIST } from "@/data/solutions/industries-data";
@@ -321,6 +322,50 @@ export default function UseCasesLandingPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-24 text-left">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+                Questions &amp; Answers
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
+                Solutions &amp; Use Cases FAQs
+              </h2>
+              <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                Common questions about deploying Yedii across your support workflows and industries.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <DedicatedFaqAccordion
+                items={[
+                  {
+                    q: "Can we deploy separate AI agents for different use cases or teams?",
+                    a: "Yes. You can create role-specialized AI agents—such as Customer Support, Technical Support, or Sales Assistance—each with its own instructions and knowledge sources.",
+                  },
+                  {
+                    q: "How quickly can we get started with Yedii?",
+                    a: "Connect your website, sitemap, or PDF documents, test your agent in the AI Playground, and embed the widget on your site in under 10 minutes.",
+                  },
+                  {
+                    q: "How does Yedii prevent hallucinations?",
+                    a: "Yedii grounds every answer strictly in your indexed company knowledge using semantic retrieval, avoiding unsupported guesses.",
+                  },
+                  {
+                    q: "Can human agents take over when needed?",
+                    a: "Yes. Conversations can be escalated to your team in the unified Yedii Inbox with full history, AI summaries, and sentiment tracking.",
+                  },
+                  {
+                    q: "Which industries and platforms does Yedii support?",
+                    a: "Yedii supports SaaS, e-commerce, travel & hospitality, education, logistics, and custom web apps via our embeddable widget, WhatsApp, Slack, and APIs.",
+                  },
+                ]}
+              />
+            </div>
           </div>
         </section>
 

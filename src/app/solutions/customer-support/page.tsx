@@ -203,6 +203,10 @@ export default function CustomerSupportSolutionPage() {
             q: "Can we review conversation transcripts before going live?",
             a: "Yes! You can test hundreds of queries in the AI Playground and review transcripts before enabling the widget on your production site.",
           },
+          {
+            q: "Which channels can our customer support agent be deployed on?",
+            a: "You can embed the Yedii web widget on your website or help center, and connect channels like WhatsApp, Slack, and custom API integrations from one workspace.",
+          },
         ],
       }}
       cta={{

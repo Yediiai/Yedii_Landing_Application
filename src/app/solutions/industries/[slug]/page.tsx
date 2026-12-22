@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DedicatedFaqAccordion } from "@/components/templates/DedicatedFaqAccordion";
 import { INDUSTRIES_LIST } from "@/data/solutions/industries-data";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
@@ -233,6 +234,50 @@ async function IndustryContent({ params }: PageProps) {
               <ArrowRight className="w-3.5 h-3.5 text-[#8A9099] group-hover:text-black group-hover:translate-x-0.5 transition-all" />
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* 8. FAQS */}
+      <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 text-left">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+              Questions &amp; Answers
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141C2E] mt-1">
+              {ind.title} FAQs
+            </h2>
+            <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+              Common questions about deploying Yedii AI agents for {ind.title}.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8">
+            <DedicatedFaqAccordion
+              items={[
+                {
+                  q: `How does Yedii handle ${ind.title} customer inquiries accurately?`,
+                  a: `Yedii grounds every response exclusively in your verified ${ind.title} knowledge sources—help docs, PDFs, policies, and websites—so answers stay accurate and hallucination-free.`,
+                },
+                {
+                  q: `How quickly can we launch an AI agent for ${ind.title}?`,
+                  a: "Most teams connect their website or documentation, test responses in the AI Playground, and embed the chat widget in under 10 minutes.",
+                },
+                {
+                  q: "Can the AI agent escalate complex questions to our human team?",
+                  a: "Yes. When a customer requests a human or an inquiry falls outside defined confidence thresholds, Yedii transfers the thread to your Inbox with full conversation context.",
+                },
+                {
+                  q: "Is our customer and company data kept private?",
+                  a: "Yes. Your knowledge base is isolated in your workspace, and customer conversations are never used to train external foundation models.",
+                },
+                {
+                  q: "Can we customize the chat widget appearance to match our brand?",
+                  a: "Yes. Using the Yedii Builder, you can customize colors, typography, layout mode, greeting messages, and launcher styles with live preview.",
+                },
+              ]}
+            />
+          </div>
         </div>
       </section>
     </>

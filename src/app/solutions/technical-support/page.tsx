@@ -203,6 +203,10 @@ export default function TechnicalSupportSolutionPage() {
             q: "Are developer code snippets or API keys saved by Yedii?",
             a: "No. All enterprise traffic is covered under our strict Zero Data Retention guarantee. Customer inputs and API credentials are never logged or stored.",
           },
+          {
+            q: "Can the agent cite exact API docs and changelog sections in its replies?",
+            a: "Yes. Yedii grounds every technical answer in your indexed documentation, PDFs, and API guides, providing clear references so developers can verify steps immediately.",
+          },
         ],
       }}
       cta={{
