@@ -630,12 +630,6 @@ export function PlaygroundModesSection() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-24"
           >
             <div className="lg:col-span-4 space-y-4">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-zinc-500 uppercase tracking-wider">
-                <span className="w-6 h-6 bg-[#141C2E] text-white inline-flex items-center justify-center text-[11px]">
-                  01
-                </span>
-                Focused Evaluation
-              </div>
               <h3 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#141C2E] leading-tight">
                 Single Model Testing
               </h3>
