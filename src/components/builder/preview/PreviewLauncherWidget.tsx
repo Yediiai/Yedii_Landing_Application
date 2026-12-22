@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LauncherConfig } from "../types";
+import { LauncherConfig, WidgetLayoutMode } from "../types";
 
 export function LauncherIcon({ launcher }: { launcher?: LauncherConfig }) {
   if (!launcher) return <MessageSquare className="h-6 w-6 stroke-[2.2] shrink-0" />;
@@ -47,6 +47,7 @@ export function LauncherIcon({ launcher }: { launcher?: LauncherConfig }) {
 
 interface PreviewLauncherWidgetProps {
   launcher: LauncherConfig;
+  layout?: WidgetLayoutMode;
   isChatOpen: boolean;
   setIsChatOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isLabelDismissed: boolean;
@@ -56,6 +57,7 @@ interface PreviewLauncherWidgetProps {
 
 export function PreviewLauncherWidget({
   launcher,
+  layout = "classic",
   isChatOpen,
   setIsChatOpen,
   isLabelDismissed,
@@ -119,8 +121,8 @@ export function PreviewLauncherWidget({
             color: launcher.iconColor || "#FFFFFF",
             boxShadow: "0 10px 28px -4px rgba(0, 0, 0, 0.28), 0 4px 12px -2px rgba(0, 0, 0, 0.12)",
           }}
-          title={isChatOpen ? "Close chat" : "Open chat"}
-          aria-label={isChatOpen ? "Close chat" : "Open chat"}
+          title={isChatOpen ? (layout === "messenger" ? "Close messenger" : "Close chat") : "Open chat"}
+          aria-label={isChatOpen ? (layout === "messenger" ? "Close messenger" : "Close chat") : "Open chat"}
           className={cn(
             "flex items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95 group",
             // Shape

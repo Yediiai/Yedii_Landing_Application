@@ -9,6 +9,7 @@ import { PreviewStartScreen } from "./preview/PreviewStartScreen";
 import { PreviewMessages, PreviewMessage } from "./preview/PreviewMessages";
 import { PreviewComposer } from "./preview/PreviewComposer";
 import { PreviewLauncherWidget, LauncherIcon } from "./preview/PreviewLauncherWidget";
+import { MessengerWidget } from "./preview/MessengerWidget";
 
 interface BuilderPreviewProps {
   config: BuilderConfig;
@@ -666,78 +667,120 @@ export function BuilderPreview({
                 isDark ? "bg-[#111318] text-[#E4E6EB]" : "bg-white text-[#1F1F1F]"
               )}
             >
-              {/* Header and Chat History view */}
-              <PreviewHeader
-                config={config}
-                header={config.header}
-                device={device}
-                isDark={isDark}
-                showHistory={showHistory}
-                setShowHistory={setShowHistory}
-                isExpanded={isExpanded}
-                setIsExpanded={setIsExpanded}
-                setIsChatOpen={setIsChatOpen}
-                handleNewChat={handleNewChat}
-                handleSelectHistory={handleSelectHistory}
-                activeHistoryId={activeHistoryId}
-                tinted={tinted}
-              />
-
-              {!showHistory && (
+              {config.layout === "messenger" ? (
+                <MessengerWidget
+                  config={config}
+                  device={device}
+                  isCompactWidth={device === "mobile" || cardWidth < 480}
+                  isDark={isDark}
+                  isChatDark={isChatDark}
+                  effectiveAccent={effectiveAccent}
+                  tinted={tinted}
+                  shadowXs={shadowXs}
+                  isExpanded={isExpanded}
+                  setIsExpanded={setIsExpanded}
+                  setIsChatOpen={setIsChatOpen}
+                  messages={messages}
+                  isTyping={isTyping}
+                  statusText={statusText}
+                  agentName={agentName}
+                  inputText={inputText}
+                  setInputText={setInputText}
+                  handleSendMessage={handleSendMessage}
+                  handleSendQuestion={handleSendQuestion}
+                  handleKeyDown={handleKeyDown}
+                  handleNewChat={handleNewChat}
+                  handleRetry={handleRetry}
+                  handleSelectHistory={handleSelectHistory}
+                  activeHistoryId={activeHistoryId}
+                  chatScrollContainerRef={chatScrollContainerRef}
+                  messagesEndRef={messagesEndRef}
+                  textareaRef={textareaRef}
+                  singleTextareaRef={singleTextareaRef}
+                  getDensityClass={getDensityClass}
+                  getButtonRadiusClass={getButtonRadiusClass}
+                  getColoredGlow={getColoredGlow}
+                  getComposerRadiusClass={getComposerRadiusClass}
+                  getFooterBg={getFooterBg}
+                  getComposerBg={getComposerBg}
+                  getFooterTextColor={getFooterTextColor}
+                />
+              ) : (
                 <>
-                  {/* Messages Scroll Area */}
-                  <div
-                    ref={chatScrollContainerRef}
-                    className={cn(
-                      "flex-1 min-h-0 overflow-y-auto leading-relaxed scroll-smooth flex flex-col",
-                      isDark ? "builder-scrollbar-dark" : "builder-scrollbar",
-                      getDensityClass()
-                    )}
-                  >
-                    {/* Start Screen (Greeting + Quick Questions) */}
-                    <PreviewStartScreen
-                      config={config}
-                      isDark={isDark}
-                      isChatDark={isChatDark}
-                      messagesLength={messages.length}
-                      handleSendQuestion={handleSendQuestion}
-                      getButtonRadiusClass={getButtonRadiusClass}
-                      shadowXs={shadowXs}
-                      getColoredGlow={getColoredGlow}
-                    />
-
-                    {/* Chat Messages */}
-                    <PreviewMessages
-                      messages={messages}
-                      config={config}
-                      isDark={isDark}
-                      effectiveAccent={effectiveAccent}
-                      tinted={tinted}
-                      isTyping={isTyping}
-                      messagesEndRef={messagesEndRef}
-                      onRetry={handleRetry}
-                      statusText={statusText}
-                    />
-                  </div>
-
-                  {/* Input Composer & Footer */}
-                  <PreviewComposer
+                  {/* Header and Chat History view */}
+                  <PreviewHeader
                     config={config}
-                    inputText={inputText}
-                    setInputText={setInputText}
-                    handleSendMessage={handleSendMessage}
-                    handleKeyDown={handleKeyDown}
-                    textareaRef={textareaRef}
-                    singleTextareaRef={singleTextareaRef}
+                    header={config.header}
+                    device={device}
                     isDark={isDark}
-                    effectiveAccent={effectiveAccent}
+                    showHistory={showHistory}
+                    setShowHistory={setShowHistory}
+                    isExpanded={isExpanded}
+                    setIsExpanded={setIsExpanded}
+                    setIsChatOpen={setIsChatOpen}
+                    handleNewChat={handleNewChat}
+                    handleSelectHistory={handleSelectHistory}
+                    activeHistoryId={activeHistoryId}
                     tinted={tinted}
-                    shadowXs={shadowXs}
-                    getComposerRadiusClass={getComposerRadiusClass}
-                    getFooterBg={getFooterBg}
-                    getComposerBg={getComposerBg}
-                    getFooterTextColor={getFooterTextColor}
                   />
+
+                  {!showHistory && (
+                    <>
+                      {/* Messages Scroll Area */}
+                      <div
+                        ref={chatScrollContainerRef}
+                        className={cn(
+                          "flex-1 min-h-0 overflow-y-auto leading-relaxed scroll-smooth flex flex-col",
+                          isDark ? "builder-scrollbar-dark" : "builder-scrollbar",
+                          getDensityClass()
+                        )}
+                      >
+                        {/* Start Screen (Greeting + Quick Questions) */}
+                        <PreviewStartScreen
+                          config={config}
+                          isDark={isDark}
+                          isChatDark={isChatDark}
+                          messagesLength={messages.length}
+                          handleSendQuestion={handleSendQuestion}
+                          getButtonRadiusClass={getButtonRadiusClass}
+                          shadowXs={shadowXs}
+                          getColoredGlow={getColoredGlow}
+                        />
+
+                        {/* Chat Messages */}
+                        <PreviewMessages
+                          messages={messages}
+                          config={config}
+                          isDark={isDark}
+                          effectiveAccent={effectiveAccent}
+                          tinted={tinted}
+                          isTyping={isTyping}
+                          messagesEndRef={messagesEndRef}
+                          onRetry={handleRetry}
+                          statusText={statusText}
+                        />
+                      </div>
+
+                      {/* Input Composer & Footer */}
+                      <PreviewComposer
+                        config={config}
+                        inputText={inputText}
+                        setInputText={setInputText}
+                        handleSendMessage={handleSendMessage}
+                        handleKeyDown={handleKeyDown}
+                        textareaRef={textareaRef}
+                        singleTextareaRef={singleTextareaRef}
+                        isDark={isDark}
+                        effectiveAccent={effectiveAccent}
+                        tinted={tinted}
+                        shadowXs={shadowXs}
+                        getComposerRadiusClass={getComposerRadiusClass}
+                        getFooterBg={getFooterBg}
+                        getComposerBg={getComposerBg}
+                        getFooterTextColor={getFooterTextColor}
+                      />
+                    </>
+                  )}
                 </>
               )}
             </div>
@@ -838,6 +881,7 @@ export function BuilderPreview({
       {/* Floating Launcher Widget (Live Preview - pinned to preview canvas) */}
       <PreviewLauncherWidget
         launcher={launcher}
+        layout={config.layout}
         isChatOpen={isChatOpen}
         setIsChatOpen={setIsChatOpen}
         isLabelDismissed={isLabelDismissed}

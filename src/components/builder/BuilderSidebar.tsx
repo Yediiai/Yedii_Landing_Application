@@ -14,6 +14,7 @@ import {
   DENSITY_OPTIONS,
   DEFAULT_HEADER_CONFIG,
   DEFAULT_LAUNCHER_CONFIG,
+  DEFAULT_MESSENGER_CONFIG,
 } from "./types";
 import { CHATKIT_TOKENS } from "./theme";
 import "./builder-scrollbar.css";
@@ -35,6 +36,8 @@ import { SidebarColorSection } from "./sidebar/SidebarColorSection";
 import { SidebarStartScreenSection } from "./sidebar/SidebarStartScreenSection";
 import { SidebarComposerSection } from "./sidebar/SidebarComposerSection";
 import { SidebarMessageActionsSection } from "./sidebar/SidebarMessageActionsSection";
+import { LayoutPicker } from "./sidebar/LayoutPicker";
+import { MessengerSettingsPanel } from "./MessengerSettingsPanel";
 
 interface BuilderSidebarProps {
   config: BuilderConfig;
@@ -60,6 +63,7 @@ export function BuilderSidebar({
   onDiscard,
 }: BuilderSidebarProps) {
   const [openSections, setOpenSections] = useState({
+    layout: true,
     header: false,
     launcher: false,
     typography: false,
@@ -82,6 +86,7 @@ export function BuilderSidebar({
 
   const shadowXs = { boxShadow: CHATKIT_TOKENS.shadows.xs };
   const isCustomFont = !PRESET_FONTS.includes(config.fontFamily);
+  const isMessengerLayout = config.layout === "messenger";
 
   const handleResetHeader = () => {
     const prevHeader = { ...config.header };
@@ -120,24 +125,58 @@ export function BuilderSidebar({
     <aside className="w-full lg:w-[360px] h-[280px] lg:h-full min-h-0 bg-white border-t lg:border-t-0 lg:border-l border-[#EAEAEC] flex flex-col shrink-0 select-none z-10">
       {/* Scrollable Settings Panel */}
       <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#F0F1F3] text-[13.5px] builder-scrollbar">
+        {/* 0. Layout Picker */}
+        <LayoutPicker
+          value={config.layout || "classic"}
+          isOpen={openSections.layout}
+          onToggle={() => toggleSection("layout")}
+          onChange={(nextLayout) => {
+            onChange("layout", nextLayout);
+            if (nextLayout === "messenger" && !config.messenger) {
+              onChange("messenger", DEFAULT_MESSENGER_CONFIG);
+            }
+          }}
+        />
+
+        {/* Messenger-specific sections */}
+        {isMessengerLayout && (
+          <MessengerSettingsPanel
+            messenger={config.messenger || DEFAULT_MESSENGER_CONFIG}
+            onChange={(next) => onChange("messenger", next)}
+            onResetMessenger={() => {
+              const prev = config.messenger || DEFAULT_MESSENGER_CONFIG;
+              onChange("messenger", DEFAULT_MESSENGER_CONFIG);
+              setToastMessage("Messenger settings restored to default.");
+              setUndoCallback(() => () => {
+                onChange("messenger", prev);
+                setToastMessage(null);
+              });
+            }}
+          />
+        )}
+
         {/* 1. Color Scheme & Colors */}
-        <SidebarColorSection config={config} onChange={onChange} />
+        {!isMessengerLayout && (
+          <SidebarColorSection config={config} onChange={onChange} />
+        )}
 
         {/* 2. Header Customization Group */}
-        <AccordionSection
-          title="Header"
-          isOpen={openSections.header}
-          onToggle={() => toggleSection("header")}
-          infoTip="Configure header branding, title, logo, colors, height, layout, and action buttons."
-        >
-          <HeaderSettingsPanel
-            header={config.header}
-            onChange={(h) => onChange("header", h)}
-            onReset={handleResetHeader}
-            hideTitle={true}
-            agentId={agentId}
-          />
-        </AccordionSection>
+        {!isMessengerLayout && (
+          <AccordionSection
+            title="Header"
+            isOpen={openSections.header}
+            onToggle={() => toggleSection("header")}
+            infoTip="Configure header branding, title, logo, colors, height, layout, and action buttons."
+          >
+            <HeaderSettingsPanel
+              header={config.header}
+              onChange={(h) => onChange("header", h)}
+              onReset={handleResetHeader}
+              hideTitle={true}
+              agentId={agentId}
+            />
+          </AccordionSection>
+        )}
 
         {/* 3. Launcher Customization Group */}
         <AccordionSection

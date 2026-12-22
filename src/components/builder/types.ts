@@ -106,7 +106,107 @@ export interface LauncherConfig {
   autoOpen: LauncherAutoOpen;
 }
 
+export type WidgetLayoutMode = "classic" | "messenger";
+export type MessengerTabId = "home" | "messages" | "news";
+export type MessengerHeroBgType = "solid" | "gradient" | "image";
+export type MessengerBlockType = "askCard" | "imageCard" | "linkList" | "newsFeed";
+
+export interface MessengerTabConfig {
+  id: MessengerTabId;
+  enabled: boolean;
+  label: string;
+  icon: MessengerTabId;
+  order: number;
+}
+
+export interface MessengerTabBarConfig {
+  showLabels: boolean;
+  activeColor: string;
+  inactiveColor: string;
+  background: string;
+}
+
+export interface MessengerHeroBackground {
+  type: MessengerHeroBgType;
+  color?: string;
+  from: string;
+  to: string;
+  angle: number;
+  image: string | null;
+}
+
+export interface MessengerHeroConfig {
+  logo: string | null;
+  background: MessengerHeroBackground;
+  greeting: string;
+  title: string;
+  textColor: string;
+  darkOverlay?: boolean;
+}
+
+export interface MessengerBlockLinkItem {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface MessengerBlockFields {
+  title?: string;
+  subtitle?: string;
+  titleColor?: string;
+  subtitleColor?: string;
+  buttonColor?: string;
+  actionColor?: string;
+  image?: string | null;
+  url?: string;
+  links?: MessengerBlockLinkItem[];
+  maxItems?: number;
+}
+
+export interface MessengerBlockConfig {
+  id: string;
+  type: MessengerBlockType;
+  enabled: boolean;
+  order: number;
+  config: MessengerBlockFields;
+}
+
+export interface MessengerNewsItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string | null;
+  url: string;
+  date: string;
+}
+
+export interface MessengerConfig {
+  defaultTab: MessengerTabId;
+  tabs: MessengerTabConfig[];
+  tabBar: MessengerTabBarConfig;
+  home: {
+    hero: MessengerHeroConfig;
+    blocks: MessengerBlockConfig[];
+  };
+  messages: {
+    emptyTitle: string;
+    emptyText: string;
+    showNewChatButton: boolean;
+    newChatButtonText?: string;
+    newChatButtonBgColor?: string;
+    newChatButtonTextColor?: string;
+    newChatButtonRadius?: "pill" | "rounded" | "square";
+  };
+  news: {
+    items: MessengerNewsItem[];
+  };
+}
+
 export interface BuilderConfig {
+  // Layout mode
+  layout?: WidgetLayoutMode;
+  messenger?: MessengerConfig;
+
   // Color scheme
   colorScheme: ColorScheme;
   accentEnabled: boolean;
@@ -272,7 +372,105 @@ export const DEFAULT_LAUNCHER_CONFIG: LauncherConfig = {
   },
 };
 
+export const DEFAULT_MESSENGER_CONFIG: MessengerConfig = {
+  defaultTab: "home",
+  tabs: [
+    { id: "home", enabled: true, label: "Home", icon: "home", order: 0 },
+    { id: "messages", enabled: true, label: "Messages", icon: "messages", order: 1 },
+    { id: "news", enabled: true, label: "News", icon: "news", order: 2 },
+  ],
+  tabBar: {
+    showLabels: true,
+    activeColor: "#111827",
+    inactiveColor: "#6B7280",
+    background: "#FFFFFF",
+  },
+  home: {
+    hero: {
+      logo: null,
+      background: {
+        type: "gradient",
+        color: "#111827",
+        from: "#111827",
+        to: "#4F46E5",
+        angle: 135,
+        image: null,
+      },
+      greeting: "Hi there 👋",
+      title: "How can we help?",
+      textColor: "#FFFFFF",
+      darkOverlay: false,
+    },
+    blocks: [
+      {
+        id: "block-ask",
+        type: "askCard",
+        enabled: true,
+        order: 0,
+        config: {
+          title: "Send us a message",
+          subtitle: "We typically reply in a few moments",
+        },
+      },
+      {
+        id: "block-links",
+        type: "linkList",
+        enabled: true,
+        order: 1,
+        config: {
+          title: "Helpful links",
+          links: [
+            { id: "link-1", label: "Help Center & Docs", url: "https://yedii.com/docs" },
+            { id: "link-2", label: "Pricing & Plans", url: "https://yedii.com/pricing" },
+          ],
+        },
+      },
+      {
+        id: "block-news",
+        type: "newsFeed",
+        enabled: true,
+        order: 2,
+        config: {
+          title: "Latest updates",
+          maxItems: 2,
+        },
+      },
+    ],
+  },
+  messages: {
+    emptyTitle: "No conversations yet",
+    emptyText: "Start a new chat and ask us anything.",
+    showNewChatButton: true,
+    newChatButtonText: "Start new chat",
+    newChatButtonBgColor: "#4F46E5",
+    newChatButtonTextColor: "#FFFFFF",
+    newChatButtonRadius: "pill",
+  },
+  news: {
+    items: [
+      {
+        id: "news-1",
+        title: "Welcome to our new support experience",
+        description: "Get instant answers from our AI assistant or browse helpful guides anytime.",
+        image: null,
+        url: "https://yedii.com",
+        date: "2026-12-01",
+      },
+      {
+        id: "news-2",
+        title: "Faster responses & smarter search",
+        description: "We upgraded our knowledge engine to deliver more accurate answers.",
+        image: null,
+        url: "https://yedii.com",
+        date: "2026-11-20",
+      },
+    ],
+  },
+};
+
 export const DEFAULT_BUILDER_CONFIG: BuilderConfig = {
+  layout: "classic",
+  messenger: DEFAULT_MESSENGER_CONFIG,
   colorScheme: "light",
   accentEnabled: false,
   accentColor: "#17181C",
