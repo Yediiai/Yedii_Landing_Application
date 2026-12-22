@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bot } from "lucide-react";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 import { DedicatedPageTemplate } from "@/components/templates/DedicatedPageTemplate";
 import { CreateAgentFlowPreview } from "@/components/agents/CreateAgentFlowPreview";
@@ -22,10 +21,6 @@ export const metadata: Metadata = {
 export default function AiAgentsPage() {
   return (
     <DedicatedPageTemplate
-      badge={{
-        icon: Bot,
-        text: "Autonomous AI Agents • Role-Based Automation",
-      }}
       hero={{
         title: "Build specialized AI agents grounded on your knowledge",
         subtitle:
