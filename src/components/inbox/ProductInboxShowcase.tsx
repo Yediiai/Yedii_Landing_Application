@@ -4,10 +4,8 @@ import React, { useState, useMemo, useRef } from "react";
 import {
   Search,
   ListFilter,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Calendar,
   MoreVertical,
   Info,
   X,
@@ -18,8 +16,6 @@ import {
   Check,
 } from "lucide-react";
 
-const AGENTS = ["All agents", "Yedii", "Technical Support", "Sales Inbound"] as const;
-const RANGES = ["This month GMT+05:30", "Last 7 days", "Last 30 days"] as const;
 type OutcomeFilter = "All" | "Resolved" | "Unresolved";
 
 interface ChatBullet {
@@ -278,8 +274,6 @@ const CONVERSATIONS: ShowcaseConversation[] = [
 
 export function ProductInboxShowcase() {
   const [selectedId, setSelectedId] = useState<string>("conv-1");
-  const [selectedAgent, setSelectedAgent] = useState<(typeof AGENTS)[number]>("All agents");
-  const [selectedRange, setSelectedRange] = useState<(typeof RANGES)[number]>("This month GMT+05:30");
   const [searchQuery, setSearchQuery] = useState("");
   const [outcomeFilter, setOutcomeFilter] = useState<OutcomeFilter>("All");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -297,7 +291,6 @@ export function ProductInboxShowcase() {
   const filteredConversations = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return CONVERSATIONS.filter((c) => {
-      if (selectedAgent !== "All agents" && c.agent !== selectedAgent) return false;
       if (outcomeFilter !== "All" && c.outcome !== outcomeFilter) return false;
       if (!q) return true;
       return (
@@ -306,7 +299,7 @@ export function ProductInboxShowcase() {
         c.userMessage.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, selectedAgent, outcomeFilter]);
+  }, [searchQuery, outcomeFilter]);
 
   const activeConv =
     filteredConversations.find((c) => c.id === selectedId) ||
@@ -356,45 +349,6 @@ export function ProductInboxShowcase() {
           <p className="text-[13px] font-normal text-[#6B7280] leading-[18px] mt-0.5">
             View and manage customer conversations handled by your support agents.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          {/* All agents dropdown */}
-          <div className="relative">
-            <select
-              aria-label="Filter by agent"
-              value={selectedAgent}
-              onChange={(e) => setSelectedAgent(e.target.value as (typeof AGENTS)[number])}
-              className="h-[34px] pl-3 pr-8 bg-white border-[0.8px] border-[#E4E5E8] text-[12.5px] font-medium text-[#141C2E] appearance-none cursor-pointer hover:border-[#D0D5DD] transition-colors shadow-[0px_1px_2px_0px_rgba(16,24,40,0.03)] focus:outline-none focus:border-[#141C2E]"
-              style={{ borderRadius: "8px" }}
-            >
-              {AGENTS.map((a) => (
-                <option key={a} value={a}>
-                  {a}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-
-          {/* Date range dropdown */}
-          <div className="relative flex items-center">
-            <Calendar className="w-3.5 h-3.5 text-[#6B7280] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <select
-              aria-label="Filter by date range"
-              value={selectedRange}
-              onChange={(e) => setSelectedRange(e.target.value as (typeof RANGES)[number])}
-              className="h-[34px] pl-8 pr-8 bg-white border-[0.8px] border-[#E4E5E8] text-[12.5px] font-medium text-[#141C2E] appearance-none cursor-pointer hover:border-[#D0D5DD] transition-colors shadow-[0px_1px_2px_0px_rgba(16,24,40,0.03)] focus:outline-none focus:border-[#141C2E]"
-              style={{ borderRadius: "8px" }}
-            >
-              {RANGES.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
         </div>
       </div>
 
