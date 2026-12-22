@@ -340,9 +340,9 @@ export function ProductInboxShowcase() {
 
   return (
     <div className="product-showcase-scope w-full max-w-[1216px] mx-auto flex flex-col gap-3.5 font-sans text-[#141C2E]">
-      {/* TOP HEADER ROW (Matches InboxPageContent.tsx typography verbatim) */}
-      <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <div className="flex flex-col">
+      {/* TOP HEADER ROW */}
+      <div className="w-full flex flex-col items-center justify-center text-center gap-3 pt-1">
+        <div className="flex flex-col items-center">
           <h2 className="text-[18px] font-semibold text-[#141C2E] leading-[23.4px] tracking-[-0.32px]">
             Inbox
           </h2>
