@@ -1,11 +1,9 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React from "react";
 import {
   ArrowUpRight,
   ArrowDownRight,
-  Search,
-  X,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -234,19 +232,81 @@ function DarkChartTooltip({
   );
 }
 
+function CountryFlag({ code, name }: { code: string; name: string }) {
+  const cls =
+    "w-5 h-3.5 rounded-[2.5px] overflow-hidden shrink-0 border border-black/10 shadow-2xs";
+
+  switch (code) {
+    case "IN":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="24" height="5.33" fill="#FF9933" />
+          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+          <rect y="10.67" width="24" height="5.33" fill="#138808" />
+          <circle cx="12" cy="8" r="1.7" fill="none" stroke="#000080" strokeWidth="0.7" />
+        </svg>
+      );
+    case "SG":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="24" height="8" fill="#EF3340" />
+          <rect y="8" width="24" height="8" fill="#FFFFFF" />
+          <circle cx="6.2" cy="4" r="2.2" fill="#FFFFFF" />
+          <circle cx="7.1" cy="4" r="1.8" fill="#EF3340" />
+        </svg>
+      );
+    case "US":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="24" height="16" fill="#FFFFFF" />
+          <rect y="0" width="24" height="2.2" fill="#B22234" />
+          <rect y="4.5" width="24" height="2.2" fill="#B22234" />
+          <rect y="9" width="24" height="2.2" fill="#B22234" />
+          <rect y="13.5" width="24" height="2.5" fill="#B22234" />
+          <rect width="10.5" height="8.8" fill="#3C3B6E" />
+        </svg>
+      );
+    case "MA":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="24" height="16" fill="#C1272D" />
+          <polygon
+            points="12,4.2 13.1,7.3 16.4,7.3 13.7,9.2 14.7,12.3 12,10.4 9.3,12.3 10.3,9.2 7.6,7.3 10.9,7.3"
+            fill="none"
+            stroke="#006233"
+            strokeWidth="0.9"
+          />
+        </svg>
+      );
+    case "AF":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="8" height="16" fill="#111111" />
+          <rect x="8" width="8" height="16" fill="#D32011" />
+          <rect x="16" width="8" height="16" fill="#007A36" />
+          <circle cx="12" cy="8" r="1.8" fill="none" stroke="#FFFFFF" strokeWidth="0.7" />
+        </svg>
+      );
+    case "AX":
+      return (
+        <svg viewBox="0 0 24 16" className={cls} aria-label={`${name} flag`}>
+          <rect width="24" height="16" fill="#0053A5" />
+          <rect x="6" width="4.5" height="16" fill="#FFCE00" />
+          <rect y="5.75" width="24" height="4.5" fill="#FFCE00" />
+          <rect x="7" width="2.5" height="16" fill="#D21034" />
+          <rect y="6.75" width="24" height="2.5" fill="#D21034" />
+        </svg>
+      );
+    default:
+      return (
+        <span className="w-5 h-3.5 rounded-[2.5px] bg-[#F4F5F7] border border-[#E0E2E6] text-[9px] font-semibold text-[#141C2E] flex items-center justify-center shrink-0">
+          {code}
+        </span>
+      );
+  }
+}
+
 export function ProductAnalyticsShowcase() {
-  const [isCountryModalOpen, setIsCountryModalOpen] = useState(false);
-  const [countrySearch, setCountrySearch] = useState("");
-
-  useEffect(() => {
-    if (!isCountryModalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsCountryModalOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isCountryModalOpen]);
-
   const metrics = METRICS_BY_RANGE["This month GMT+05:30"];
   const activity = ACTIVITY_BY_RANGE["This month GMT+05:30"];
 
@@ -265,15 +325,6 @@ export function ProductAnalyticsShowcase() {
   const circumference = 2 * Math.PI * radius;
   const lenResolved = circumference * pctResolved;
   const lenUnresolved = circumference * pctUnresolved;
-
-  const filteredCountries = useMemo(() => {
-    const q = countrySearch.trim().toLowerCase();
-    if (!q) return ALL_COUNTRIES;
-    return ALL_COUNTRIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
-    );
-  }, [countrySearch]);
 
   const satTotal =
     metrics.satPositive.count +
@@ -770,9 +821,7 @@ export function ProductAnalyticsShowcase() {
                   className="py-2.5 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                    <span className="text-base leading-none shrink-0">
-                      {c.flag}
-                    </span>
+                    <CountryFlag code={c.code} name={c.name} />
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center gap-1.5 text-[12.5px]">
                         <span className="font-medium text-[#141C2E] truncate">
@@ -802,14 +851,6 @@ export function ProductAnalyticsShowcase() {
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setIsCountryModalOpen(true)}
-            className="mt-3 pt-3 border-t border-[#F0F1F3] text-center text-[12.5px] font-medium text-[#141C2E] hover:text-black transition-colors cursor-pointer"
-          >
-            View all 250 countries →
-          </button>
         </div>
 
         {/* Right Stacked Column: User Satisfaction + AI Performance */}
@@ -959,120 +1000,6 @@ export function ProductAnalyticsShowcase() {
           </div>
         </div>
       </div>
-
-      {/* USAGE BY COUNTRY MODAL (Matches screenshot 4) */}
-      {isCountryModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="country-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141C2E]/25 backdrop-blur-[2px]"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setIsCountryModalOpen(false);
-          }}
-        >
-          <div
-            className="w-full max-w-[440px] bg-white border border-[#E8E9EC] shadow-[0_24px_60px_-15px_rgba(20,28,46,0.25)] overflow-hidden flex flex-col max-h-[80vh]"
-            style={{ borderRadius: "16px" }}
-          >
-            {/* Modal Header */}
-            <div className="p-5 pb-4 flex items-start justify-between gap-3">
-              <div>
-                <h3
-                  id="country-modal-title"
-                  className="text-[16px] font-semibold text-[#141C2E] leading-tight"
-                >
-                  Usage by country
-                </h3>
-                <p className="text-[12.5px] text-[#6B7280] mt-1">
-                  See how your customers are distributed across countries.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsCountryModalOpen(false)}
-                aria-label="Close modal"
-                className="w-8 h-8 flex items-center justify-center border border-[#141C2E] text-[#141C2E] hover:bg-zinc-50 transition-colors cursor-pointer shrink-0"
-                style={{ borderRadius: "8px" }}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Search Input */}
-            <div className="px-5 pb-3">
-              <div className="relative">
-                <Search className="w-4 h-4 text-[#8A9099] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={countrySearch}
-                  onChange={(e) => setCountrySearch(e.target.value)}
-                  placeholder="Search countries..."
-                  className="w-full h-[38px] pl-9 pr-3 bg-white border border-[#E4E5E8] text-[13px] text-[#141C2E] placeholder:text-[#8A9099] focus:outline-none focus:border-[#141C2E] transition-colors"
-                  style={{ borderRadius: "8px" }}
-                />
-              </div>
-              <div className="text-[11.5px] text-[#8A9099] mt-2.5">
-                250 countries · 21 conversations
-              </div>
-            </div>
-
-            {/* Column Header */}
-            <div className="px-5 py-2 border-y border-[#F0F1F3] bg-[#FAFAFB] flex items-center justify-between text-[11.5px] font-medium text-[#8A9099]">
-              <span>Country</span>
-              <div className="flex items-center gap-6">
-                <span className="w-16 text-right">Conversations</span>
-                <span className="w-11 text-right">Share</span>
-              </div>
-            </div>
-
-            {/* Scrollable Country List */}
-            <div className="px-5 py-1 overflow-y-auto divide-y divide-[#F6F7F8]">
-              {filteredCountries.map((c) => (
-                <div
-                  key={c.code}
-                  className="py-2.5 flex items-center justify-between gap-4"
-                >
-                  <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                    <span className="text-base leading-none shrink-0">
-                      {c.flag}
-                    </span>
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[12.5px]">
-                        <span className="font-medium text-[#141C2E] truncate">
-                          {c.name}
-                        </span>
-                        <span className="text-[10.5px] text-[#8A9099] font-medium">
-                          {c.code}
-                        </span>
-                      </div>
-                      <div className="w-full h-[3px] bg-[#F0F1F3] rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-[#141C2E] rounded-full"
-                          style={{ width: `${Math.max(c.barPct, 0)}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-6 text-[12.5px] tabular-nums shrink-0">
-                    <span className="font-semibold text-[#141C2E] w-16 text-right">
-                      {c.convs}
-                    </span>
-                    <span className="text-[#6B7280] w-11 text-right">
-                      {c.share}
-                    </span>
-                  </div>
-                </div>
-              ))}
-              {filteredCountries.length === 0 && (
-                <div className="py-8 text-center text-[13px] text-[#8A9099]">
-                  No countries match &ldquo;{countrySearch}&rdquo;.
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
