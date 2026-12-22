@@ -149,6 +149,10 @@ export default function RootLayout({
             <LazyCookieConsentManager />
           </Suspense>
         </SmoothScrollProvider>
+        <Script
+          src="https://yedii1.statuspage.io/embed/script.js"
+          strategy="afterInteractive"
+        />
         {process.env.NEXT_PUBLIC_WIDGET_KEY && (
           <Script
             src="https://cdn.yedii.com/dev/widget.js"

@@ -318,8 +318,17 @@ export function Footer() {
 
           {/* Legal / Copyright Row */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12.5px] text-[#636366]">
-            <div>
-              &copy; 2026 Yedii. All rights reserved.
+            <div className="flex flex-wrap items-center gap-4">
+              <span>&copy; 2026 Yedii. All rights reserved.</span>
+              <a
+                href="https://yedii1.statuspage.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[12px] font-medium text-[#D1D5DB] hover:text-white transition-colors"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+                <span>System Status</span>
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-5 sm:gap-6">
