@@ -3,8 +3,8 @@ export interface TeamMember {
   name: string;
   initials: string;
   role: string;
-  department: "Backend & Leadership" | "Frontend" | "DevOps";
-  iconName: "server" | "layout" | "cloud";
+  department: "Backend & Leadership" | "Frontend" | "DevOps" | "Design" | "Security";
+  iconName: "server" | "layout" | "cloud" | "palette" | "shield";
   bio: string;
   highlights: string[];
   accentBadge: string;
@@ -50,6 +50,28 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Owns cloud infrastructure, automated CI/CD pipelines, container orchestration, and observability—ensuring zero-downtime releases, low latency, and hardened production security.",
     highlights: ["Cloud Infrastructure", "CI/CD Automation", "Security & Uptime"],
     accentBadge: "DevOps",
+  },
+  {
+    id: "figma-designer",
+    name: "Figma Design",
+    initials: "FD",
+    role: "UI/UX & Figma Designer",
+    department: "Design",
+    iconName: "palette",
+    bio: "Crafts Yedii's visual language in Figma—shaping clean component libraries, interactive user flows, and intuitive layouts across the widget builder, playground, and analytics.",
+    highlights: ["Figma Design Systems", "UI/UX Prototyping", "Visual Consistency"],
+    accentBadge: "Design",
+  },
+  {
+    id: "cyber-security",
+    name: "Cyber Security",
+    initials: "CS",
+    role: "Security & Compliance Engineer",
+    department: "Security",
+    iconName: "shield",
+    bio: "Protects customer knowledge bases and agent traffic—enforcing Zero Data Retention, tenant isolation, PII redaction, and continuous security audits across all services.",
+    highlights: ["Zero Data Retention", "Tenant & PII Security", "Vulnerability Audits"],
+    accentBadge: "Security",
   },
 ];
 

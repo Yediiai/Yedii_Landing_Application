@@ -1,4 +1,4 @@
-import { Server, Layout, CloudCog, CheckCircle2 } from "lucide-react";
+import { Server, Layout, CloudCog, PenTool, ShieldCheck, CheckCircle2 } from "lucide-react";
 import type { TeamMember } from "@/data/team";
 
 interface TeamMemberCardProps {
@@ -9,6 +9,8 @@ const ROLE_ICON = {
   server: Server,
   layout: Layout,
   cloud: CloudCog,
+  palette: PenTool,
+  shield: ShieldCheck,
 } as const;
 
 export function TeamMemberCard({ member }: TeamMemberCardProps) {
