@@ -5,7 +5,7 @@ export const tidioComparison: CompetitorComparison = {
   slug: "yedii-vs-tidio",
   name: "Tidio",
   brandColor: "#0556F3",
-  tagline: "Basic SMB Chatbot vs. Enterprise-Ready Autonomous AI Agent Platform",
+  tagline: "Basic SMB Chatbot vs. Enterprise-Ready Ai powered customer support platform",
   shortDescription:
     "Tidio caters to small eCommerce shops with basic visual bots and limited Lyro AI quotas. Yedii is an enterprise-grade AI customer support platform with multi-model intelligence, advanced RAG, and high scalability.",
   cardHighlights: [

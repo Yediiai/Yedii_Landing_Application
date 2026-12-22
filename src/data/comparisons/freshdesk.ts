@@ -17,7 +17,7 @@ export const freshdeskComparison: CompetitorComparison = {
   meta: {
     title: "Yedii vs Freshdesk | AI Customer Support Platform Comparison (2026)",
     description:
-      "Compare Yedii and Freshdesk for AI customer support. Learn how Yedii's autonomous AI agent platform compares with Freshdesk's ticketing suite and Freddy AI add-on costs.",
+      "Compare Yedii and Freshdesk for AI customer support. Learn how Yedii's Ai powered customer support platform compares with Freshdesk's ticketing suite and Freddy AI add-on costs.",
     keywords: [
       "Yedii vs Freshdesk",
       "Freshdesk alternative",
