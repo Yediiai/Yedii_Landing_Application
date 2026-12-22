@@ -61,8 +61,6 @@ export function CreateAgentFlowPreview() {
 
   // Step 2 state
   const [selectedSource, setSelectedSource] = useState<"website" | "pdf">("website");
-  const [websiteMode, setWebsiteMode] = useState<"single" | "sitemap">("sitemap");
-  const [websiteUrl, setWebsiteUrl] = useState("https://docs.yedii.com/sitemap.xml");
 
   // Step 3 state
   const [selectedModelId, setSelectedModelId] = useState("base");
@@ -273,53 +271,6 @@ export function CreateAgentFlowPreview() {
                 </div>
               );
             })}
-          </div>
-
-          {/* Inline Source Config */}
-          <div className="bg-white rounded-xl border border-[#E8E9EC] p-4">
-            {selectedSource === "website" ? (
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setWebsiteMode("single")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
-                      websiteMode === "single"
-                        ? "bg-[#141C2E] text-white"
-                        : "bg-[#F4F5F7] text-[#565C66]"
-                    }`}
-                  >
-                    Single Page URL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setWebsiteMode("sitemap")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
-                      websiteMode === "sitemap"
-                        ? "bg-[#141C2E] text-white"
-                        : "bg-[#F4F5F7] text-[#565C66]"
-                    }`}
-                  >
-                    Sitemap Crawl
-                  </button>
-                </div>
-                <input
-                  type="url"
-                  value={websiteUrl}
-                  onChange={(e) => setWebsiteUrl(e.target.value)}
-                  className="w-full h-[38px] px-3 rounded-lg border border-[#E0E2E6] text-xs font-mono text-[#17181C] bg-white"
-                />
-              </div>
-            ) : (
-              <div>
-                <div className="text-xs font-semibold text-[#17181C]">
-                  Attached PDF: product-handbook-2026.pdf
-                </div>
-                <div className="text-[11.5px] text-[#6B7280] mt-0.5">
-                  18 pages extracted · 14,200 words ready for indexing
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>
