@@ -9,7 +9,6 @@ import {
   HeartHandshake,
   ShoppingBag,
   Cpu,
-  Landmark,
   Plane,
   GraduationCap,
   Users,
@@ -64,12 +63,6 @@ const INDUSTRY_ITEMS = [
     title: "SaaS & Technology",
     desc: "Software feature walkthroughs, RBAC, and developer APIs",
     icon: Cpu,
-  },
-  {
-    href: "/solutions/industries/financial-services",
-    title: "Financial Services",
-    desc: "Compliant inquiries with PII masking & Zero Data Retention",
-    icon: Landmark,
   },
   {
     href: "/solutions/industries/travel-hospitality",

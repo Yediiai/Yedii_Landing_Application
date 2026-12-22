@@ -128,54 +128,6 @@ export const INDUSTRIES_LIST: IndustryData[] = [
     ],
   },
   {
-    slug: "financial-services",
-    title: "Financial Services",
-    shortDesc: "General account inquiries, product information, billing assistance, and guided customer support with appropriate compliance controls.",
-    badge: "By Industry • Financial Services",
-    heroTitle: "Secure, compliant AI support for FinTechs, wealth managers, and modern banking",
-    heroSubtitle: "Deliver high-touch account assistance, explain fee structures, and guide clients through verification steps while adhering to strict Zero Data Retention and regulatory privacy controls.",
-    challenges: [
-      { title: "High Regulatory Scrutiny", desc: "Financial customer communications require absolute accuracy and zero hallucinations to remain compliant." },
-      { title: "Sensitive Data Isolation", desc: "Customer financial records and PII must never be stored in LLM training caches or shared model weights." },
-      { title: "Urgent Payment Anxiety", desc: "Customers experiencing transaction delays or balance disputes require instant, reassuring clarity." },
-    ],
-    capabilities: [
-      { title: "Strict PII & Redaction Guardrails", desc: "Automatically detect and redact credit card numbers, SSNs, and passwords before processing." },
-      { title: "Zero Data Retention (ZDR)", desc: "Ensure conversations are isolated in tenant-specific vector schemas without model training exposure." },
-      { title: "Fee & Statement Transparency", desc: "Explain wire transfer fees, interest calculations, and transaction settlement schedules with clarity." },
-      { title: "Compliance Audit Logging", desc: "Maintain full cryptographic execution records and timestamped verification transcripts." },
-    ],
-    workflows: [
-      {
-        title: "International Wire Transfer Timelines",
-        customerQuery: "I sent a SWIFT transfer to Germany yesterday. When will the funds arrive?",
-        aiResponse: "International SWIFT transfers to European SEPA banks typically clear within 1 to 3 business days. If you submitted the transfer after the 4:00 PM EST cutoff, processing began today. You will receive an email confirmation once the intermediary bank acknowledges receipt.",
-      },
-      {
-        title: "Account Verification (KYC) Guidance",
-        customerQuery: "Why was my proof of address document rejected during onboarding?",
-        aiResponse: "Proof of address documents must be dated within the last 90 days and show your full legal name and address matching your application. Utility bills, bank statements, or municipal notices are accepted. Mobile phone bills and screenshots are not eligible under federal compliance rules.",
-      },
-    ],
-    commonInquiries: [
-      "What are the daily ACH withdrawal limits for business accounts?",
-      "How do I dispute an unrecognized transaction on my debit card?",
-      "Where can I find our year-end tax documentation (1099-INT)?",
-      "What security measures protect our account from unauthorized access?",
-      "How do I update our registered beneficial ownership information?",
-    ],
-    relevantUseCases: [
-      { title: "Customer Support", slug: "customer-support" },
-      { title: "Billing & Subscription Support", slug: "billing-support" },
-      { title: "Customer Success", slug: "customer-success" },
-    ],
-    outcomes: [
-      { metric: "100%", label: "PII Shielding", desc: "Automated real-time redaction of sensitive credentials." },
-      { metric: "< 2 min", label: "Triage Time", desc: "Clients receive immediate answers to urgent financial questions." },
-      { metric: "SOC 2", label: "Type II Verified", desc: "Engineered to satisfy rigorous enterprise security audits." },
-    ],
-  },
-  {
     slug: "travel-hospitality",
     title: "Travel & Hospitality",
     shortDesc: "Booking inquiries, reservation information, cancellations, and guest assistance.",

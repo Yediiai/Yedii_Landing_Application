@@ -52,7 +52,6 @@ const USE_CASE_ICONS: Record<string, React.ElementType> = {
 const INDUSTRY_ICONS: Record<string, React.ElementType> = {
   "retail-ecommerce": ShoppingBag,
   "saas-technology": Cpu,
-  "financial-services": Building2,
   "travel-hospitality": Plane,
   "education": GraduationCap,
   "logistics": Truck,
