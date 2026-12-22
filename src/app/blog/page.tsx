@@ -4,7 +4,6 @@ import {
   Calendar,
   Clock,
   ArrowRight,
-  BookOpen,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -106,10 +105,6 @@ export default function BlogPage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="pt-24 pb-10 px-4 md:px-8 max-w-6xl mx-auto border-b border-[#141C2E]/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141C2E]/5 border border-[#141C2E]/10 text-xs font-medium text-[#141C2E] mb-6">
-            <BookOpen className="w-3.5 h-3.5 text-zinc-600" />
-            Yedii Engineering & Research
-          </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#141C2E] mb-6 font-sans">
             The Yedii Blog
           </h1>
