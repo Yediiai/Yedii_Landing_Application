@@ -27,7 +27,7 @@ export const intercomComparison: CompetitorComparison = {
     ],
   },
   hero: {
-    title: "Yedii vs Intercom: Which AI Customer Support Platform Is Right for You?",
+    title: "Which AI Customer Support Platform Is Right for You?",
     subtitle:
       "Looking for the best way to deploy autonomous support agents? See how Yedii's AI-first architecture, multi-model intelligence, and transparent pricing compare to Intercom's legacy messaging suite.",
   },
