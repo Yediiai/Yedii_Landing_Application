@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { TeamHero, TeamGrid, TeamCultureSection } from "@/components/team";
+import { TeamHero, TeamGrid } from "@/components/team";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
@@ -28,7 +28,6 @@ export default function OurTeamPage() {
       <main className="flex-1">
         <TeamHero />
         <TeamGrid />
-        <TeamCultureSection />
       </main>
 
       <Footer />
