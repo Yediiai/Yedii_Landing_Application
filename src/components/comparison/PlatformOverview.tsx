@@ -1,5 +1,4 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
 import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
@@ -45,21 +44,6 @@ export function PlatformOverview({ comparison }: { comparison: CompetitorCompari
           <p className="text-xs sm:text-[13px] text-zinc-700 leading-relaxed">
             {comparison.overview.competitorSummary}
           </p>
-        </div>
-      </div>
-
-      {/* The Core Difference Callout */}
-      <div className="bg-[#141C2E] text-white rounded-2xl p-6 sm:p-7 shadow-sm">
-        <div className="flex items-start gap-3">
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-            <Sparkles className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-bold text-sm text-white mb-1">The Fundamental Difference</h3>
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              {comparison.overview.coreDifference}
-            </p>
-          </div>
         </div>
       </div>
     </section>
