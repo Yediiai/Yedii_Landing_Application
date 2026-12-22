@@ -98,8 +98,8 @@ export function CreateAgentFlowPreview() {
       {/* STEP 1: LEFT BOX (Agent Details) + RIGHT DESCRIPTION                  */}
       {/* ===================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="lg:col-span-7 bg-[#F9FAFB] rounded-2xl border border-[#E8E9EC] p-5 sm:p-6 shadow-xs">
-          <div className="bg-white rounded-2xl border border-[#E8E9EC] p-5 space-y-4">
+        <div className="lg:col-span-7">
+          <div className="bg-white rounded-2xl border border-[#E8E9EC] p-5 space-y-4 shadow-xs">
             <div className="text-[11px] font-semibold tracking-[0.75px] uppercase text-[#9AA0A8]">
               Agent details
             </div>
@@ -328,8 +328,8 @@ export function CreateAgentFlowPreview() {
       {/* STEP 3: LEFT BOX (Configure & Train) + RIGHT DESCRIPTION              */}
       {/* ===================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-6 border-t border-[#E8E9EC]">
-        <div className="lg:col-span-7 bg-[#F9FAFB] rounded-2xl border border-[#E8E9EC] p-5 sm:p-6 shadow-xs">
-          <div className="bg-white rounded-2xl border border-[#E8E9EC] p-5 space-y-5">
+        <div className="lg:col-span-7">
+          <div className="bg-white rounded-2xl border border-[#E8E9EC] p-5 space-y-5 shadow-xs">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099] mb-2">
                 Embedding model
