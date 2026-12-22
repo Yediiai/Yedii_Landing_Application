@@ -5,16 +5,16 @@ import {
   ArrowLeftRight,
   ArrowUp,
   Check,
+  ChevronDown,
+  ChevronRight,
   Copy,
-  FileText,
-  RotateCcw,
+  MessageSquareText,
+  Mic,
   SlidersHorizontal,
   Sparkles,
   User,
 } from "lucide-react";
 
-type SingleModelId = "gpt-4o" | "claude-3.7" | "gemini-2.5";
-type SinglePromptId = "returns" | "shipping";
 type CompareModelId = "claude-3.7" | "gemini-2.5" | "deepseek";
 type PromptPresetId = "concise" | "warm" | "strict";
 
@@ -51,46 +51,6 @@ const MODELS: Record<string, ModelMeta> = {
     logo: "/images/providers/deepseek.svg",
   },
 };
-
-const SINGLE_PROMPTS: {
-  id: SinglePromptId;
-  label: string;
-  question: string;
-  source: string;
-  section: string;
-  replies: Record<SingleModelId, string>;
-}[] = [
-  {
-    id: "returns",
-    label: "Damaged item return",
-    question: "What is your return window for damaged items?",
-    source: "return-policy.pdf",
-    section: "§ 2.4 Damaged goods",
-    replies: {
-      "gpt-4o":
-        "Damaged items can be reported within 30 days of delivery for a free replacement or full refund. Share your order number and a quick photo of the damage, and our team will issue a prepaid return label.",
-      "claude-3.7":
-        "I'm sorry to hear an item arrived damaged. You have 30 days from delivery to request either a replacement or a full refund at no extra cost. Just reply with your order number and a photo of the item so we can take care of it right away.",
-      "gemini-2.5":
-        "Based on our return policy:\n• Window: 30 days from delivery.\n• Options: Full refund or free replacement.\n• Next step: Send your order number and a photo of the damage to receive a prepaid return label.",
-    },
-  },
-  {
-    id: "shipping",
-    label: "Address change",
-    question: "Can I change my shipping address after placing an order?",
-    source: "shipping-faq.md",
-    section: "§ 1.2 Order edits",
-    replies: {
-      "gpt-4o":
-        "Yes, if your order hasn't been handed to the carrier yet. Most orders leave our warehouse within 4 business hours. Send your order number and the updated address, and we'll update it if it's still in processing.",
-      "claude-3.7":
-        "We can usually update a shipping address as long as the order hasn't shipped. Since fulfillment begins within about 4 business hours, share your order number and the new address here and we'll check its status for you.",
-      "gemini-2.5":
-        "Address changes are available while an order is still in processing (typically the first 4 business hours).\n• If not yet shipped: We can update it directly.\n• If already dispatched: The carrier can hold or redirect it after pickup.",
-    },
-  },
-];
 
 const COMPARE_QUESTION =
   "Write a polite reply to a customer asking to cancel an order that already shipped.";
@@ -246,190 +206,89 @@ function ModelBadge({ model }: { model: ModelMeta }) {
 }
 
 function SingleModelPreview() {
-  const [selectedModel, setSelectedModel] = useState<SingleModelId>("gpt-4o");
-  const [selectedPrompt, setSelectedPrompt] =
-    useState<SinglePromptId>("returns");
-  const [regenKey, setRegenKey] = useState(0);
-
-  const activePrompt =
-    SINGLE_PROMPTS.find((p) => p.id === selectedPrompt) || SINGLE_PROMPTS[0];
-  const activeReply = activePrompt.replies[selectedModel];
-  const activeModel = MODELS[selectedModel];
+  const starterPrompts = [
+    "How can Yedii help my business?",
+    "What problems can Yedii solve?",
+    "How does Yedii understand cust...",
+  ];
 
   return (
-    <BezelFrame>
-      <WindowChrome
-        label="AI Playground · Single Model"
-        rightSlot={
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-zinc-200/80 text-[10.5px] font-medium text-zinc-600 shrink-0 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#141C2E]" />
-            Live preview
-          </span>
-        }
-      />
-
-      {/* Segmented Model Toolbar */}
-      <div className="px-4 sm:px-5 py-3 border-b border-zinc-100 bg-white flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-2xl border border-[#ECEEF2] bg-white px-6 py-6 sm:px-9 sm:py-7 shadow-[0_2px_12px_rgba(16,24,40,0.04)] flex flex-col justify-between">
+      <div>
         <div
-          role="tablist"
-          aria-label="Select AI model"
-          className="inline-flex items-center gap-1 p-1 rounded-xl bg-zinc-100/90 border border-zinc-200/70"
+          className="w-10 h-10 rounded-[12px] bg-[#111827] text-white flex items-center justify-center shadow-xs"
+          aria-hidden="true"
         >
-          {(["gpt-4o", "claude-3.7", "gemini-2.5"] as SingleModelId[]).map(
-            (id) => {
-              const m = MODELS[id];
-              const isActive = selectedModel === id;
-              return (
-                <button
-                  key={id}
-                  role="tab"
-                  aria-selected={isActive}
-                  type="button"
-                  onClick={() => setSelectedModel(id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-white text-[#141C2E] shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/80"
-                      : "text-zinc-500 hover:text-[#141C2E]"
-                  }`}
-                >
-                  <img
-                    src={m.logo}
-                    alt={`${m.provider} logo`}
-                    className={`w-3.5 h-3.5 object-contain shrink-0 transition-opacity ${
-                      isActive ? "opacity-100" : "opacity-70"
-                    }`}
-                  />
-                  <span>{m.name}</span>
-                </button>
-              );
-            }
-          )}
+          <Sparkles className="w-5 h-5" />
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 border border-zinc-200/70 text-[11px] text-zinc-600">
-          <FileText className="w-3 h-3 text-zinc-400" />
-          <span className="font-mono text-[10.5px]">{activePrompt.source}</span>
+        <h4 className="mt-3.5 text-[19px] sm:text-[20px] font-bold tracking-tight text-[#111827] leading-snug">
+          Hi! I&apos;m Yedii, your AI agent.
+        </h4>
+        <p className="mt-1 text-[13px] text-[#6B7280]">
+          Ask me anything based on my training information.
+        </p>
+
+        <div className="mt-4 flex flex-col items-start gap-2">
+          {starterPrompts.map((prompt) => (
+            <div
+              key={prompt}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[12.5px] text-[#374151] shadow-2xs"
+            >
+              <ChevronRight className="w-3.5 h-3.5 text-[#9AA0A8] shrink-0" />
+              <span>{prompt}</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Conversation Canvas */}
-      <div className="p-4 sm:p-6 bg-gradient-to-b from-[#FCFCFD] to-white space-y-5">
-        {/* User Prompt Bubble */}
-        <div className="flex items-start justify-end gap-2.5">
-          <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-[#141C2E] text-white px-4 py-2.5 text-[13px] leading-relaxed shadow-[0_2px_10px_-4px_rgba(20,28,46,0.35)]">
-            {activePrompt.question}
-          </div>
-          <div
-            className="w-7 h-7 rounded-full bg-zinc-100 border border-zinc-200/90 flex items-center justify-center text-zinc-500 shrink-0 mt-0.5"
-            aria-hidden="true"
-          >
-            <User className="w-3.5 h-3.5" />
-          </div>
-        </div>
-
-        {/* Assistant Response */}
-        <div
-          key={`${selectedModel}-${selectedPrompt}-${regenKey}`}
-          style={{ animation: "fadeUp 0.28s ease-out" }}
-          className="flex items-start gap-3"
-        >
-          <div
-            className="w-7 h-7 rounded-lg bg-[#141C2E] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs"
-            aria-hidden="true"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-          </div>
-
-          <div className="flex-1 min-w-0 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[12.5px] font-semibold text-[#141C2E]">
-                  {activeModel.name}
-                </span>
-                <span className="text-[11px] text-zinc-400">
-                  · {activeModel.provider}
-                </span>
-              </div>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[10.5px] text-zinc-400 font-medium">
-                Grounded answer
-              </span>
-            </div>
-
-            <p className="text-[13.5px] text-zinc-700 leading-[1.65] whitespace-pre-line">
-              {activeReply}
-            </p>
-
-            {/* Citation & Actions Row */}
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10.5px] font-medium text-zinc-400 mr-0.5">
-                  Source
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-600 bg-zinc-50 border border-zinc-200/80 px-2.5 py-0.5 rounded-md font-mono">
-                  <FileText className="w-3 h-3 text-zinc-400" />
-                  {activePrompt.source}
-                  <span className="text-zinc-300">·</span>
-                  <span className="font-sans text-[10.5px] text-zinc-500">
-                    {activePrompt.section}
-                  </span>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-0.5">
-                <CopyButton text={activeReply} />
-                <button
-                  type="button"
-                  onClick={() => setRegenKey((k) => k + 1)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-zinc-500 hover:text-[#141C2E] hover:bg-zinc-100 transition-colors cursor-pointer"
-                  aria-label="Regenerate preview response"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Regenerate</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Prompt Chips + Composer Shell */}
-        <div className="pt-3 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] text-zinc-400 mr-1">
-              Sample prompts:
-            </span>
-            {SINGLE_PROMPTS.map((p) => {
-              const active = selectedPrompt === p.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setSelectedPrompt(p.id)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#141C2E] text-white border-[#141C2E] shadow-2xs"
-                      : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-[#141C2E]"
-                  }`}
-                >
-                  {p.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            <span className="text-[12.5px] text-zinc-400 truncate">
-              Ask a customer question to test {activeModel.name}...
-            </span>
+      <div className="mt-10 sm:mt-12">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-2.5 shadow-2xs">
+          <span className="text-[13.5px] text-[#9AA0A8] truncate">
+            Ask your agent anything...
+          </span>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Mic className="w-4 h-4 text-[#6B7280]" aria-hidden="true" />
             <span
-              className="w-7 h-7 rounded-lg bg-[#141C2E] text-white flex items-center justify-center shrink-0"
+              className="w-8 h-8 rounded-full bg-[#EAECEF] text-[#9AA0A8] flex items-center justify-center"
               aria-hidden="true"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-4 h-4" />
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-3 px-1 flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-2 font-semibold text-[#141C2E]">
+              <img
+                src="/images/providers/deepseek.svg"
+                alt="DeepSeek logo"
+                className="w-4 h-4 object-contain shrink-0"
+              />
+              <span>Deepseek V4.1 Flash</span>
+              <ChevronDown className="w-3.5 h-3.5 text-[#6B7280]" />
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 text-[#6B7280] font-medium">
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Settings</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4 text-[#141C2E] font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <MessageSquareText className="w-3.5 h-3.5" />
+              <span>Prompt</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ArrowLeftRight className="w-3.5 h-3.5" />
+              <span>Compare</span>
             </span>
           </div>
         </div>
       </div>
-    </BezelFrame>
+    </div>
   );
 }
 
