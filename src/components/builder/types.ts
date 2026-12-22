@@ -510,7 +510,7 @@ export const DEFAULT_BUILDER_CONFIG: BuilderConfig = {
   fontFamily: "Inter",
   fontSize: "16px",
 
-  radius: "Pill",
+  radius: "Soft",
   density: "Normal",
 
   greeting:
