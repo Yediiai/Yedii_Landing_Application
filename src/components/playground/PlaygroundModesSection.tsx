@@ -132,7 +132,7 @@ function ModelComparisonPreview() {
             />
             <div className="leading-tight">
               <div className="text-[13px] font-semibold text-[#111827]">
-                GPT 4o
+                GPT 5.5 Pro
               </div>
               <div className="text-[11.5px] text-[#6B7280]">OpenAI</div>
             </div>
@@ -237,7 +237,7 @@ function ModelComparisonPreview() {
                 alt="OpenAI logo"
                 className="w-4 h-4 object-contain shrink-0"
               />
-              <span>GPT 4o</span>
+              <span>GPT 5.5 Pro</span>
               <ChevronDown className="w-3 h-3 text-[#6B7280]" />
             </span>
 
@@ -359,28 +359,6 @@ export function PlaygroundModesSection() {
             compare responses side by side, and experiment with prompts to find
             what works best for your business.
           </p>
-
-          {/* Quick Anchor Navigation */}
-          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1 border border-zinc-200 bg-zinc-100/80 shadow-2xs">
-            <a
-              href="#mode-single"
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-[#141C2E] hover:bg-white transition-all"
-            >
-              01 · Single Model
-            </a>
-            <a
-              href="#mode-compare"
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-[#141C2E] hover:bg-white transition-all"
-            >
-              02 · Model Comparison
-            </a>
-            <a
-              href="#mode-prompt"
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 hover:text-[#141C2E] hover:bg-white transition-all"
-            >
-              03 · Prompt Testing
-            </a>
-          </div>
         </div>
 
         {/* Three Feature Rows with Interactive UI Previews */}
