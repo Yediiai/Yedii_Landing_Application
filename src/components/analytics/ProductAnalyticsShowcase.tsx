@@ -286,9 +286,9 @@ export function ProductAnalyticsShowcase() {
     <div
       className="product-showcase-scope w-full max-w-[1216px] mx-auto bg-transparent flex flex-col gap-4 font-sans text-[#141C2E]"
     >
-      {/* TOP ROW: TITLE, SUBTITLE & HEADER CONTROLS */}
-      <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-        <div className="flex flex-col">
+      {/* TOP ROW: TITLE & SUBTITLE */}
+      <div className="w-full flex flex-col items-center justify-center text-center gap-3 pt-0.5">
+        <div className="flex flex-col items-center">
           <h2 className="text-[18px] font-semibold text-[#141C2E] leading-[23.4px] tracking-[-0.32px]">
             Analytics
           </h2>
