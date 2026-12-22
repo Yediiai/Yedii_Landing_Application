@@ -5,7 +5,7 @@ export const intercomComparison: CompetitorComparison = {
   slug: "yedii-vs-intercom",
   name: "Intercom",
   brandColor: "#0057FF",
-  tagline: "Legacy Messaging Suite vs. AI-First Autonomous Support Platform",
+  tagline: "Legacy Messaging Suite vs. AI-Powered Support Platform",
   shortDescription:
     "Intercom combines human ticketing with its Fin AI add-on charged per resolution. Yedii delivers a dedicated AI-first agent platform with transparent monthly usage and multi-model flexibility.",
   cardHighlights: [

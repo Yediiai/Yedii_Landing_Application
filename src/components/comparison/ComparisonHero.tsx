@@ -2,25 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
-import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
 export function ComparisonHero({ comparison }: { comparison: CompetitorComparison }) {
   return (
     <section className="pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80">
-      {/* Brand Identity Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex items-center gap-2 bg-white border border-zinc-200 rounded-full px-3.5 py-1.5 shadow-2xs">
-          <YediiLogo className="w-5 h-5 text-[11px]" />
-          <span className="text-xs font-bold text-zinc-900">Yedii</span>
-          <span className="text-xs font-mono text-zinc-400">vs</span>
-          <CompetitorLogo id={comparison.id} className="w-5 h-5" />
-          <span className="text-xs font-bold text-zinc-900">{comparison.name}</span>
-        </div>
-        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-          2026 Comparison
-        </span>
-      </div>
-
       {/* Main H1 Heading */}
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 font-sans leading-tight mb-5">
         {comparison.hero.title}
