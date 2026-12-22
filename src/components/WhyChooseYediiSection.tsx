@@ -54,7 +54,7 @@ export function WhyChooseYediiSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-zinc-200 text-zinc-700 text-xs font-semibold mb-3.5 shadow-2xs">
-            <span>AI-First Customer Support</span>
+            <span>AI-Powered Customer Support Platform</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans leading-[1.15]">
             What Makes Yedii Different
