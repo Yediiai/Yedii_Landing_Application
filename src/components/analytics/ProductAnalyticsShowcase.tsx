@@ -4,8 +4,6 @@ import React, { useState, useMemo, useEffect } from "react";
 import {
   ArrowUpRight,
   ArrowDownRight,
-  Calendar,
-  ChevronDown,
   Search,
   X,
 } from "lucide-react";
@@ -21,21 +19,7 @@ import {
   Tooltip,
 } from "recharts";
 
-const AGENTS = [
-  "All agents",
-  "Customer Support",
-  "Technical Specialist",
-  "Sales Inbound",
-] as const;
-
-const RANGES = [
-  "This month GMT+05:30",
-  "Last 7 days",
-  "Last 90 days",
-] as const;
-
-type AgentKey = (typeof AGENTS)[number];
-type RangeKey = (typeof RANGES)[number];
+type RangeKey = "This month GMT+05:30" | "Last 7 days" | "Last 90 days";
 
 interface CountryRow {
   flag: string;
@@ -251,10 +235,6 @@ function DarkChartTooltip({
 }
 
 export function ProductAnalyticsShowcase() {
-  const [selectedAgent, setSelectedAgent] = useState<AgentKey>("All agents");
-  const [selectedRange, setSelectedRange] = useState<RangeKey>(
-    "This month GMT+05:30"
-  );
   const [isCountryModalOpen, setIsCountryModalOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState("");
 
@@ -267,24 +247,8 @@ export function ProductAnalyticsShowcase() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isCountryModalOpen]);
 
-  const metrics = METRICS_BY_RANGE[selectedRange];
-  const activity = useMemo(() => {
-    const base = ACTIVITY_BY_RANGE[selectedRange];
-    const mult =
-      selectedAgent === "All agents"
-        ? 1
-        : selectedAgent === "Customer Support"
-        ? 0.75
-        : selectedAgent === "Technical Specialist"
-        ? 0.55
-        : 0.4;
-    if (mult === 1) return base;
-    return base.map((d) => ({
-      ...d,
-      conversations: Math.round(d.conversations * mult),
-      messages: Math.round(d.messages * mult),
-    }));
-  }, [selectedRange, selectedAgent]);
+  const metrics = METRICS_BY_RANGE["This month GMT+05:30"];
+  const activity = ACTIVITY_BY_RANGE["This month GMT+05:30"];
 
   const totalReplies = metrics.resolvedCount + metrics.unresolvedCount;
   const pctResolved =
@@ -332,45 +296,6 @@ export function ProductAnalyticsShowcase() {
             Track your AI support performance and understand how your agents are
             helping customers.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          {/* All agents dropdown */}
-          <div className="relative">
-            <select
-              aria-label="Filter by agent"
-              value={selectedAgent}
-              onChange={(e) => setSelectedAgent(e.target.value as AgentKey)}
-              className="h-[34px] pl-3 pr-8 bg-white border-[0.8px] border-[#E4E5E8] text-[12.5px] font-medium text-[#141C2E] appearance-none cursor-pointer hover:border-[#D0D5DD] transition-colors shadow-[0px_1px_2px_0px_rgba(16,24,40,0.03)] focus:outline-none focus:border-[#141C2E]"
-              style={{ borderRadius: "8px" }}
-            >
-              {AGENTS.map((a) => (
-                <option key={a} value={a}>
-                  {a}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-
-          {/* Date range dropdown */}
-          <div className="relative flex items-center">
-            <Calendar className="w-3.5 h-3.5 text-[#6B7280] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <select
-              aria-label="Filter by date range"
-              value={selectedRange}
-              onChange={(e) => setSelectedRange(e.target.value as RangeKey)}
-              className="h-[34px] pl-8 pr-8 bg-white border-[0.8px] border-[#E4E5E8] text-[12.5px] font-medium text-[#141C2E] appearance-none cursor-pointer hover:border-[#D0D5DD] transition-colors shadow-[0px_1px_2px_0px_rgba(16,24,40,0.03)] focus:outline-none focus:border-[#141C2E]"
-              style={{ borderRadius: "8px" }}
-            >
-              {RANGES.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
         </div>
       </div>
 
