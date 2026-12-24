@@ -74,9 +74,9 @@ export function WhyChooseYediiSection() {
                 className="group relative bg-white/40 backdrop-blur-xs border border-zinc-200/80 rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:border-zinc-300 hover:bg-white/70 hover:shadow-md"
               >
                 <div>
-                  {/* Icon Container: Inverted Dark Mode Style (Dark background with white icon) */}
-                  <div className="w-11 h-11 rounded-xl bg-[#141C2E] border border-zinc-800 flex items-center justify-center text-white mb-6 group-hover:scale-105 transition-transform duration-200 shadow-xs">
-                    <Icon className="w-5 h-5 text-white" />
+                  {/* Icon */}
+                  <div className="mb-5 text-[#141C2E]">
+                    <Icon className="w-6 h-6 text-[#141C2E]" />
                   </div>
 
                   {/* Title & Description */}
