@@ -279,7 +279,7 @@ export function EmbeddingInfrastructureSection() {
               {/* Dimension selector */}
               <div className="px-1 py-2">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-                  <span id="dim-label" className="text-[11px] font-semibold uppercase tracking-wider text-[#8A9099]">
+                  <span id="dim-label" className="text-[11px] font-bold uppercase tracking-wider text-[#141C2E]">
                     Dimensions
                   </span>
                   <div
