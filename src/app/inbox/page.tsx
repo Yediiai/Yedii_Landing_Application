@@ -40,7 +40,7 @@ const INBOX_CAPABILITIES = [
   },
   {
     icon: MapPin,
-    title: "Customer Location",
+    title: "Visitor Location",
     desc: "See where your customers are connecting from with location details such as country and available geographic information.",
   },
 ];
@@ -102,8 +102,8 @@ export default function InboxPage() {
                     key={cap.title}
                     className="rounded-2xl bg-white border border-[#E8E9EC] p-6 space-y-3"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[#F4F5F7] border border-[#E8E9EC] flex items-center justify-center text-[#141C2E]">
-                      <Icon className="w-4 h-4" />
+                    <div className="w-6 h-6 flex items-center justify-center text-[#141C2E]">
+                      <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-bold text-[#141C2E]">{cap.title}</h3>
                     <p className="text-sm text-[#6B7280] leading-relaxed">{cap.desc}</p>
