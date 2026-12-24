@@ -210,7 +210,7 @@ export default function AiPlaygroundPage() {
                     key={cap.title}
                     className="rounded-xl bg-white border border-[#E8E9EC] p-5 flex items-start gap-3.5"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#F4F5F7] border border-[#E8E9EC] flex items-center justify-center text-[#141C2E] shrink-0">
+                    <div className="w-6 h-6 flex items-center justify-center text-[#141C2E] shrink-0 mt-0.5">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
