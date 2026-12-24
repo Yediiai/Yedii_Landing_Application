@@ -244,7 +244,7 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                      <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                       <div>
@@ -262,7 +262,7 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                      <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                         <LifeBuoy className="w-3.5 h-3.5" />
                       </div>
                       <div>
@@ -280,7 +280,7 @@ export function Navbar() {
                       onClick={() => setResourcesOpen(false)}
                       className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                      <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                         <History className="w-3.5 h-3.5" />
                       </div>
                       <div>
