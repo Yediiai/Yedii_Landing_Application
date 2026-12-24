@@ -212,8 +212,8 @@ export function EmbeddingInfrastructureSection() {
                 const Icon = f.icon;
                 return (
                   <li key={f.title} className="flex gap-3.5">
-                    <div className="w-9 h-9 shrink-0 rounded-[10px] bg-[#141C2E] flex items-center justify-center shadow-xs">
-                      <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+                    <div className="w-6 h-6 shrink-0 flex items-center justify-center mt-0.5">
+                      <Icon className="w-5 h-5 text-[#141C2E]" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="text-[15px] font-bold text-[#141C2E] tracking-tight">{f.title}</h3>
