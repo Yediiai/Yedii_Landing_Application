@@ -138,7 +138,7 @@ export function SolutionsMegaMenu({
                     onClick={onClose}
                     className="group flex items-start gap-2.5 p-1.5 -mx-1.5 hover:bg-[#F9FAFB] transition-colors"
                   >
-                    <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                    <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
@@ -170,7 +170,7 @@ export function SolutionsMegaMenu({
                     onClick={onClose}
                     className="group flex items-start gap-2.5 p-1.5 -mx-1.5 hover:bg-[#F9FAFB] transition-colors"
                   >
-                    <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                    <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
@@ -202,7 +202,7 @@ export function SolutionsMegaMenu({
                     onClick={onClose}
                     className="group flex items-start gap-2.5 p-1.5 -mx-1.5 hover:bg-[#F9FAFB] transition-colors"
                   >
-                    <div className="w-7 h-7 bg-[#F4F5F7] border border-[#E5E7EB] text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#141C2E] transition-colors">
+                    <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
