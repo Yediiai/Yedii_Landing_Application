@@ -334,6 +334,13 @@ export function Navbar() {
                 />
               )}
             </div>
+
+            <Link
+              href="/contact-us"
+              className="px-3.5 py-1.5 text-sm font-medium text-[#4B5563] hover:text-[#111827] rounded-[8px] transition-colors"
+            >
+              Contact Us
+            </Link>
           </nav>
         </div>
 
@@ -558,6 +565,16 @@ export function Navbar() {
                 </div>
               </div>
             </div>
+
+            {/* 4. Contact Us Link */}
+            <Link
+              href="/contact-us"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="w-full flex items-center justify-between py-3 text-[15px] font-semibold text-[#141C2E] border-b border-[#F3F4F6]"
+            >
+              <span>Contact Us</span>
+              <ArrowRight className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+            </Link>
 
             {/* Action CTAs */}
             <div className="pt-3 flex flex-col gap-2">
