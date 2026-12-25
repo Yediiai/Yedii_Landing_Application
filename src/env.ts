@@ -17,6 +17,7 @@ export interface EnvConfig {
   YEDII_BACKEND_API_URL?: string;
   NEXT_PUBLIC_SUPPORT_EMAIL: string;
   NEXT_PUBLIC_SALES_EMAIL: string;
+  COMPANY_ADDRESS: string;
   isDevelopment: boolean;
   isProduction: boolean;
   isTest: boolean;
@@ -52,6 +53,10 @@ export const env: EnvConfig = {
   YEDII_BACKEND_API_URL: backendApiUrl,
   NEXT_PUBLIC_SUPPORT_EMAIL: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@yedii.com",
   NEXT_PUBLIC_SALES_EMAIL: process.env.NEXT_PUBLIC_SALES_EMAIL || "sales@yedii.com",
+  COMPANY_ADDRESS:
+    process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
+    process.env.COMPANY_ADDRESS ||
+    "Office 334, 19th Floor, Blue Tech Business Park, Hinjewadi Phase 1, Pune, Maharashtra 411057, India",
   isDevelopment: nodeEnv === "development",
   isProduction: nodeEnv === "production",
   isTest: nodeEnv === "test",

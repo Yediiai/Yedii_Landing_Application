@@ -26,7 +26,11 @@ const VALUE_PROPS = [
   "Dedicated onboarding and guidance to help you build the right support workflow for your company.",
 ];
 
-export function ContactUsView() {
+export function ContactUsView({
+  companyAddress = env.COMPANY_ADDRESS,
+}: {
+  companyAddress?: string;
+}) {
   const [fullName, setFullName] = useState("");
   const [workEmail, setWorkEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -218,7 +222,7 @@ export function ContactUsView() {
                   type="text"
                   required
                   autoComplete="name"
-                  placeholder="Ada Lovelace"
+                  placeholder="John Doe"
                   value={fullName}
                   onChange={(e) => {
                     setFullName(e.target.value);
@@ -244,7 +248,7 @@ export function ContactUsView() {
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="ada@company.com"
+                  placeholder="john@company.com"
                   value={workEmail}
                   onChange={(e) => {
                     setWorkEmail(e.target.value);
@@ -270,7 +274,7 @@ export function ContactUsView() {
                   name="companyName"
                   type="text"
                   autoComplete="organization"
-                  placeholder="Lovelace Inc."
+                  placeholder="Yedii"
                   value={companyName}
                   onChange={(e) => {
                     setCompanyName(e.target.value);
@@ -374,22 +378,7 @@ export function ContactUsView() {
         aria-label="Additional contact information"
         className="border-t border-[#E5E7EB] mt-16 pt-10"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          <div>
-            <h2 className="text-[13px] font-semibold text-[#111827] mb-1.5">
-              General Inquiries
-            </h2>
-            <p className="text-[13px] text-[#6B7280] leading-[1.5] mb-2">
-              Questions about Yedii, partnerships, or anything else.
-            </p>
-            <a
-              href={`mailto:${env.NEXT_PUBLIC_SUPPORT_EMAIL}`}
-              className="text-[13.5px] font-medium text-[#111827] underline underline-offset-4 decoration-[#D1D5DB] hover:decoration-[#111827] transition-colors"
-            >
-              {env.NEXT_PUBLIC_SUPPORT_EMAIL}
-            </a>
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div>
             <h2 className="text-[13px] font-semibold text-[#111827] mb-1.5">
               Sales &amp; Enterprise
@@ -407,17 +396,11 @@ export function ContactUsView() {
 
           <div>
             <h2 className="text-[13px] font-semibold text-[#111827] mb-1.5">
-              Technical Support
+              Office Address
             </h2>
-            <p className="text-[13px] text-[#6B7280] leading-[1.5] mb-2">
-              Help with setup, integrations, or troubleshooting.
+            <p className="text-[13px] text-[#6B7280] leading-[1.6] max-w-md">
+              {companyAddress}
             </p>
-            <a
-              href={`mailto:${env.NEXT_PUBLIC_SUPPORT_EMAIL}`}
-              className="text-[13.5px] font-medium text-[#111827] underline underline-offset-4 decoration-[#D1D5DB] hover:decoration-[#111827] transition-colors"
-            >
-              {env.NEXT_PUBLIC_SUPPORT_EMAIL}
-            </a>
           </div>
         </div>
       </section>

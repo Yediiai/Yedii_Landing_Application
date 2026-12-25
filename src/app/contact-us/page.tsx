@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ContactUsView } from "@/components/contact/ContactUsView";
+import { env } from "@/env";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export default function ContactUsPage() {
       <Navbar />
 
       <main className="flex-1 w-full pt-20 pb-10">
-        <ContactUsView />
+        <ContactUsView companyAddress={env.COMPANY_ADDRESS} />
       </main>
 
       <Footer />
