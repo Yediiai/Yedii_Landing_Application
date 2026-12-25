@@ -230,6 +230,35 @@ export function CompareFeaturesTable({
                   ))}
                 </tr>
 
+                {/* ROW: CONVERSATION RETENTION */}
+                <tr className="group">
+                  <td className="p-[13px_18px] font-medium text-[#374151] bg-[#FAFAFC] border-b border-r border-[#E5E7EB] group-hover:bg-[#F3F4F7] transition-colors">
+                    Conversation retention
+                  </td>
+                  {displayPlans.map((plan) => {
+                    const days = plan.metrics.conversationRetentionDays;
+                    const displayValue =
+                      typeof days === "number"
+                        ? `${days} days`
+                        : days
+                        ? String(days)
+                        : "—";
+
+                    return (
+                      <td
+                        key={plan.id}
+                        className={`p-[13px_20px] text-center font-semibold text-[#111827] border-b border-r border-[#E5E7EB] last:border-r-0 transition-colors ${
+                          plan.isRecommended
+                            ? "bg-[#FAFBFD] group-hover:bg-[#F0F3FA]"
+                            : "bg-white group-hover:bg-[#F9FAFB]"
+                        }`}
+                      >
+                        {displayValue}
+                      </td>
+                    );
+                  })}
+                </tr>
+
                 {/* CATEGORY: AI & MODELS */}
                 <tr>
                   <td

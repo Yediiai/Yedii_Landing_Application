@@ -8,6 +8,7 @@ export interface PlanMetrics {
   ragStorage: string;
   workspaces: string | number;
   members: string | number;
+  conversationRetentionDays?: string | number | null;
 }
 
 export interface PlanItem {
@@ -49,6 +50,7 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       ragStorage: "500 KB",
       workspaces: 1,
       members: 1,
+      conversationRetentionDays: 30,
     },
     features: [
       "Basic customizations",
@@ -74,6 +76,7 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       ragStorage: "15 MB",
       workspaces: 1,
       members: 1,
+      conversationRetentionDays: 60,
     },
     features: [
       "Basic customizations",
@@ -98,6 +101,7 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       ragStorage: "15 MB",
       workspaces: 1,
       members: 3,
+      conversationRetentionDays: 90,
     },
     features: [
       "Standard customizations",
@@ -121,6 +125,7 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       ragStorage: "15 MB",
       workspaces: 1,
       members: 10,
+      conversationRetentionDays: 120,
     },
     features: [
       "Advanced customizations",
@@ -144,6 +149,7 @@ export const YEDII_APPLICATION_PLANS: PlanItem[] = [
       ragStorage: "Custom",
       workspaces: "Custom",
       members: "Custom",
+      conversationRetentionDays: 150,
     },
     features: [
       "Custom customizations",

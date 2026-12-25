@@ -21,6 +21,7 @@ export interface BackendPlanDto {
     ai_credits?: number;
     aiCredits?: number;
     memberInvites?: number;
+    conversationRetentionDays?: number | null;
     knowledge_limit?: {
       unit?: string;
       max_size?: number;
@@ -39,6 +40,7 @@ export interface BackendPlanDto {
     analytics?: string;
     support?: string;
   };
+  conversationRetentionDays?: number | null;
   isPopular?: boolean;
 }
 
@@ -140,6 +142,11 @@ function mapBackendPlanToPlanItem(plan: BackendPlanDto): PlanItem {
       members: isEnterprise
         ? "Custom"
         : (plan.limits?.memberInvites ?? fallback?.metrics.members ?? 1),
+      conversationRetentionDays:
+        plan.conversationRetentionDays ??
+        plan.limits?.conversationRetentionDays ??
+        fallback?.metrics.conversationRetentionDays ??
+        null,
     },
     features: featuresList.length > 0 ? featuresList : (fallback?.features ?? []),
     featureValues: plan.features
