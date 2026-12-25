@@ -93,6 +93,11 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/contact-us" className="hover:text-white transition-colors">
+                      Contact us
+                    </Link>
+                  </li>
+                  <li>
                     <a
                       href="https://yedii1.statuspage.io"
                       target="_blank"

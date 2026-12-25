@@ -15,6 +15,8 @@ export interface EnvConfig {
   INDUSTRIES_URL: string;
   YEDII_API_KEY?: string;
   YEDII_BACKEND_API_URL?: string;
+  NEXT_PUBLIC_SUPPORT_EMAIL: string;
+  NEXT_PUBLIC_SALES_EMAIL: string;
   isDevelopment: boolean;
   isProduction: boolean;
   isTest: boolean;
@@ -48,6 +50,8 @@ export const env: EnvConfig = {
   INDUSTRIES_URL: process.env.NEXT_PUBLIC_INDUSTRIES_URL || process.env.INDUSTRIES_URL || "/customers",
   YEDII_API_KEY: process.env.YEDII_API_KEY,
   YEDII_BACKEND_API_URL: backendApiUrl,
+  NEXT_PUBLIC_SUPPORT_EMAIL: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@yedii.com",
+  NEXT_PUBLIC_SALES_EMAIL: process.env.NEXT_PUBLIC_SALES_EMAIL || "sales@yedii.com",
   isDevelopment: nodeEnv === "development",
   isProduction: nodeEnv === "production",
   isTest: nodeEnv === "test",
