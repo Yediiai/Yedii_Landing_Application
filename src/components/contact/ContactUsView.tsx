@@ -142,9 +142,8 @@ export function ContactUsView({
             {VALUE_PROPS.map((item, idx) => (
               <div
                 key={idx}
-                className={`flex items-start gap-3 py-4 ${
-                  idx !== VALUE_PROPS.length - 1 ? "border-b border-[#E9E7E2]" : ""
-                }`}
+                className={`flex items-start gap-3 py-4 ${idx !== VALUE_PROPS.length - 1 ? "border-b border-[#E9E7E2]" : ""
+                  }`}
               >
                 <Check className="w-4 h-4 text-[#111827] shrink-0 mt-0.5 stroke-[2]" />
                 <p className="text-[14px] text-[#1F2937] leading-[1.5]">{item}</p>
@@ -355,7 +354,6 @@ export function ContactUsView({
                   </Link>
                   .
                 </p>
-                <p>Fields marked with an asterisk (*) are required.</p>
               </div>
 
               <div className="pt-2">
