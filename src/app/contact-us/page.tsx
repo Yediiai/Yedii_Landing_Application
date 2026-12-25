@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function ContactUsPage() {
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col relative z-10">
+    <div className="min-h-screen bg-transparent text-[#111827] font-sans selection:bg-[#141C2E] selection:text-white flex flex-col relative z-10">
       <Navbar />
 
       <main className="flex-1 w-full pt-20 pb-10">
