@@ -5,7 +5,7 @@ export const chatbaseComparison: CompetitorComparison = {
   slug: "yedii-vs-chatbase",
   name: "Chatbase",
   brandColor: "#18181B",
-  tagline: "Credit-Metered Chatbot Builder vs. Full-Stack AI Support Platform",
+  tagline: "Credit-Metered AI Chatbot Builder",
   shortDescription:
     "Chatbase offers a chatbot builder priced around monthly message credits and per-model credit multipliers. Yedii combines autonomous AI agents, a unified team inbox, analytics, and multi-model testing in one support workspace.",
   cardHighlights: [
@@ -33,9 +33,9 @@ export const chatbaseComparison: CompetitorComparison = {
   },
   overview: {
     yediiSummary:
-      "Yedii is a unified AI customer support platform combining role-specialized AI agents, hybrid vector RAG over websites and PDFs, a live AI Playground, a shared team Inbox with AI summaries, and real-time analytics.",
+      "Yedii is a unified AI customer support platform that brings together specialized AI agents, hybrid vector RAG for website and PDF knowledge, an interactive AI Playground, a shared team Inbox with AI-generated conversation summaries, and real-time support analytics — all in one platform.",
     competitorSummary:
-      "Chatbase is a custom AI chatbot builder centered on monthly message credits, where advanced models consume 2–5x credits per reply and automated AI actions double credit usage.",
+      "Chatbase focuses on building custom AI chatbots trained on business data, with usage-based monthly message credits. Credit consumption can vary depending on the AI model selected and the features used, making usage and costs important considerations as support requirements grow.",
     coreDifference:
       "Chatbase focuses on standalone embeddable chatbots with credit multipliers per model and action, whereas Yedii provides a complete support workflow—from playground testing to human inbox handoff and analytics.",
   },

@@ -20,8 +20,8 @@ export function PlatformOverview({ comparison }: { comparison: CompetitorCompari
           <div className="flex items-center gap-2.5 mb-4">
             <YediiLogo className="w-8 h-8 text-xs font-bold" />
             <div>
-              <div className="font-bold text-sm text-zinc-900">Yedii Platform</div>
-              <div className="text-[11px] text-[#565C66] font-semibold">AI-Powered Support Platform</div>
+              <div className="font-bold text-sm text-zinc-900">Yedii</div>
+              <div className="text-[11px] text-[#565C66] font-semibold">AI-Powered Customer Support Platform</div>
             </div>
           </div>
           <p className="text-xs sm:text-[13px] text-zinc-700 leading-relaxed">
