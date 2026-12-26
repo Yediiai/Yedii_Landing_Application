@@ -5,7 +5,7 @@ export const intercomComparison: CompetitorComparison = {
   slug: "yedii-vs-intercom",
   name: "Intercom",
   brandColor: "#0057FF",
-  tagline: "Legacy Messaging Suite vs. AI-Powered Support Platform",
+  tagline: "Customer Communications and AI Support Platform",
   shortDescription:
     "Intercom combines human ticketing with its Fin AI add-on charged per resolution. Yedii delivers a dedicated AI-first agent platform with transparent monthly usage and multi-model flexibility.",
   cardHighlights: [
@@ -33,9 +33,9 @@ export const intercomComparison: CompetitorComparison = {
   },
   overview: {
     yediiSummary:
-      "Yedii is a purpose-built, AI-first customer support platform. It enables engineering, product, and support teams to build, test, and deploy autonomous agents in minutes. With support for multiple LLMs (Claude 3.5 Sonnet, GPT-4o, and open models), direct website crawling, PDF ingestion, and a real-time prompt playground, Yedii eliminates vendor lock-in and unpredictable per-resolution fees.",
+      "Yedii is an AI-first customer support platform designed for teams that want to build, test, and deploy intelligent AI agents with ease. It combines multi-model AI capabilities, website crawling, PDF knowledge ingestion, configurable RAG pipelines, and a real-time AI Playground to help teams create and manage AI-powered support experiences — with greater model flexibility and predictable platform pricing.",
     competitorSummary:
-      "Intercom is a comprehensive customer communications platform originally built for live chat, in-app messaging, and shared team inboxes. In recent years, Intercom introduced Fin AI Agent, an AI add-on that resolves customer questions based on support content, priced primarily on a per-successful-resolution model on top of human seat licenses.",
+      "Intercom is a customer communications platform built around live chat, in-app messaging, and shared team inboxes. It also offers Fin AI Agent, which uses business knowledge to resolve customer questions through AI-powered support. Its pricing model includes subscription plans, seat-based charges, and usage-based AI resolution fees.",
     coreDifference:
       "Intercom is designed as an all-in-one human helpdesk with AI added as a premium layer ($0.99 per resolution). Yedii is architected from the ground up as an autonomous AI agent runtime with full developer control, model switching, and predictable cost structures.",
   },
