@@ -27,7 +27,7 @@ export const zendeskComparison: CompetitorComparison = {
     ],
   },
   hero: {
-    title: "Yedii vs Zendesk: Which AI Customer Support Platform Is Right for You?",
+    title: "Which AI Customer Support Platform Is Right for You?",
     subtitle:
       "Comparing enterprise support architectures? Discover why modern teams choose Yedii's lightweight, Ai powered customer support platform over Zendesk's expensive, complex ticketing infrastructure.",
   },
