@@ -7,7 +7,6 @@ import { PlatformOverview } from "./PlatformOverview";
 import { FeatureComparisonTable } from "./FeatureComparisonTable";
 import { AICapabilitiesComparison } from "./AICapabilitiesComparison";
 import { PricingComparison } from "./PricingComparison";
-import { ProsAndConsiderations } from "./ProsAndConsiderations";
 import { WhyChooseYedii } from "./WhyChooseYedii";
 import { WhenToChooseAndMigration } from "./WhenToChooseAndMigration";
 import { ComparisonFAQ } from "./ComparisonFAQ";
@@ -33,10 +32,7 @@ export function ComparisonTemplate({ comparison }: { comparison: CompetitorCompa
         {/* E. Pricing Comparison */}
         <PricingComparison comparison={comparison} />
 
-        {/* F. Pros and Considerations */}
-        <ProsAndConsiderations comparison={comparison} />
-
-        {/* G. When to Choose & Migration Steps */}
+        {/* F. Migration Steps */}
         <WhenToChooseAndMigration comparison={comparison} />
 
         {/* H. Why Choose Yedii? */}

@@ -1,10 +1,10 @@
 import React from "react";
 import Link from "next/link";
-import { Check, ShieldCheck, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
 
 export function PricingComparison({ comparison }: { comparison: CompetitorComparison }) {
-  const { yedii, competitor, summary } = comparison.pricing;
+  const { yedii, competitor } = comparison.pricing;
 
   return (
     <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
@@ -116,15 +116,6 @@ export function PricingComparison({ comparison }: { comparison: CompetitorCompar
               <span>Official {competitor.platformName} pricing documentation</span>
             )}
           </div>
-        </div>
-      </div>
-
-      {/* Summary Box */}
-      <div className="p-5 bg-emerald-50/50 border border-emerald-200 rounded-2xl text-xs sm:text-sm text-emerald-950 leading-relaxed flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-bold">Economic Summary: </span>
-          {summary}
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
 
 export function WhenToChooseAndMigration({
@@ -8,12 +8,6 @@ export function WhenToChooseAndMigration({
 }: {
   comparison: CompetitorComparison;
 }) {
-  const chooseYedii =
-    comparison.whenToChoose?.chooseYedii ??
-    comparison.prosAndConsiderations.yediiPros;
-  const chooseCompetitor =
-    comparison.whenToChoose?.chooseCompetitor ??
-    comparison.prosAndConsiderations.competitorPros;
 
   const migrationSteps = comparison.migrationSteps ?? [
     {
@@ -40,51 +34,6 @@ export function WhenToChooseAndMigration({
 
   return (
     <>
-      {/* When to Choose Yedii vs Competitor */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
-        <div className="mb-10 text-center max-w-2xl mx-auto">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
-            Decision Guide
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-zinc-950 mt-1">
-            When to Choose Yedii vs {comparison.name}
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-600 mt-2">
-            Pick the platform that aligns with your support workflow, team size, and budget.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white border-2 border-[#141C2E] rounded-2xl p-6 shadow-xs">
-            <h3 className="font-bold text-base text-[#141C2E] mb-4">
-              Choose Yedii when...
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-700">
-              {chooseYedii.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-[#141C2E] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-white border border-zinc-200/90 rounded-2xl p-6 shadow-2xs">
-            <h3 className="font-bold text-base text-zinc-900 mb-4">
-              Choose {comparison.name} when...
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-zinc-700">
-              {chooseCompetitor.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Migration Steps */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
         <div className="mb-10 text-center max-w-2xl mx-auto">
