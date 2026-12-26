@@ -16,6 +16,7 @@ import {
   Briefcase,
   CheckCircle2,
 } from "lucide-react";
+import { SOLUTION_NAV_ITEMS, type SolutionNavItem } from "@/data/navigation";
 
 interface SolutionsMegaMenuProps {
   isOpen: boolean;
@@ -24,32 +25,20 @@ interface SolutionsMegaMenuProps {
   onMouseLeave?: () => void;
 }
 
-const USE_CASE_ITEMS = [
-  {
-    href: "/solutions/use-cases/customer-support",
-    title: "Customer Support",
-    desc: "Automate tier-1 tickets and everyday inquiries 24/7",
-    icon: Headphones,
-  },
-  {
-    href: "/solutions/use-cases/technical-support",
-    title: "Technical Support",
-    desc: "Code-aware troubleshooting and developer API docs",
-    icon: Code2,
-  },
-  {
-    href: "/solutions/use-cases/sales-assistance",
-    title: "Sales Assistance",
-    desc: "Qualify inbound leads and answer purchasing questions",
-    icon: TrendingUp,
-  },
-  {
-    href: "/solutions/use-cases/customer-success",
-    title: "Customer Success",
-    desc: "Guided onboarding, milestone setup, and feature discovery",
-    icon: HeartHandshake,
-  },
-];
+const SOLUTION_ICONS: Record<SolutionNavItem["iconKey"], React.ElementType> = {
+  headphones: Headphones,
+  code: Code2,
+  "shopping-bag": ShoppingBag,
+  "trending-up": TrendingUp,
+  "heart-handshake": HeartHandshake,
+};
+
+const USE_CASE_ITEMS = SOLUTION_NAV_ITEMS.map((item) => ({
+  href: item.href,
+  title: item.title,
+  desc: item.shortDesc,
+  icon: SOLUTION_ICONS[item.iconKey],
+}));
 
 const INDUSTRY_ITEMS = [
   {

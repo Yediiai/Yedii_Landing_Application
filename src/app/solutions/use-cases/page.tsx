@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 const USE_CASE_ICONS: Record<string, React.ElementType> = {
   "customer-support": Headphones,
-  "ecommerce-support": ShoppingBag,
+  "ecommerce": ShoppingBag,
   "technical-support": Cpu,
   "sales-assistance": LineChart,
   "customer-success": UserCheck,

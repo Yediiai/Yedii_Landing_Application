@@ -38,11 +38,37 @@ export interface UseCaseData {
     slug: string;
     desc: string;
   }[];
+  faqs?: {
+    q: string;
+    a: string;
+  }[];
 }
 
 export const USE_CASES_LIST: UseCaseData[] = [
   {
     slug: "customer-support",
+    faqs: [
+      {
+        q: "Will our customers know they are chatting with an AI agent?",
+        a: "Yes, we encourage transparency. The widget clearly identifies itself as an AI assistant, while offering an instant 'Talk to Human' button at any time.",
+      },
+      {
+        q: "Can the AI agent handle angry or escalated customers?",
+        a: "Yes. Our sentiment analysis detects frustration or negative tone, immediately offering a polite apology and transferring to a live human agent with full context.",
+      },
+      {
+        q: "How does the agent stay updated when our product policies change?",
+        a: "Whenever you update your Notion docs, help center, or PDFs, Yedii re-indexes the changes automatically. Your agent will reflect the new policies within seconds.",
+      },
+      {
+        q: "Can we review conversation transcripts before going live?",
+        a: "Yes! You can test hundreds of queries in the AI Playground and review transcripts before enabling the widget on your production site.",
+      },
+      {
+        q: "Which channels can our customer support agent be deployed on?",
+        a: "You can embed the Yedii web widget on your website or help center, and connect channels like WhatsApp, Slack, and custom API integrations from one workspace.",
+      },
+    ],
     title: "Customer Support",
     shortDesc: "Automate everyday inquiries, resolve frequent questions instantly, and route complex tickets with full context.",
     badge: "By Use Case • Customer Support",
@@ -88,12 +114,34 @@ export const USE_CASES_LIST: UseCaseData[] = [
       { metric: "99.4%", label: "Grounded Accuracy", desc: "Strict RAG verification prevents hallucinations in production." },
     ],
     relatedUseCases: [
-      { title: "E-commerce Support", slug: "ecommerce-support", desc: "Automate order tracking, returns, and inventory questions." },
+      { title: "E-commerce Support", slug: "ecommerce", desc: "Automate order tracking, returns, and inventory questions." },
       { title: "Billing & Subscription Support", slug: "billing-support", desc: "Help customers manage plans, invoices, and payment methods." },
     ],
   },
   {
-    slug: "ecommerce-support",
+    slug: "ecommerce",
+    faqs: [
+      {
+        q: "Can the AI agent look up customer orders securely?",
+        a: "Yes. Customers verify their identity by entering their order number combined with their billing zip code or email before order details are displayed.",
+      },
+      {
+        q: "Which e-commerce platforms can connect with Yedii?",
+        a: "Yedii currently connects to any e-commerce platform with a REST API or webhook support (Custom stores, BigCommerce, Magento, WooCommerce, Shopify). Dedicated one-click app store listings are on our immediate product roadmap.",
+      },
+      {
+        q: "Can the agent process payments directly inside the chat?",
+        a: "Yedii generates secure, authenticated checkout links directing customers to your PCI-compliant checkout page rather than collecting raw credit card numbers in chat.",
+      },
+      {
+        q: "How does the WhatsApp integration work for retail brands?",
+        a: "Yedii connects to your official WhatsApp Business API phone number. Customers message your verified business profile and receive instant AI answers.",
+      },
+      {
+        q: "Can the agent answer sizing, shipping, and return policy questions automatically?",
+        a: "Yes. Upload your product catalogs, size charts, and return policies, and Yedii delivers instant, accurate answers 24/7 while escalating complex cases to your team.",
+      },
+    ],
     title: "E-commerce Support",
     shortDesc: "Automate order tracking, returns, refunds, product inquiries, and delivery-related questions.",
     badge: "By Use Case • E-commerce Support",
@@ -145,6 +193,28 @@ export const USE_CASES_LIST: UseCaseData[] = [
   },
   {
     slug: "technical-support",
+    faqs: [
+      {
+        q: "Can Yedii run code in a live sandbox?",
+        a: "Yedii performs static semantic analysis against your documentation and verified code repositories. It can also connect to external test runners via custom webhooks if desired.",
+      },
+      {
+        q: "How does Yedii handle code snippets in non-standard languages?",
+        a: "Frontier models like Claude 3.5 Sonnet and GPT-4o have deep multilingual coding knowledge across 50+ programming languages, frameworks, and database query dialects.",
+      },
+      {
+        q: "Can developers interact with Yedii directly from within Slack or Discord?",
+        a: "Yes! Yedii integrates natively with Slack and Discord channels. Developers can @mention the bot to get instant code advice right where they already work.",
+      },
+      {
+        q: "Are developer code snippets or API keys saved by Yedii?",
+        a: "No. All enterprise traffic is covered under our strict Zero Data Retention guarantee. Customer inputs and API credentials are never logged or stored.",
+      },
+      {
+        q: "Can the agent cite exact API docs and changelog sections in its replies?",
+        a: "Yes. Yedii grounds every technical answer in your indexed documentation, PDFs, and API guides, providing clear references so developers can verify steps immediately.",
+      },
+    ],
     title: "Technical Support",
     shortDesc: "Help users troubleshoot technical issues using your product documentation and knowledge sources.",
     badge: "By Use Case • Technical Support",
@@ -196,6 +266,28 @@ export const USE_CASES_LIST: UseCaseData[] = [
   },
   {
     slug: "sales-assistance",
+    faqs: [
+      {
+        q: "Can Yedii route leads to specific account executives based on territory?",
+        a: "Yes. Round-robin and territory routing rules ensure prospects are matched with the appropriate regional AE calendar automatically.",
+      },
+      {
+        q: "What CRM systems does Yedii integrate with?",
+        a: "Yedii connects via webhooks and native connectors to Salesforce, HubSpot, Attio, and Pipedrive to create new leads with full conversation memory.",
+      },
+      {
+        q: "What if a visitor is an existing customer asking for support?",
+        a: "Yedii detects customer intent. If an existing customer asks a support question on the sales page, the agent seamlessly pivots to support mode or transfers to their dedicated CSM.",
+      },
+      {
+        q: "Can we customize the qualification questions asked by the agent?",
+        a: "Yes! You can configure exact qualification rules (e.g., minimum company size, budget thresholds, supported platforms) in your agent instructions.",
+      },
+      {
+        q: "How quickly can we deploy the sales assistant on our marketing site?",
+        a: "Connect your pricing pages, product docs, and case studies, test responses in the AI Playground, and embed the chat widget on your site in under 10 minutes.",
+      },
+    ],
     title: "Sales Assistance",
     shortDesc: "Support potential customers with product information, pricing questions, and purchasing guidance.",
     badge: "By Use Case • Sales Assistance",
@@ -242,11 +334,33 @@ export const USE_CASES_LIST: UseCaseData[] = [
     ],
     relatedUseCases: [
       { title: "Billing & Subscription Support", slug: "billing-support", desc: "Explain recurring invoices, discounts, and payment terms." },
-      { title: "E-commerce Support", slug: "ecommerce-support", desc: "Guide retail shoppers from discovery to checkout." },
+      { title: "E-commerce Support", slug: "ecommerce", desc: "Guide retail shoppers from discovery to checkout." },
     ],
   },
   {
     slug: "customer-success",
+    faqs: [
+      {
+        q: "How does the AI agent know what features each customer has access to?",
+        a: "Yedii can be passed user and organization metadata (e.g. tier, plan, enabled feature flags) via the web widget or API. The agent tailors its guidance exclusively to features available on that user's plan.",
+      },
+      {
+        q: "Can the agent trigger automated emails or webhook notifications?",
+        a: "Yes. Using Yedii webhooks and API integrations, the agent can notify your assigned CSM in Slack or trigger email workflows in your marketing automation tool when users hit milestones or get stuck.",
+      },
+      {
+        q: "Will this replace human Customer Success Managers?",
+        a: "No. Yedii handles repetitive 'how-to' guidance and low-tier onboarding so your human CSMs can focus on strategic executive relationships, business reviews, and major expansion opportunities.",
+      },
+      {
+        q: "How fast can we launch the Customer Success agent?",
+        a: "Most teams connect their existing documentation or knowledge base and embed the widget in under 15 minutes without writing custom backend code.",
+      },
+      {
+        q: "Can we track onboarding questions and customer sentiment over time?",
+        a: "Yes. Yedii Analytics tracks conversation volume, resolution rates, confidence scores, and customer sentiment so your team can spot friction points early.",
+      },
+    ],
     title: "Customer Success",
     shortDesc: "Improve customer onboarding, product adoption, and ongoing customer engagement.",
     badge: "By Use Case • Customer Success",

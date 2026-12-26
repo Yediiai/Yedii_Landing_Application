@@ -28,7 +28,7 @@ export function PricingComparison({ comparison }: { comparison: CompetitorCompar
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
                 Predictable Flat Rates
               </span>
-              <span className="text-[11px] font-mono text-zinc-400">Verified {yedii.verificationDate}</span>
+              <span className="text-[11px] font-mono text-zinc-400">Last checked {yedii.verificationDate}</span>
             </div>
 
             <div className="mb-4">
@@ -72,7 +72,7 @@ export function PricingComparison({ comparison }: { comparison: CompetitorCompar
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 px-2.5 py-1 rounded-md">
                 {competitor.platformName} Published Pricing
               </span>
-              <span className="text-[11px] font-mono text-zinc-400">Verified {competitor.verificationDate}</span>
+              <span className="text-[11px] font-mono text-zinc-400">Last checked {competitor.verificationDate}</span>
             </div>
 
             <div className="mb-4">
@@ -102,7 +102,19 @@ export function PricingComparison({ comparison }: { comparison: CompetitorCompar
           </div>
 
           <div className="p-3 bg-zinc-50 border border-zinc-200/80 rounded-xl text-[11px] text-zinc-500 text-center font-mono">
-            Source: Official {competitor.platformName} pricing documentation ({competitor.verificationDate})
+            <span>Last checked: {competitor.verificationDate} · </span>
+            {competitor.sourceUrl ? (
+              <a
+                href={competitor.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-zinc-900 transition-colors"
+              >
+                Official {competitor.platformName} pricing
+              </a>
+            ) : (
+              <span>Official {competitor.platformName} pricing documentation</span>
+            )}
           </div>
         </div>
       </div>

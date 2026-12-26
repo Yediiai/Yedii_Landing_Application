@@ -13,7 +13,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
-import { getComparisonBySlug } from "@/data/comparisons";
+import { getAllComparisons, getComparisonBySlug } from "@/data/comparisons";
 import { ComparisonTemplate } from "@/components/comparison/ComparisonTemplate";
 
 interface LegacyCompareData {
@@ -92,10 +92,7 @@ export async function generateStaticParams() {
     { slug: "ahrefs" },
     { slug: "profound" },
     { slug: "semrush" },
-    { slug: "intercom" },
-    { slug: "zendesk" },
-    { slug: "freshdesk" },
-    { slug: "tidio" },
+    ...getAllComparisons().map((c) => ({ slug: c.slug })),
   ];
 }
 
@@ -108,18 +105,25 @@ export async function generateMetadata({
   const fullComp = getComparisonBySlug(slug);
 
   if (fullComp) {
+    const canonicalUrl = `${SITE_URL}/compare/${fullComp.slug}`;
     return {
       title: fullComp.meta.title,
       description: fullComp.meta.description,
       keywords: fullComp.meta.keywords,
-      alternates: { canonical: `${SITE_URL}/compare/${slug}` },
+      alternates: { canonical: canonicalUrl },
       openGraph: {
         title: fullComp.meta.title,
         description: fullComp.meta.description,
-        url: `${SITE_URL}/compare/${slug}`,
+        url: canonicalUrl,
         siteName: SITE_NAME,
         type: "website",
         images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: fullComp.meta.title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: fullComp.meta.title,
+        description: fullComp.meta.description,
+        images: [DEFAULT_OG_IMAGE],
       },
     };
   }

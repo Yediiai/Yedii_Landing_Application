@@ -43,6 +43,36 @@ const nextConfig: NextConfig = {
         destination: "/legal/security-policy",
         permanent: true,
       },
+      {
+        source: "/solutions/customer-support",
+        destination: "/solutions/use-cases/customer-support",
+        permanent: true,
+      },
+      {
+        source: "/solutions/technical-support",
+        destination: "/solutions/use-cases/technical-support",
+        permanent: true,
+      },
+      {
+        source: "/solutions/ecommerce",
+        destination: "/solutions/use-cases/ecommerce",
+        permanent: true,
+      },
+      {
+        source: "/solutions/use-cases/ecommerce-support",
+        destination: "/solutions/use-cases/ecommerce",
+        permanent: true,
+      },
+      {
+        source: "/solutions/sales-assistance",
+        destination: "/solutions/use-cases/sales-assistance",
+        permanent: true,
+      },
+      {
+        source: "/solutions/customer-success",
+        destination: "/solutions/use-cases/customer-success",
+        permanent: true,
+      },
     ];
   },
 

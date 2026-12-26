@@ -21,8 +21,10 @@ import {
   Code2,
   TrendingUp,
   HeartHandshake,
+  ShoppingBag,
   Building2,
 } from "lucide-react";
+import { SOLUTION_NAV_ITEMS, type SolutionNavItem } from "@/data/navigation";
 import { BuilderIcon } from "./icons/BuilderIcon";
 import { ProductMegaMenu } from "./ProductMegaMenu";
 import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
@@ -44,11 +46,21 @@ const MOBILE_RESOURCES_ITEMS = [
   { href: "/changelog", title: "Changelog", desc: "New features & releases", icon: History },
 ];
 
+const SOLUTION_ICONS: Record<SolutionNavItem["iconKey"], React.ElementType> = {
+  headphones: Headphones,
+  code: Code2,
+  "shopping-bag": ShoppingBag,
+  "trending-up": TrendingUp,
+  "heart-handshake": HeartHandshake,
+};
+
 const MOBILE_SOLUTIONS_ITEMS = [
-  { href: "/solutions/use-cases/customer-support", title: "Customer Support", desc: "Automate tier-1 tickets 24/7", icon: Headphones },
-  { href: "/solutions/use-cases/technical-support", title: "Technical Support", desc: "Code-aware troubleshooting", icon: Code2 },
-  { href: "/solutions/use-cases/sales-assistance", title: "Sales Assistance", desc: "Qualify inbound leads", icon: TrendingUp },
-  { href: "/solutions/use-cases/customer-success", title: "Customer Success", desc: "Guided onboarding flows", icon: HeartHandshake },
+  ...SOLUTION_NAV_ITEMS.map((item) => ({
+    href: item.href,
+    title: item.title,
+    desc: item.shortDesc,
+    icon: SOLUTION_ICONS[item.iconKey],
+  })),
   { href: "/solutions/use-cases", title: "All Use Cases", desc: "Explore every workflow", icon: Layers },
   { href: "/customers", title: "Industries & Customers", desc: "Enterprise teams using Yedii", icon: Building2 },
 ];

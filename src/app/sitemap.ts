@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/config";
 import { ALL_LEGAL_DOCUMENTS } from "@/data/legal";
 import { ALL_DOC_ARTICLES } from "@/docs/data";
+import { SOLUTION_NAV_ITEMS } from "@/data/navigation";
+import { getAllComparisons } from "@/data/comparisons";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = "2026-11-04";
@@ -53,37 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
 
-    // Solutions Pages
-    {
-      url: `${SITE_URL}/solutions/customer-support`,
+    // Solutions Pages (Canonical /solutions/use-cases/<slug>)
+    ...SOLUTION_NAV_ITEMS.map((item) => ({
+      url: `${SITE_URL}${item.href}`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/solutions/technical-support`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/solutions/ecommerce`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/solutions/sales-assistance`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${SITE_URL}/solutions/customer-success`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
+    })),
 
     // Documentation Platform Pages
     {
@@ -156,30 +134,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     // Comparison Pages
-    {
-      url: `${SITE_URL}/compare/yedii-vs-intercom`,
+    ...getAllComparisons().map((comp) => ({
+      url: `${SITE_URL}/compare/${comp.slug}`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/compare/yedii-vs-zendesk`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/compare/yedii-vs-freshdesk`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/compare/yedii-vs-tidio`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    })),
     {
       url: `${SITE_URL}/compare/ahrefs`,
       lastModified: now,

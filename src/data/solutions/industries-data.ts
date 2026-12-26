@@ -69,7 +69,7 @@ export const INDUSTRIES_LIST: IndustryData[] = [
       "Do you offer student discounts or promotional coupon codes?",
     ],
     relevantUseCases: [
-      { title: "E-commerce Support", slug: "ecommerce-support" },
+      { title: "E-commerce Support", slug: "ecommerce" },
       { title: "Customer Support", slug: "customer-support" },
       { title: "Sales Assistance", slug: "sales-assistance" },
     ],
@@ -261,7 +261,7 @@ export const INDUSTRIES_LIST: IndustryData[] = [
       "What is the fuel surcharge percentage for current regional ground freight?",
     ],
     relevantUseCases: [
-      { title: "E-commerce Support", slug: "ecommerce-support" },
+      { title: "E-commerce Support", slug: "ecommerce" },
       { title: "Customer Support", slug: "customer-support" },
       { title: "Technical Support", slug: "technical-support" },
     ],

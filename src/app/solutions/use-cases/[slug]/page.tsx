@@ -251,28 +251,30 @@ async function UseCaseContent({ params }: PageProps) {
 
           <div className="lg:col-span-8">
             <DedicatedFaqAccordion
-              items={[
-                {
-                  q: `How does Yedii automate ${uc.title} workflows?`,
-                  a: `Yedii connects to your verified documentation, policies, and help center content so AI agents can resolve ${uc.title} inquiries instantly with grounded, accurate answers.`,
-                },
-                {
-                  q: "Can we test responses before deploying to customers?",
-                  a: "Yes. You can test prompts, compare AI models side by side, and review responses in the AI Playground before going live.",
-                },
-                {
-                  q: "What happens when a conversation needs human attention?",
-                  a: "Conversations are seamlessly handed off to your team inside the Yedii Inbox with full message history, AI summaries, and sentiment context.",
-                },
-                {
-                  q: "How do we keep the agent updated when policies change?",
-                  a: "Update or re-sync your website, sitemap, or PDF documents in the knowledge base, and your agent reflects the latest information automatically.",
-                },
-                {
-                  q: "Can we measure performance and resolution rates?",
-                  a: "Yes. Yedii Analytics tracks conversation volume, AI resolution rates, confidence scores, and customer satisfaction in real time.",
-                },
-              ]}
+              items={
+                uc.faqs ?? [
+                  {
+                    q: `How does Yedii automate ${uc.title} workflows?`,
+                    a: `Yedii connects to your verified documentation, policies, and help center content so AI agents can resolve ${uc.title} inquiries instantly with grounded, accurate answers.`,
+                  },
+                  {
+                    q: "Can we test responses before deploying to customers?",
+                    a: "Yes. You can test prompts, compare AI models side by side, and review responses in the AI Playground before going live.",
+                  },
+                  {
+                    q: "What happens when a conversation needs human attention?",
+                    a: "Conversations are seamlessly handed off to your team inside the Yedii Inbox with full message history, AI summaries, and sentiment context.",
+                  },
+                  {
+                    q: "How do we keep the agent updated when policies change?",
+                    a: "Update or re-sync your website, sitemap, or PDF documents in the knowledge base, and your agent reflects the latest information automatically.",
+                  },
+                  {
+                    q: "Can we measure performance and resolution rates?",
+                    a: "Yes. Yedii Analytics tracks conversation volume, AI resolution rates, confidence scores, and customer satisfaction in real time.",
+                  },
+                ]
+              }
             />
           </div>
         </div>

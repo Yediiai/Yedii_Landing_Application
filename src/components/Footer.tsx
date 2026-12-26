@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "@/lib/seo/config";
+import { SOLUTION_NAV_ITEMS, COMPARISON_NAV_ITEMS } from "@/data/navigation";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { CookieSettingsButton } from "./legal/CookieSettingsButton";
 
@@ -151,31 +152,13 @@ export function Footer() {
                   Solutions
                 </h4>
                 <ul className="space-y-2.5 text-[13.5px]">
-                  <li>
-                    <Link href="/solutions/customer-support" className="hover:text-white transition-colors">
-                      Customer Support
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/solutions/technical-support" className="hover:text-white transition-colors">
-                      Technical Support
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/solutions/ecommerce" className="hover:text-white transition-colors">
-                      E-commerce
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/solutions/sales-assistance" className="hover:text-white transition-colors">
-                      Sales Assistance
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/solutions/customer-success" className="hover:text-white transition-colors">
-                      Customer Success
-                    </Link>
-                  </li>
+                  {SOLUTION_NAV_ITEMS.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={item.href} className="hover:text-white transition-colors">
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -219,26 +202,13 @@ export function Footer() {
                   Comparison
                 </h4>
                 <ul className="space-y-2.5 text-[13.5px]">
-                  <li>
-                    <Link href="/compare/yedii-vs-intercom" className="hover:text-white transition-colors">
-                      Yedii vs Intercom
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/compare/yedii-vs-zendesk" className="hover:text-white transition-colors">
-                      Yedii vs Zendesk
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/compare/yedii-vs-freshdesk" className="hover:text-white transition-colors">
-                      Yedii vs Freshdesk
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/compare/yedii-vs-tidio" className="hover:text-white transition-colors">
-                      Yedii vs Tidio
-                    </Link>
-                  </li>
+                  {COMPARISON_NAV_ITEMS.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className="hover:text-white transition-colors">
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
 

@@ -1,4 +1,11 @@
-export type CompetitorId = "intercom" | "zendesk" | "freshdesk" | "tidio";
+export type CompetitorId =
+  | "intercom"
+  | "zendesk"
+  | "freshdesk"
+  | "tidio"
+  | "chatbase"
+  | "crisp"
+  | "gorgias";
 
 export interface FeatureRow {
   name: string;
@@ -29,6 +36,7 @@ export interface PricingPlanDetail {
   aiPricingModel: string;
   planRestrictions: string;
   verificationDate: string;
+  sourceUrl?: string;
   highlights: string[];
 }
 
@@ -67,6 +75,15 @@ export interface CompetitorComparison {
     competitorPros: string[];
     competitorConsiderations: string[];
   };
+  whenToChoose?: {
+    chooseYedii: string[];
+    chooseCompetitor: string[];
+  };
+  migrationSteps?: Array<{
+    step: string;
+    title: string;
+    desc: string;
+  }>;
   faqs: Array<{
     question: string;
     answer: string;

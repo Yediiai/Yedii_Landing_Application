@@ -102,6 +102,65 @@ export function TidioLogo({ className = "w-6 h-6" }: { className?: string }) {
   );
 }
 
+export function ChatbaseLogo({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Chatbase Logo"
+    >
+      <rect width="32" height="32" rx="8" fill="#18181B" />
+      <path
+        d="M10 11.5C10 10.1193 11.1193 9 12.5 9H19.5C20.8807 9 22 10.1193 22 11.5V17.5C22 18.8807 20.8807 20 19.5 20H14L10.5 23V20C10.2 19.7 10 19.1 10 18.5V11.5Z"
+        fill="white"
+      />
+      <circle cx="14" cy="14.5" r="1.25" fill="#18181B" />
+      <circle cx="18" cy="14.5" r="1.25" fill="#18181B" />
+    </svg>
+  );
+}
+
+export function CrispLogo({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Crisp Logo"
+    >
+      <rect width="32" height="32" rx="8" fill="#1972F5" />
+      <path
+        d="M9 12C9 10.3431 10.3431 9 12 9H20C21.6569 9 23 10.3431 23 12V18C23 19.6569 21.6569 21 20 21H14.5L10.5 24V21C9.65 20.5 9 19.4 9 18V12Z"
+        fill="white"
+      />
+    </svg>
+  );
+}
+
+export function GorgiasLogo({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Gorgias Logo"
+    >
+      <rect width="32" height="32" rx="8" fill="#1B1B1F" />
+      <path
+        d="M16 9C12.134 9 9 12.134 9 16C9 19.866 12.134 23 16 23C19.866 23 23 19.866 23 16H16V13.5H20.5"
+        stroke="white"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function CompetitorLogo({
   id,
   className = "w-6 h-6",
@@ -118,6 +177,12 @@ export function CompetitorLogo({
       return <FreshdeskLogo className={className} />;
     case "tidio":
       return <TidioLogo className={className} />;
+    case "chatbase":
+      return <ChatbaseLogo className={className} />;
+    case "crisp":
+      return <CrispLogo className={className} />;
+    case "gorgias":
+      return <GorgiasLogo className={className} />;
     default:
       return <YediiLogo className={className} />;
   }
