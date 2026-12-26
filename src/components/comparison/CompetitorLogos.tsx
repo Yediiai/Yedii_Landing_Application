@@ -2,12 +2,11 @@ import React from "react";
 
 export function YediiLogo({ className = "w-6 h-6" }: { className?: string }) {
   return (
-    <div
-      className={`rounded-lg bg-[#141C2E] text-white flex items-center justify-center font-bold font-mono text-sm shadow-xs ${className}`}
-      title="Yedii Logo"
-    >
-      Y
-    </div>
+    <img
+      src="/Yedii.svg"
+      alt="Yedii Logo"
+      className={`object-contain shrink-0 ${className}`}
+    />
   );
 }
 
