@@ -153,13 +153,12 @@ export default function RootLayout({
           src="https://yedii1.statuspage.io/embed/script.js"
           strategy="afterInteractive"
         />
-        {process.env.NEXT_PUBLIC_WIDGET_KEY && (
-          <Script
-            src="https://cdn.yedii.com/dev/widget.js"
-            data-key={process.env.NEXT_PUBLIC_WIDGET_KEY}
-            strategy="lazyOnload"
-          />
-        )}
+        <Script
+          src="https://chat.yedii.com/widget.js"
+          data-key={process.env.NEXT_PUBLIC_WIDGET_KEY || "pk_live_a17cb33ded0a"}
+          strategy="lazyOnload"
+          async
+        />
       </body>
     </html>
   );
