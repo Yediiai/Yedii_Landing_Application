@@ -5,7 +5,7 @@ export const zendeskComparison: CompetitorComparison = {
   slug: "yedii-vs-zendesk",
   name: "Zendesk",
   brandColor: "#03363D",
-  tagline: "Heavyweight Enterprise Ticketing vs. Agile Autonomous AI Support",
+  tagline: "Enterprise Customer Service and Ticketing Platform",
   shortDescription:
     "Zendesk is a legacy ticketing behemoth with complex setup and costly Advanced AI add-ons ($50/agent/mo). Yedii is an agile, AI-first platform deployable in under 5 minutes without ticketing bloat.",
   cardHighlights: [
@@ -33,9 +33,9 @@ export const zendeskComparison: CompetitorComparison = {
   },
   overview: {
     yediiSummary:
-      "Yedii is built specifically for the generative AI era. It empowers businesses to train, test, and deploy conversational AI support agents directly against their websites, help articles, and technical manuals. With an interactive AI Playground, multi-model support, and transparent monthly pricing, Yedii delivers instant automated customer resolutions without cumbersome enterprise software overhead.",
+      "Yedii is an AI-first customer support platform designed for the generative AI era. It enables businesses to build, train, test, and deploy intelligent support agents using their websites, help articles, and technical documentation. With an interactive AI Playground, multi-model flexibility, configurable knowledge retrieval, and transparent monthly pricing, Yedii helps businesses automate customer support and deliver knowledge-driven responses through a unified platform.",
     competitorSummary:
-      "Zendesk is an established customer service suite designed around human agent ticketing, SLA management, phone call routing, and enterprise workflows. While Zendesk offers Answer Bot and an 'Advanced AI' add-on, its core architecture remains centered on human ticket queues, requiring complex configuration and significant per-agent seat licensing.",
+      "Zendesk is an established customer service platform built around ticket management, human agent workflows, SLA tracking, and omnichannel customer communications. It also offers AI-powered capabilities, including automated answers and AI agents, to help businesses streamline support operations. Its broader ecosystem includes advanced workflow configuration, agent-based subscriptions, and enterprise service management features.",
     coreDifference:
       "Zendesk requires extensive setup, enterprise consulting, and expensive per-seat licenses plus $50/agent/mo for Advanced AI. Yedii gives you an autonomous AI support workforce in minutes with transparent pricing and full developer flexibility.",
   },
