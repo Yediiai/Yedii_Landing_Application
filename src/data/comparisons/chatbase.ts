@@ -41,7 +41,7 @@ export const chatbaseComparison: CompetitorComparison = {
   },
   featureTable: [
     {
-      name: "AI Agent Knowledge Grounding (Web & PDFs)",
+      name: "AI Agent Knowledge",
       category: "core",
       yedii: {
         supported: true,
