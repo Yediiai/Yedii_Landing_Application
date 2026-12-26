@@ -29,7 +29,7 @@ export const chatbaseComparison: CompetitorComparison = {
   hero: {
     title: "Which AI Customer Support Platform Is Right for You?",
     subtitle:
-      "Evaluating custom AI chatbots trained on your docs? See how Yedii's flat-rate support platform, built-in team inbox, and AI Playground compare to Chatbase's credit-metered plans.",
+      "Building AI chatbots from your own knowledge base? Discover how Yedii compares with Chatbase on pricing, team collaboration, AI testing, and customer support — all in one platform.",
   },
   overview: {
     yediiSummary:
