@@ -27,7 +27,7 @@ export const gorgiasComparison: CompetitorComparison = {
     ],
   },
   hero: {
-    title: "Yedii vs Gorgias: Which AI Customer Support Platform Is Right for You?",
+    title: "Which AI Customer Support Platform Is Right for You?",
     subtitle:
       "Comparing AI support costs for your growing store or SaaS? See how Yedii's flat-rate AI agents and multi-model playground compare to Gorgias's ticket-volume tiers and per-interaction AI fees.",
   },

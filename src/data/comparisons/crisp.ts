@@ -27,7 +27,7 @@ export const crispComparison: CompetitorComparison = {
     ],
   },
   hero: {
-    title: "Yedii vs Crisp: Which AI Customer Support Platform Is Right for You?",
+    title: "Which AI Customer Support Platform Is Right for You?",
     subtitle:
       "Looking at Crisp for live chat and Hugo AI? See how Yedii's AI-first agent architecture, multi-model playground, and semantic RAG compare to Crisp's workspace tiers.",
   },

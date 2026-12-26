@@ -9,10 +9,7 @@ import { AICapabilitiesComparison } from "./AICapabilitiesComparison";
 import { PricingComparison } from "./PricingComparison";
 import { ProsAndConsiderations } from "./ProsAndConsiderations";
 import { WhyChooseYedii } from "./WhyChooseYedii";
-import {
-  WhenToChooseAndMigration,
-  ComparisonSignupCta,
-} from "./WhenToChooseAndMigration";
+import { WhenToChooseAndMigration } from "./WhenToChooseAndMigration";
 import { ComparisonFAQ } from "./ComparisonFAQ";
 
 export function ComparisonTemplate({ comparison }: { comparison: CompetitorComparison }) {
@@ -50,9 +47,6 @@ export function ComparisonTemplate({ comparison }: { comparison: CompetitorCompa
           faqs={comparison.faqs}
           competitorName={comparison.name}
         />
-
-        {/* J. Signup CTA */}
-        <ComparisonSignupCta competitorName={comparison.name} />
       </main>
 
       <Footer />
