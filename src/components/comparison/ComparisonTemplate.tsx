@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { ComparisonHero } from "./ComparisonHero";
 import { PlatformOverview } from "./PlatformOverview";
 import { FeatureComparisonTable } from "./FeatureComparisonTable";
-import { AICapabilitiesComparison } from "./AICapabilitiesComparison";
 import { PricingComparison } from "./PricingComparison";
 import { WhyChooseYedii } from "./WhyChooseYedii";
 import { WhenToChooseAndMigration } from "./WhenToChooseAndMigration";
@@ -25,9 +24,6 @@ export function ComparisonTemplate({ comparison }: { comparison: CompetitorCompa
 
         {/* C. Feature Comparison */}
         <FeatureComparisonTable comparison={comparison} />
-
-        {/* D. AI Capabilities Comparison */}
-        <AICapabilitiesComparison comparison={comparison} />
 
         {/* E. Pricing Comparison */}
         <PricingComparison comparison={comparison} />
