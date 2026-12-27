@@ -53,7 +53,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "figma-designer",
-    name: "Figma Design",
+    name: "Arushi Gupta",
     initials: "FD",
     role: "UI/UX & Figma Designer",
     department: "Design",
