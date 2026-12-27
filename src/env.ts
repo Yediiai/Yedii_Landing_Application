@@ -19,6 +19,10 @@ export interface EnvConfig {
   NEXT_PUBLIC_SALES_EMAIL: string;
   COMPANY_ADDRESS: string;
   NEXT_PUBLIC_PRASHANT_LINKEDIN_URL: string;
+  NEXT_PUBLIC_REHAN_LINKEDIN_URL: string;
+  NEXT_PUBLIC_ANAND_LINKEDIN_URL: string;
+  NEXT_PUBLIC_AYUSHI_LINKEDIN_URL: string;
+  NEXT_PUBLIC_RUTIK_LINKEDIN_URL: string;
   isDevelopment: boolean;
   isProduction: boolean;
   isTest: boolean;
@@ -61,6 +65,18 @@ export const env: EnvConfig = {
   NEXT_PUBLIC_PRASHANT_LINKEDIN_URL:
     process.env.NEXT_PUBLIC_PRASHANT_LINKEDIN_URL ||
     "https://www.linkedin.com/in/prashant-talele-b473b8176/",
+  NEXT_PUBLIC_REHAN_LINKEDIN_URL:
+    process.env.NEXT_PUBLIC_REHAN_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/rehan-ansari-5a49b1316/",
+  NEXT_PUBLIC_ANAND_LINKEDIN_URL:
+    process.env.NEXT_PUBLIC_ANAND_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/anand-jogawade/",
+  NEXT_PUBLIC_AYUSHI_LINKEDIN_URL:
+    process.env.NEXT_PUBLIC_AYUSHI_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/ayushi-gupta1585ab005/",
+  NEXT_PUBLIC_RUTIK_LINKEDIN_URL:
+    process.env.NEXT_PUBLIC_RUTIK_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/rutik-khairnar/",
   isDevelopment: nodeEnv === "development",
   isProduction: nodeEnv === "production",
   isTest: nodeEnv === "test",

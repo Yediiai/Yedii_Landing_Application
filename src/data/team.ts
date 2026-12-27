@@ -35,14 +35,17 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "ansari-rehan",
-    name: "Ansari Rehan",
-    initials: "AR",
+    name: "Rehan Ansari",
+    initials: "RA",
     role: "Frontend Engineer",
     department: "Frontend",
     iconName: "layout",
     bio: "Designs and builds Yedii's customer-facing interfaces—from the interactive AI Playground and live Widget Builder to high-conversion landing experiences and responsive UI systems.",
     highlights: ["Next.js & React", "Interactive Builder UI", "Design Systems"],
     accentBadge: "Frontend",
+    linkedinUrl:
+      process.env.NEXT_PUBLIC_REHAN_LINKEDIN_URL ||
+      "https://www.linkedin.com/in/rehan-ansari-5a49b1316/",
   },
   {
     id: "rutik-khairnar",
@@ -54,28 +57,37 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Owns cloud infrastructure, automated CI/CD pipelines, container orchestration, and observability—ensuring zero-downtime releases, low latency, and hardened production security.",
     highlights: ["Cloud Infrastructure", "CI/CD Automation", "Security & Uptime"],
     accentBadge: "DevOps",
+    linkedinUrl:
+      process.env.NEXT_PUBLIC_RUTIK_LINKEDIN_URL ||
+      "https://www.linkedin.com/in/rutik-khairnar/",
   },
   {
     id: "figma-designer",
     name: "Ayushi Gupta",
-    initials: "FD",
+    initials: "AG",
     role: "UI/UX & Figma Designer",
     department: "Design",
     iconName: "palette",
     bio: "Crafts Yedii's visual language in Figma—shaping clean component libraries, interactive user flows, and intuitive layouts across the widget builder, playground, and analytics.",
     highlights: ["Figma Design Systems", "UI/UX Prototyping", "Visual Consistency"],
     accentBadge: "Design",
+    linkedinUrl:
+      process.env.NEXT_PUBLIC_AYUSHI_LINKEDIN_URL ||
+      "https://www.linkedin.com/in/ayushi-gupta1585ab005/",
   },
   {
     id: "cyber-security",
-    name: "Cyber Security",
-    initials: "CS",
+    name: "Anand Jogawade",
+    initials: "AJ",
     role: "Security & Compliance Engineer",
     department: "Security",
     iconName: "shield",
     bio: "Protects customer knowledge bases and agent traffic—enforcing Zero Data Retention, tenant isolation, PII redaction, and continuous security audits across all services.",
     highlights: ["Zero Data Retention", "Tenant & PII Security", "Vulnerability Audits"],
     accentBadge: "Security",
+    linkedinUrl:
+      process.env.NEXT_PUBLIC_ANAND_LINKEDIN_URL ||
+      "https://www.linkedin.com/in/anand-jogawade/",
   },
 ];
 
