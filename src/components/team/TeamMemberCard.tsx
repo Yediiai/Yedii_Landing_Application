@@ -16,8 +16,8 @@ const ROLE_ICON = {
 export function TeamMemberCard({ member }: TeamMemberCardProps) {
   const Icon = ROLE_ICON[member.iconName];
 
-  return (
-    <article className="bg-white border border-[#E8E9EC] p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:border-[#141C2E] shadow-2xs hover:shadow-md">
+  const cardContent = (
+    <>
       <div>
         {/* Top Row: Monogram + Badge */}
         <div className="flex items-start justify-between gap-4 mb-6">
@@ -62,6 +62,24 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
           ))}
         </ul>
       </div>
-    </article>
+    </>
   );
+
+  const cardClassName =
+    "bg-white border border-[#E8E9EC] p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:border-[#141C2E] shadow-2xs hover:shadow-md";
+
+  if (member.linkedinUrl) {
+    return (
+      <a
+        href={member.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${cardClassName} cursor-pointer block`}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return <article className={cardClassName}>{cardContent}</article>;
 }

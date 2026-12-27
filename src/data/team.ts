@@ -8,6 +8,7 @@ export interface TeamMember {
   bio: string;
   highlights: string[];
   accentBadge: string;
+  linkedinUrl?: string;
 }
 
 export interface EngineeringPillar {
@@ -28,6 +29,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Leads Yedii's technical vision and core backend engineering—architecting multi-model LLM orchestration, hybrid RAG pipelines, scalable APIs, and enterprise-grade data workflows.",
     highlights: ["Backend Architecture", "LLM & RAG Pipelines", "API & Data Systems"],
     accentBadge: "Founder",
+    linkedinUrl:
+      process.env.NEXT_PUBLIC_PRASHANT_LINKEDIN_URL ||
+      "https://www.linkedin.com/in/prashant-talele-b473b8176/",
   },
   {
     id: "ansari-rehan",
@@ -53,7 +57,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "figma-designer",
-    name: "Arushi Gupta",
+    name: "Ayushi Gupta",
     initials: "FD",
     role: "UI/UX & Figma Designer",
     department: "Design",

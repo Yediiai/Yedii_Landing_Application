@@ -18,6 +18,7 @@ export interface EnvConfig {
   NEXT_PUBLIC_SUPPORT_EMAIL: string;
   NEXT_PUBLIC_SALES_EMAIL: string;
   COMPANY_ADDRESS: string;
+  NEXT_PUBLIC_PRASHANT_LINKEDIN_URL: string;
   isDevelopment: boolean;
   isProduction: boolean;
   isTest: boolean;
@@ -57,6 +58,9 @@ export const env: EnvConfig = {
     process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
     process.env.COMPANY_ADDRESS ||
     "Office 334, 19th Floor, Blue Tech Business Park, Hinjewadi Phase 1, Pune, Maharashtra 411057, India",
+  NEXT_PUBLIC_PRASHANT_LINKEDIN_URL:
+    process.env.NEXT_PUBLIC_PRASHANT_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/prashant-talele-b473b8176/",
   isDevelopment: nodeEnv === "development",
   isProduction: nodeEnv === "production",
   isTest: nodeEnv === "test",
