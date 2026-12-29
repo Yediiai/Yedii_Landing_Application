@@ -119,8 +119,13 @@ export function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-[13.5px]">
                   <li>
-                    <Link href="/inbox" className="hover:text-white transition-colors">
-                      Inbox
+                    <Link href="/ai-agents" className="hover:text-white transition-colors">
+                      AI Agents
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/knowledge-base" className="hover:text-white transition-colors">
+                      Data Sources
                     </Link>
                   </li>
                   <li>
@@ -129,13 +134,13 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ai-agents" className="hover:text-white transition-colors">
-                      AI Agents
+                    <Link href="/builder" className="hover:text-white transition-colors">
+                      Builder
                     </Link>
                   </li>
                   <li>
-                    <Link href="/knowledge-base" className="hover:text-white transition-colors">
-                      Data Source
+                    <Link href="/inbox" className="hover:text-white transition-colors">
+                      Inbox
                     </Link>
                   </li>
                   <li>
