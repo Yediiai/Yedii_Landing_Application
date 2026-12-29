@@ -21,19 +21,19 @@ const BUILD_TRAIN_ITEMS = [
   {
     href: "/ai-agents",
     title: "AI Agents",
-    desc: "Build intelligent AI agents for customer support",
+    desc: "Build intelligent AI agents to automate customer support.",
     icon: Bot,
   },
   {
     href: "/knowledge-base",
-    title: "Data Source",
-    desc: "Train AI using websites, PDFs, text & RAG",
+    title: "Data Sources",
+    desc: "Connect websites, PDFs, and documents to your AI agents.",
     icon: CodeXml,
   },
   {
     href: "/ai-playground",
     title: "AI Playground",
-    desc: "Test prompts, models & preview conversations",
+    desc: "Test AI models, refine prompts, and preview conversations.",
     icon: MessageSquareMore,
   },
 ];
@@ -42,19 +42,19 @@ const DEPLOY_OPTIMIZE_ITEMS = [
   {
     href: "/builder",
     title: "Builder",
-    desc: "Create, customize, and deploy AI agents",
+    desc: "Customize, configure, and deploy your AI agent experience.",
     icon: BuilderIcon,
   },
   {
     href: "/inbox",
     title: "Inbox",
-    desc: "Shared team inbox for live and escalated chats",
+    desc: "Manage customer conversations and collaborate with your team in one place.",
     icon: Mail,
   },
   {
     href: "/agent-analytics",
     title: "Analytics",
-    desc: "Monitor resolution rates, sentiment & CSAT",
+    desc: "Track resolutions, customer sentiment, satisfaction, and usage by country.",
     icon: BarChart2,
   },
 ];

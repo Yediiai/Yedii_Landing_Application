@@ -32,12 +32,12 @@ import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
 type MobileSection = "product" | "resources" | "solutions" | null;
 
 const MOBILE_PRODUCT_ITEMS = [
-  { href: "/ai-agents", title: "AI Agents", desc: "Autonomous support agents", icon: Bot },
-  { href: "/knowledge-base", title: "Data Source", desc: "Vector RAG on docs & PDFs", icon: CodeXml },
-  { href: "/ai-playground", title: "AI Playground", desc: "Prompt & model sandbox", icon: MessageSquareMore },
-  { href: "/builder", title: "Builder", desc: "Customize & deploy widgets", icon: BuilderIcon },
-  { href: "/inbox", title: "Inbox", desc: "Shared live & escalated inbox", icon: Mail },
-  { href: "/agent-analytics", title: "Analytics", desc: "CSAT, resolution & latency", icon: BarChart2 },
+  { href: "/ai-agents", title: "AI Agents", desc: "Build intelligent AI agents to automate customer support.", icon: Bot },
+  { href: "/knowledge-base", title: "Data Sources", desc: "Connect websites, PDFs, and documents to your AI agents.", icon: CodeXml },
+  { href: "/ai-playground", title: "AI Playground", desc: "Test AI models, refine prompts, and preview conversations.", icon: MessageSquareMore },
+  { href: "/builder", title: "Builder", desc: "Customize, configure, and deploy your AI agent experience.", icon: BuilderIcon },
+  { href: "/inbox", title: "Inbox", desc: "Manage customer conversations and collaborate with your team in one place.", icon: Mail },
+  { href: "/agent-analytics", title: "Analytics", desc: "Track resolutions, customer sentiment, satisfaction, and usage by country.", icon: BarChart2 },
 ];
 
 const MOBILE_RESOURCES_ITEMS = [
