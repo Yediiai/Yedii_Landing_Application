@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { PlanItem, BillingCycle, PlanId } from "./types";
 import { SupportedAiModelsBadges } from "./SupportedAiModelsBadges";
+import type { LlmProviderItem } from "@/services/llm.service";
 
 interface PlanCardProps {
   plan: PlanItem;
@@ -12,6 +13,7 @@ interface PlanCardProps {
   isSelected: boolean;
   onSelect: (id: PlanId) => void;
   onContactSales?: () => void;
+  providers?: LlmProviderItem[];
 }
 
 export function PlanCard({
@@ -20,6 +22,7 @@ export function PlanCard({
   isSelected,
   onSelect,
   onContactSales,
+  providers,
 }: PlanCardProps) {
   const isCustomPrice = plan.monthlyPrice === null;
   const displayPrice = isCustomPrice
@@ -102,8 +105,8 @@ export function PlanCard({
           </div>
         </div>
 
-        {/* Supported AI Models with Official SVGs & Badges */}
-        <SupportedAiModelsBadges />
+        {/* Supported AI Models from API */}
+        <SupportedAiModelsBadges providers={providers} />
 
         {/* Features Checklist */}
         <div className="flex flex-col gap-2 pt-1 pb-4">

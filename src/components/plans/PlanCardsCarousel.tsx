@@ -3,6 +3,7 @@
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { PlanItem, BillingCycle, PlanId } from "./types";
 import { PlanCard } from "./PlanCard";
+import type { LlmProviderItem } from "@/services/llm.service";
 
 export interface PlanCardsCarouselRef {
   scrollLeft: () => void;
@@ -15,12 +16,13 @@ interface PlanCardsCarouselProps {
   selectedPlanId: PlanId | null;
   onSelectPlan: (id: PlanId) => void;
   onContactSales?: () => void;
+  providers?: LlmProviderItem[];
 }
 
 export const PlanCardsCarousel = forwardRef<
   PlanCardsCarouselRef,
   PlanCardsCarouselProps
->(({ plans, billingCycle, selectedPlanId, onSelectPlan, onContactSales }, ref) => {
+>(({ plans, billingCycle, selectedPlanId, onSelectPlan, onContactSales, providers }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useImperativeHandle(ref, () => ({
@@ -49,6 +51,7 @@ export const PlanCardsCarousel = forwardRef<
           isSelected={selectedPlanId === plan.id}
           onSelect={onSelectPlan}
           onContactSales={onContactSales}
+          providers={providers}
         />
       ))}
     </div>

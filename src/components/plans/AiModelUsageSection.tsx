@@ -272,6 +272,7 @@ export function AiModelUsageSection() {
             {catalogModels.map((model) => {
               const logoSrc = resolveCdnLogoUrl(model.logoUrl);
               const displayMinPlan = model.minPlan || "All plans";
+              const isEnterprise = model.minPlan?.trim().toLowerCase() === "enterprise";
 
               return (
                 <div
@@ -292,7 +293,11 @@ export function AiModelUsageSection() {
                           {model.name}
                         </span>
                         <p className="text-[12px] text-[#6B7280] font-medium mt-0.5">
-                          {model.minPlan ? `${model.minPlan} and above` : model.provider}
+                          {model.minPlan
+                            ? isEnterprise
+                              ? model.minPlan
+                              : `${model.minPlan} and above`
+                            : model.provider}
                         </p>
                       </div>
                     </div>
@@ -311,7 +316,11 @@ export function AiModelUsageSection() {
 
                     <div className="hidden min-[720px]:flex min-[720px]:order-4 justify-end">
                       <span className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-0.5 text-[11px] font-medium text-[#111827]">
-                        {model.minPlan ? `${displayMinPlan} +` : "Available"}
+                        {model.minPlan
+                          ? isEnterprise
+                            ? displayMinPlan
+                            : `${displayMinPlan} +`
+                          : "Available"}
                       </span>
                     </div>
                   </div>

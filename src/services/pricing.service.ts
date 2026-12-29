@@ -1,8 +1,4 @@
-import {
-  PlanId,
-  PlanItem,
-  YEDII_APPLICATION_PLANS,
-} from "@/components/plans/types";
+import { PlanId, PlanItem } from "@/components/plans/types";
 
 export interface BackendPlanDto {
   id?: string;
@@ -48,15 +44,20 @@ const PLANS_API_URL = "/api/v3/plans";
 
 function resolvePlanId(plan: BackendPlanDto): PlanId {
   const raw = (plan.slug || plan.name || "").trim().toLowerCase();
-  if (raw === "free" || raw === "starter" || raw === "growth" || raw === "pro" || raw === "enterprise") {
+  if (
+    raw === "free" ||
+    raw === "starter" ||
+    raw === "growth" ||
+    raw === "pro" ||
+    raw === "enterprise"
+  ) {
     return raw;
   }
-  return (plan.id || plan._id || "starter") as PlanId;
+  return (plan.id || plan._id || raw || "starter") as PlanId;
 }
 
 function mapBackendPlanToPlanItem(plan: BackendPlanDto): PlanItem {
   const planId = resolvePlanId(plan);
-  const fallback = YEDII_APPLICATION_PLANS.find((p) => p.id === planId);
   const isEnterprise = planId === "enterprise";
   const isFree = planId === "free";
 
@@ -111,44 +112,32 @@ function mapBackendPlanToPlanItem(plan: BackendPlanDto): PlanItem {
 
   return {
     id: planId,
-    name: plan.name || fallback?.name || "Plan",
-    monthlyPrice: isEnterprise
-      ? null
-      : (plan.prices?.monthly ?? fallback?.monthlyPrice ?? 0),
-    yearlyPrice: isEnterprise
-      ? null
-      : (plan.prices?.yearly ?? fallback?.yearlyPrice ?? 0),
-    tagline:
-      plan.description || fallback?.tagline || `For ${plan.name || "your"} teams`,
-    isRecommended: Boolean(plan.isPopular ?? fallback?.isRecommended),
+    name: plan.name || "Plan",
+    monthlyPrice: isEnterprise ? null : (plan.prices?.monthly ?? 0),
+    yearlyPrice: isEnterprise ? null : (plan.prices?.yearly ?? 0),
+    tagline: plan.description || `For ${plan.name || "your"} teams`,
+    isRecommended: Boolean(plan.isPopular),
     isFree,
     metrics: {
-      aiAgents: isEnterprise
-        ? "Custom"
-        : (plan.limits?.agents ?? fallback?.metrics.aiAgents ?? 1),
+      aiAgents: isEnterprise ? "Custom" : (plan.limits?.agents ?? 0),
       creditsPerMonth: isEnterprise
         ? "Custom"
         : typeof aiCredits === "number"
           ? aiCredits.toLocaleString("en-US")
-          : (fallback?.metrics.creditsPerMonth ?? "0"),
+          : "0",
       ragStorage: isEnterprise
         ? "Custom"
         : typeof knowledgeSize === "number"
           ? `${knowledgeSize} ${String(knowledgeUnit).toUpperCase()}`
-          : (fallback?.metrics.ragStorage ?? "500 KB"),
-      workspaces: isEnterprise
-        ? "Custom"
-        : (plan.limits?.workspaces ?? fallback?.metrics.workspaces ?? 1),
-      members: isEnterprise
-        ? "Custom"
-        : (plan.limits?.memberInvites ?? fallback?.metrics.members ?? 1),
+          : "0 MB",
+      workspaces: isEnterprise ? "Custom" : (plan.limits?.workspaces ?? 1),
+      members: isEnterprise ? "Custom" : (plan.limits?.memberInvites ?? 1),
       conversationRetentionDays:
         plan.conversationRetentionDays ??
         plan.limits?.conversationRetentionDays ??
-        fallback?.metrics.conversationRetentionDays ??
         null,
     },
-    features: featuresList.length > 0 ? featuresList : (fallback?.features ?? []),
+    features: featuresList,
     featureValues: plan.features
       ? {
           retraining: plan.features.retraining,
@@ -168,6 +157,7 @@ export const pricingService = {
     const response = await fetch(PLANS_API_URL, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
+      cache: "no-store",
     });
 
     const json = (await response.json().catch(() => ({}))) as {
