@@ -150,16 +150,6 @@ export function ContactUsView({
               </div>
             ))}
           </div>
-
-          <p className="text-[13.5px] text-[#6B7280]">
-            Looking for support?{" "}
-            <Link
-              href="/help-center"
-              className="text-[#111827] underline underline-offset-4 decoration-[#D1D5DB] hover:decoration-[#111827] transition-colors"
-            >
-              Visit help &amp; documentation
-            </Link>
-          </p>
         </div>
 
         {/* RIGHT COLUMN: CONTACT FORM */}
