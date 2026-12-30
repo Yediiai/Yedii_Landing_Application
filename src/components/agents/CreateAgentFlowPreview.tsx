@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ChevronDown,
   Globe,
   FileText,
   Type,
@@ -13,29 +12,6 @@ import {
   ArrowRight,
   RotateCcw,
 } from "lucide-react";
-
-const ROLES = [
-  {
-    id: "support",
-    name: "Customer Support",
-    description: "Resolve customer questions, account issues, and policy inquiries accurately.",
-  },
-  {
-    id: "technical",
-    name: "Technical Specialist",
-    description: "Troubleshoot APIs, SDKs, integrations, and developer documentation.",
-  },
-  {
-    id: "sales",
-    name: "Sales Assistant",
-    description: "Qualify inbound leads, answer pricing questions, and book product demos.",
-  },
-  {
-    id: "internal",
-    name: "Internal Knowledge",
-    description: "Help employees search company handbooks, SOPs, and internal wikis.",
-  },
-];
 
 const EMBEDDING_OPTIONS = [
   { id: "lite", name: "Yedii Lite", tag: "Fastest", dims: [128, 256, 384, 512], defaultDim: 384 },
@@ -56,8 +32,6 @@ export function CreateAgentFlowPreview() {
   const [description, setDescription] = useState(
     "Answer customer billing, onboarding, and product troubleshooting questions using verified company docs."
   );
-  const [selectedRole, setSelectedRole] = useState(ROLES[0]);
-  const [isRoleOpen, setIsRoleOpen] = useState(false);
 
   // Step 2 state
   const [selectedSource, setSelectedSource] = useState<"website" | "pdf">("website");
@@ -127,57 +101,6 @@ export function CreateAgentFlowPreview() {
                 className="w-full px-3.5 py-2.5 rounded-lg border border-[#E0E2E6] text-[14px] text-[#17181C] bg-white resize-none focus:outline-none focus:border-[#141C2E]"
               />
             </div>
-
-            <div className="relative">
-              <label className="text-[13.5px] font-medium text-[#17181C] block mb-1.5">
-                Role
-              </label>
-              <button
-                type="button"
-                onClick={() => setIsRoleOpen((prev) => !prev)}
-                className="w-full h-[40px] px-3.5 rounded-lg bg-white border border-[#E0E2E6] hover:border-zinc-400 flex items-center justify-between text-left cursor-pointer"
-              >
-                <span className="text-[14px] font-medium text-[#17181C]">
-                  {selectedRole.name}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[#8A9099] transition-transform ${
-                    isRoleOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {isRoleOpen && (
-                <div className="mt-1.5 bg-white rounded-xl border border-[#E8E9EC] shadow-lg p-1.5 space-y-1">
-                  {ROLES.map((r) => {
-                    const active = r.id === selectedRole.id;
-                    return (
-                      <button
-                        key={r.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedRole(r);
-                          setIsRoleOpen(false);
-                        }}
-                        className={`w-full p-2.5 rounded-lg flex items-center justify-between text-left cursor-pointer ${
-                          active ? "bg-[#F5F6F8]" : "hover:bg-[#F9FAFB]"
-                        }`}
-                      >
-                        <div className="pr-3">
-                          <div className="text-[13.5px] font-medium text-[#17181C]">{r.name}</div>
-                          <div className="text-[12px] text-[#6B7280]">{r.description}</div>
-                        </div>
-                        <div
-                          className={`h-4 w-4 rounded-full border shrink-0 ${
-                            active ? "border-[4.5px] border-[#141C2E]" : "border-[#D0D5DD]"
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
           </div>
         </div>
 
@@ -189,8 +112,7 @@ export function CreateAgentFlowPreview() {
             Create your AI agent
           </h3>
           <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed">
-            Set up your agent&apos;s name, mission description, and operational role. Choose from
-            Customer Support, Technical Specialist, Sales Assistant, or Internal Knowledge presets.
+            Set up your agent&apos;s name and mission description.
           </p>
         </div>
       </div>
@@ -433,7 +355,7 @@ export function CreateAgentFlowPreview() {
             Your AI agent is ready
           </h4>
           <p className="text-[14px] text-[#6B7280] mt-1.5 max-w-[400px]">
-            {agentName || "Customer Support"} ({selectedRole.name}) has been prepared with{" "}
+            {agentName || "Customer Support"} has been prepared with{" "}
             {activeModel.name} at {selectedDim}d.
           </p>
 
