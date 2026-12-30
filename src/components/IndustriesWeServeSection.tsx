@@ -38,10 +38,10 @@ export function IndustriesWeServeSection() {
           Industries We Serve
         </span>
         <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#141C2E] font-sans">
-          Built for teams across every industry
+          One platform. Built for every industry.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed">
-          Connect your business knowledge sources, configure AI models, and deploy AI-powered customer support agents tailored to your industry.
+          Turn what your business knows into helpful AI support. Connect your website and documents, choose the AI model that works for you, and give your customers answers that fit your business.
         </p>
       </div>
 
@@ -55,8 +55,8 @@ export function IndustriesWeServeSection() {
               className="group bg-white border border-zinc-200/90 rounded-2xl p-5 shadow-2xs hover:border-[#141C2E]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                <div className="w-9 h-9 rounded-lg border border-zinc-200 bg-zinc-50 text-[#141C2E] flex items-center justify-center mb-4 group-hover:bg-[#141C2E] group-hover:text-white group-hover:border-[#141C2E] transition-colors">
-                  <Icon className="w-4 h-4" />
+                <div className="text-[#141C2E] mb-4">
+                  <Icon className="w-5 h-5" />
                 </div>
 
                 <h3 className="text-sm font-bold text-[#141C2E] font-sans mb-1.5">
