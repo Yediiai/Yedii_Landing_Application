@@ -21,9 +21,21 @@ interface FormErrors {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const VALUE_PROPS = [
-  "One flexible AI platform to connect knowledge sources, automate replies, and resolve customer questions 24/7.",
-  "Enterprise-grade security, custom model controls, and role-based workspace access for your entire team.",
-  "Dedicated onboarding and guidance to help you build the right support workflow for your company.",
+  {
+    title: "Flexible AI platform",
+    description:
+      "Connect your knowledge sources, configure AI models, and automate customer support with intelligent agents that deliver answers around the clock.",
+  },
+  {
+    title: "Enterprise-grade security",
+    description:
+      "Keep your business data protected with secure infrastructure, controlled access, and flexible AI model configurations.",
+  },
+  {
+    title: "Dedicated guidance",
+    description:
+      "Get expert assistance with setup, connecting knowledge sources, configuring AI agents, and building the right support workflow for your business.",
+  },
 ];
 
 export function ContactUsView({
@@ -146,7 +158,14 @@ export function ContactUsView({
                   }`}
               >
                 <Check className="w-4 h-4 text-[#111827] shrink-0 mt-0.5 stroke-[2]" />
-                <p className="text-[14px] text-[#1F2937] leading-[1.5]">{item}</p>
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#111827] leading-[1.4]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[#4B5563] leading-[1.5] mt-1">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
