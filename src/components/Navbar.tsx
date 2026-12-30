@@ -25,6 +25,7 @@ import {
   Building2,
 } from "lucide-react";
 import { SOLUTION_NAV_ITEMS, type SolutionNavItem } from "@/data/navigation";
+import { SHOW_BLOG_SECTIONS } from "@/data/blog";
 import { BuilderIcon } from "./icons/BuilderIcon";
 import { ProductMegaMenu } from "./ProductMegaMenu";
 import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
@@ -41,7 +42,9 @@ const MOBILE_PRODUCT_ITEMS = [
 ];
 
 const MOBILE_RESOURCES_ITEMS = [
-  { href: "/blog", title: "Blog", desc: "AI research & articles", icon: FileText },
+  ...(SHOW_BLOG_SECTIONS
+    ? [{ href: "/blog", title: "Blog", desc: "AI research & articles", icon: FileText }]
+    : []),
   { href: "/help-center", title: "Help Center", desc: "Customer support & FAQs", icon: LifeBuoy },
   { href: "/changelog", title: "Changelog", desc: "New features & releases", icon: History },
 ];
@@ -251,23 +254,25 @@ export function Navbar() {
                   className="absolute top-full left-0 pt-2.5 w-[300px] animate-in fade-in slide-in-from-top-1 duration-150"
                 >
                   <div className="rounded-none p-2.5 bg-white border border-[#E5E7EB] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.04)] space-y-1">
-                    <Link
-                      href="/blog"
-                      onClick={() => setResourcesOpen(false)}
-                      className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
-                    >
-                      <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
-                        <FileText className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
-                          Blog
+                    {SHOW_BLOG_SECTIONS && (
+                      <Link
+                        href="/blog"
+                        onClick={() => setResourcesOpen(false)}
+                        className="group flex items-start gap-2.5 px-3 py-2 rounded-[10px] hover:bg-[#F9FAFB] transition-colors"
+                      >
+                        <div className="w-7 h-7 text-[#141C2E] flex items-center justify-center shrink-0 mt-0.5">
+                          <FileText className="w-3.5 h-3.5" />
                         </div>
-                        <div className="text-[11.5px] text-[#6B7280]">
-                          Latest updates, AI research & articles
+                        <div>
+                          <div className="text-[13px] font-semibold text-[#111827] group-hover:text-black">
+                            Blog
+                          </div>
+                          <div className="text-[11.5px] text-[#6B7280]">
+                            Latest updates, AI research & articles
+                          </div>
                         </div>
-                      </div>
-                    </Link>
+                      </Link>
+                    )}
 
                     <Link
                       href="/help-center"

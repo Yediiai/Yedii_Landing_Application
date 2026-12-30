@@ -4,6 +4,7 @@ import { ALL_LEGAL_DOCUMENTS } from "@/data/legal";
 import { ALL_DOC_ARTICLES } from "@/docs/data";
 import { SOLUTION_NAV_ITEMS } from "@/data/navigation";
 import { getAllComparisons } from "@/data/comparisons";
+import { getPublishedBlogPosts, SHOW_BLOG_SECTIONS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = "2026-11-04";
@@ -106,6 +107,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...(SHOW_BLOG_SECTIONS
+      ? getPublishedBlogPosts().map((post) => ({
+          url: `${SITE_URL}/blog/${post.slug}`,
+          lastModified: now,
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+        }))
+      : []),
     {
       url: `${SITE_URL}/help-center`,
       lastModified: now,
