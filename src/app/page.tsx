@@ -34,6 +34,7 @@ export const metadata: Metadata = {
 import { Hero } from "@/components/Hero";
 import { LazyInteractivePlayground } from "@/components/LazyInteractivePlayground";
 import { TrustedOrganizations } from "@/components/TrustedOrganizations";
+import { WidgetTemplatesSection } from "@/components/WidgetTemplatesSection";
 import {
   LazyEmbeddingInfrastructure,
   LazyPricingSection,
@@ -58,6 +59,9 @@ export default function Home() {
 
         {/* Trusted Organizations 3x3 Grid */}
         <TrustedOrganizations />
+
+        {/* Two Chat Widget Templates Showcase */}
+        <WidgetTemplatesSection />
 
         {/* Multi-Provider Embedding Infrastructure & Custom Dimensions (3D) */}
         <LazyEmbeddingInfrastructure />
