@@ -1,125 +1,70 @@
 import type { Metadata } from "next";
-import {
-} from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WaitlistForm } from "@/components/changelog/WaitlistForm";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo/config";
 
 export const metadata: Metadata = {
-  title: "Product Changelog & Release Notes | Yedii",
+  title: "Road to Launch | Yedii",
   description:
-    "Explore the latest product updates, new agent features, RAG pipeline improvements, and platform performance enhancements on Yedii.",
+    "Yedii is launching soon. See what's ready for day one, what's in progress, and join the waitlist.",
   alternates: { canonical: `${SITE_URL}/changelog` },
   openGraph: {
-    title: "Yedii Product Changelog & Release Updates",
-    description: "Stay up to date with new features, integration rollouts, and improvements across the Yedii platform.",
+    title: "Road to Launch | Yedii",
+    description:
+      "Yedii is launching soon. See what's ready for day one, what's in progress, and join the waitlist.",
     url: `${SITE_URL}/changelog`,
     siteName: SITE_NAME,
     type: "website",
-    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Yedii Changelog" }],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Yedii Road to Launch" }],
   },
 };
 
-const releases = [
+const READY_FOR_LAUNCH = [
   {
-    version: "v2.4.0",
-    date: "October 24, 2026",
-    badge: "Current Release",
-    summary: "WhatsApp Business API Cloud bridge, streaming citation popovers, and 2x faster RAG vector indexing.",
-    changes: [
-      {
-        type: "new",
-        text: "Official WhatsApp Business Cloud API integration: route incoming customer WhatsApp messages directly to autonomous support agents.",
-      },
-      {
-        type: "new",
-        text: "Streaming Citation Popovers: chat widget now highlights exact source chunks in real time as the agent streams answers.",
-      },
-      {
-        type: "improved",
-        text: "Document indexing pipeline updated with AST-aware markdown and PDF chunking, increasing technical code retrieval accuracy by 38%.",
-      },
-      {
-        type: "fixed",
-        text: "Resolved an issue where session tokens expired prematurely during long-running multi-turn playground sessions.",
-      },
-    ],
+    name: "AI Agents",
+    desc: "Build role-specialized support agents grounded in your company knowledge.",
   },
   {
-    version: "v2.3.0",
-    date: "September 30, 2026",
-    badge: "Feature Release",
-    summary: "AI Playground interactive testing suite, multi-persona switcher, and custom domain widget whitelisting.",
-    changes: [
-      {
-        type: "new",
-        text: "Interactive AI Playground: simulate customer queries, test system instructions, inspect confidence scores, and preview widget UI.",
-      },
-      {
-        type: "new",
-        text: "Domain whitelisting security controls in workspace settings: restrict widget script execution to approved domain origins.",
-      },
-      {
-        type: "improved",
-        text: "Widget bundle payload reduced to under 38KB gzipped, resulting in sub-50ms first-contentful-paint on mobile browsers.",
-      },
-      {
-        type: "fixed",
-        text: "Corrected timestamp formatting discrepancy in webhook delivery payloads for UTC+0 timezone subscribers.",
-      },
-    ],
+    name: "Data Sources",
+    desc: "Connect websites, sitemaps, and PDFs for semantic vector retrieval.",
   },
   {
-    version: "v2.2.0",
-    date: "August 20, 2026",
-    badge: "Enterprise Release",
-    summary: "Single-tenant VPC peering support, SOC 2 Type II audit report availability, and Slack bot bidirectional synchronization.",
-    changes: [
-      {
-        type: "new",
-        text: "Slack Bot integration: invite @Yedii to internal triage channels to automatically assist engineers and customer support reps.",
-      },
-      {
-        type: "new",
-        text: "Enterprise Single-Tenant VPC deployment option on AWS and Google Cloud with signed BAA agreements.",
-      },
-      {
-        type: "improved",
-        text: "Automated sitemap crawler now supports incremental updates, indexing only modified pages rather than re-crawling entire domains.",
-      },
-      {
-        type: "fixed",
-        text: "Fixed edge case in table rendering within the widget where complex nested tables caused horizontal scrolling overflow.",
-      },
-    ],
+    name: "Playground",
+    desc: "Test individual models, compare outputs side by side, and refine system prompts.",
   },
   {
-    version: "v2.1.0",
-    date: "July 15, 2026",
-    badge: "RAG & Integrations",
-    summary: "Shopify order status lookup tool, hybrid dense + sparse vector search, and customizable CSS theme variables.",
-    changes: [
-      {
-        type: "new",
-        text: "Shopify Store Connector: enables AI agents to verify order status, track tracking numbers, and process FAQ returns automatically.",
-      },
-      {
-        type: "new",
-        text: "Hybrid Search Engine: combining BM25 keyword matching with dense embedding vectors for industry-specific terminology.",
-      },
-      {
-        type: "improved",
-        text: "Expanded custom CSS variables allowing full customization of launcher buttons, header branding, and font families.",
-      },
-      {
-        type: "fixed",
-        text: "Resolved rate limit retry backoff logic on upstream model provider fallback triggers.",
-      },
-    ],
+    name: "Website widget",
+    desc: "Customize Classic chat or Messenger home layouts and embed with one script tag.",
+  },
+  {
+    name: "Inbox",
+    desc: "Manage customer conversations with Open/Resolved filters, AI summaries, and sentiment.",
+  },
+  {
+    name: "Analytics",
+    desc: "Track conversation volume, resolution rates, confidence scores, and usage by country.",
   },
 ];
 
+export interface LaunchUpdate {
+  date: string; // ISO date e.g. "2026-12-30"
+  title: string;
+  note: string;
+}
+
+/**
+ * Add dated launch notes here (e.g. { date: "2026-12-30", title: "...", note: "..." }).
+ * Sorted newest first automatically. Section stays hidden while empty.
+ */
+const LAUNCH_UPDATES: LaunchUpdate[] = [];
+
 export default function ChangelogPage() {
+  const sortedUpdates = [...LAUNCH_UPDATES].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+
   return (
     <div className="min-h-screen bg-transparent text-[#141C2E] flex flex-col font-sans selection:bg-[#141C2E] selection:text-white relative z-10">
       <Navbar />
@@ -128,60 +73,73 @@ export default function ChangelogPage() {
         {/* Hero Section */}
         <section className="pt-24 pb-10 px-4 md:px-8 max-w-4xl mx-auto border-b border-[#141C2E]/10">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#141C2E] mb-6 font-sans">
-            Changelog
+            Road to launch
           </h1>
           <p className="text-lg md:text-xl text-[#141C2E]/70 max-w-2xl leading-relaxed">
-            Follow our weekly updates, feature releases, API improvements, and architectural milestones as we build the next-generation AI support platform.
+            Yedii is launching soon. Here&apos;s what we&apos;re building, and what you&apos;ll be able to use on day one.
           </p>
         </section>
 
-        {/* Timeline Section */}
-        <section className="py-10 px-4 md:px-8 max-w-4xl mx-auto">
-          <div className="space-y-12 relative before:absolute before:inset-0 before:left-4 md:before:left-32 before:w-0.5 before:bg-zinc-200">
-            {releases.map((rel, idx) => (
-              <div key={idx} className="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start">
-                {/* Date & Version column */}
-                <div className="md:w-28 flex-shrink-0 pl-10 md:pl-0">
-                  <div className="font-mono text-xs font-bold text-[#141C2E]">{rel.version}</div>
-                  <div className="text-[11px] text-zinc-500 mt-0.5">{rel.date}</div>
-                </div>
+        {/* Roadmap Sections */}
+        <section className="py-10 px-4 md:px-8 max-w-4xl mx-auto space-y-10">
+          {/* Ready for launch */}
+          <div className="bg-white border border-[#E5E7EB] p-6 sm:p-8 shadow-2xs">
+            <div className="flex items-center gap-2 mb-5">
+              <CheckCircle2 className="w-4 h-4 text-[#141C2E]" aria-hidden="true" />
+              <h2 className="text-lg sm:text-xl font-bold text-[#141C2E]">
+                Ready for launch
+              </h2>
+            </div>
+            <ul className="divide-y divide-[#F0F1F3]">
+              {READY_FOR_LAUNCH.map((item) => (
+                <li
+                  key={item.name}
+                  className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+                >
+                  <span className="text-sm font-semibold text-[#141C2E] sm:w-40 shrink-0">
+                    {item.name}
+                  </span>
+                  <span className="text-sm text-[#6B7280] leading-relaxed">
+                    {item.desc}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                {/* Timeline node icon */}
-                <div className="absolute left-2.5 md:left-30.5 top-0.5 w-3.5 h-3.5 rounded-full bg-[#141C2E] border-4 border-[#FDFBF7] ring-1 ring-[#141C2E]/30" />
+          {/* Updates (hidden while LAUNCH_UPDATES is empty) */}
+          {sortedUpdates.length > 0 && (
+            <div className="bg-white border border-[#E5E7EB] p-6 sm:p-8 shadow-2xs">
+              <h2 className="text-lg sm:text-xl font-bold text-[#141C2E] mb-5">
+                Updates
+              </h2>
+              <ul className="divide-y divide-[#F0F1F3]">
+                {sortedUpdates.map((upd, idx) => (
+                  <li key={`${upd.date}-${idx}`} className="py-4 first:pt-0 last:pb-0">
+                    <div className="text-xs font-mono text-[#8A9099]">
+                      {upd.date}
+                    </div>
+                    <div className="text-sm font-semibold text-[#141C2E] mt-1">
+                      {upd.title}
+                    </div>
+                    <p className="text-sm text-[#6B7280] mt-1 leading-relaxed">
+                      {upd.note}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-                {/* Release Card */}
-                <div className="flex-1 bg-white border border-[#141C2E]/10 rounded-2xl p-6 md:p-8 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 text-[#141C2E] border border-[#E5E7EB]">
-                      {rel.badge}
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-zinc-700 font-medium mb-6 leading-relaxed">
-                    {rel.summary}
-                  </p>
-
-                  <div className="space-y-3 pt-4 border-t border-zinc-100">
-                    {rel.changes.map((ch, cIdx) => (
-                      <div key={cIdx} className="flex items-start gap-2.5 text-xs text-zinc-700">
-                        <span
-                          className={`uppercase text-[10px] font-mono font-bold px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5 ${
-                            ch.type === "new"
-                              ? "bg-[#141C2E] text-white border border-[#141C2E]"
-                              : ch.type === "improved"
-                              ? "bg-zinc-100 text-[#141C2E] border border-[#E5E7EB]"
-                              : "bg-white text-[#565C66] border border-zinc-300"
-                          }`}
-                        >
-                          {ch.type}
-                        </span>
-                        <span className="leading-relaxed">{ch.text}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+          {/* Join Waitlist CTA */}
+          <div className="bg-white border border-[#E5E7EB] p-6 sm:p-8 shadow-2xs">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#141C2E]">
+              Join waitlist
+            </h2>
+            <p className="text-sm text-[#6B7280] mt-1.5 leading-relaxed max-w-xl">
+              Be the first to know when Yedii opens for early access.
+            </p>
+            <WaitlistForm />
           </div>
         </section>
       </main>
