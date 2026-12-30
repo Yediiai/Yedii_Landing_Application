@@ -104,15 +104,15 @@ export function UnsubscribeClient() {
 
       <main className="flex-1 pt-24 pb-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <div className="w-full max-w-lg bg-white border border-[#E4E5E8] p-7 sm:p-9 shadow-xs">
-          <div className="w-10 h-10 bg-[#141C2E]/5 border border-[#141C2E]/10 flex items-center justify-center mb-5">
-            <MailX className="w-5 h-5 text-[#141C2E]" aria-hidden="true" />
+          <div className="mb-4">
+            <MailX className="w-6 h-6 text-[#141C2E]" aria-hidden="true" />
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141C2E]">
-            Manage email preferences
+            Manage your email preferences
           </h1>
           <p className="mt-2.5 text-sm text-[#6B7280] leading-relaxed">
-            Enter your work email below to unsubscribe from Yedii marketing communications, industry insights, product updates, and event invitations.
+            Enter your email address to unsubscribe from Yedii marketing emails, product updates, industry insights, and event invitations. You&apos;ll still receive essential account and service-related notifications.
           </p>
 
           {status === "success" ? (
