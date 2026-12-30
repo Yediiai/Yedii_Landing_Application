@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "@/lib/seo/config";
 import { SOLUTION_NAV_ITEMS, COMPARISON_NAV_ITEMS } from "@/data/navigation";
+import { INDUSTRIES_WE_SERVE } from "@/data/industries";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { CookieSettingsButton } from "./legal/CookieSettingsButton";
 
@@ -55,8 +56,6 @@ const AI_ASSISTANTS = [
 ];
 
 export function Footer() {
-  const industriesHref = process.env.NEXT_PUBLIC_INDUSTRIES_URL || "/customers";
-
   return (
     <footer className="w-full overflow-x-clip bg-black text-[#8E8E93] pt-10 pb-8 border-t border-[#1C1C1E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,31 +172,16 @@ export function Footer() {
                   Industries
                 </h4>
                 <ul className="space-y-2.5 text-[13.5px]">
-                  <li>
-                    <Link href={industriesHref} className="hover:text-white transition-colors">
-                      Enterprise SaaS
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={industriesHref} className="hover:text-white transition-colors">
-                      FinTech &amp; Banking
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={industriesHref} className="hover:text-white transition-colors">
-                      Developer Tools
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={industriesHref} className="hover:text-white transition-colors">
-                      Global E-Commerce
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={industriesHref} className="hover:text-white transition-colors">
-                      Healthcare
-                    </Link>
-                  </li>
+                  {INDUSTRIES_WE_SERVE.map((industry) => (
+                    <li key={industry.slug}>
+                      <Link
+                        href={`/solutions/industries/${industry.slug}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {industry.title}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
 

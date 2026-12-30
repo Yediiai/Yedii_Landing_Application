@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/seo/config";
 import { ALL_LEGAL_DOCUMENTS } from "@/data/legal";
 import { ALL_DOC_ARTICLES } from "@/docs/data";
 import { SOLUTION_NAV_ITEMS } from "@/data/navigation";
+import { INDUSTRIES_WE_SERVE } from "@/data/industries";
 import { getAllComparisons } from "@/data/comparisons";
 import { getPublishedBlogPosts, SHOW_BLOG_SECTIONS } from "@/data/blog";
 
@@ -62,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.85,
+    })),
+    ...INDUSTRIES_WE_SERVE.map((industry) => ({
+      url: `${SITE_URL}/solutions/industries/${industry.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     })),
 
     // Documentation Platform Pages

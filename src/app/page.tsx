@@ -41,6 +41,7 @@ import {
   LazyFaqSection,
 } from "@/components/LazyBelowFoldSections";
 import { WhyChooseYediiSection } from "@/components/WhyChooseYediiSection";
+import { IndustriesWeServeSection } from "@/components/IndustriesWeServeSection";
 import { Testimonials } from "@/components/Testimonials";
 import { Footer } from "@/components/Footer";
 
@@ -68,6 +69,9 @@ export default function Home() {
 
         {/* Why Teams Choose Yedii (6 Core Differentiator Cards) */}
         <WhyChooseYediiSection />
+
+        {/* Industries We Serve (10 Industry Solutions) */}
+        <IndustriesWeServeSection />
 
         {/* Customer Success Stories & Reviews */}
         <Testimonials />
