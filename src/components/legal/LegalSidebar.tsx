@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Search, Shield, FileText, ChevronRight, Scale, Lock, Cpu } from "lucide-react";
+import { Shield, FileText, ChevronRight, Scale, Lock, Cpu } from "lucide-react";
 import { ALL_LEGAL_DOCUMENTS, LEGAL_CATEGORIES, LegalDocumentItem } from "@/data/legal";
 
 interface LegalSidebarProps {
@@ -11,17 +11,6 @@ interface LegalSidebarProps {
 }
 
 export function LegalSidebar({ currentSlug, className = "" }: LegalSidebarProps) {
-  const [search, setSearch] = useState("");
-
-  const filteredDocs = ALL_LEGAL_DOCUMENTS.filter((doc) => {
-    if (!search.trim()) return true;
-    const term = search.toLowerCase();
-    return (
-      doc.title.toLowerCase().includes(term) ||
-      doc.description.toLowerCase().includes(term) ||
-      doc.slug.toLowerCase().includes(term)
-    );
-  });
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -38,32 +27,12 @@ export function LegalSidebar({ currentSlug, className = "" }: LegalSidebarProps)
 
   return (
     <aside
-      className={`w-full lg:w-72 shrink-0 flex flex-col space-y-6 lg:border-r border-zinc-200 lg:pr-6 ${className}`}
+      className={`w-full lg:w-72 shrink-0 flex flex-col space-y-6 lg:pr-6 ${className}`}
     >
-      {/* Search Input */}
-      <div className="relative">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search legal documents..."
-          className="w-full pl-9 pr-3 py-2 text-xs bg-zinc-100 hover:bg-zinc-200/70 focus:bg-white text-zinc-900 placeholder:text-zinc-500 rounded-lg border border-transparent focus:border-zinc-300 focus:outline-hidden transition-all"
-        />
-        {search && (
-          <button
-            onClick={() => setSearch("")}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-600"
-          >
-            &times;
-          </button>
-        )}
-      </div>
-
       {/* Categories & Navigation */}
       <div className="space-y-6">
         {LEGAL_CATEGORIES.map((cat) => {
-          const categoryDocs = filteredDocs.filter((d) => d.category === cat.id);
+          const categoryDocs = ALL_LEGAL_DOCUMENTS.filter((d) => d.category === cat.id);
           if (categoryDocs.length === 0) return null;
 
           return (
