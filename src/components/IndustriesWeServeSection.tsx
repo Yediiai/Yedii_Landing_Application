@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Briefcase,
   Building2,
+  Factory,
   GraduationCap,
   Headphones,
   HeartPulse,
@@ -25,6 +26,7 @@ const INDUSTRY_ICONS: Record<IndustrySummary["iconName"], React.ElementType> = {
   plane: Plane,
   building: Building2,
   "heart-pulse": HeartPulse,
+  factory: Factory,
 };
 
 export function IndustriesWeServeSection() {

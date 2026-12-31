@@ -658,4 +658,82 @@ export const INDUSTRIES_LIST: IndustryData[] = [
     ],
     outcomes: [],
   },
+  {
+    slug: "manufacturing",
+    title: "Manufacturing",
+    shortDesc:
+      "Product specifications, technical manuals, distributor support, and troubleshooting guides.",
+    badge: "By Industry • Manufacturing",
+    heroTitle: "Connect Your Products with Intelligent AI Support",
+    heroSubtitle:
+      "Help customers, distributors, and service teams find product information, understand technical documentation, and get answers to their questions through AI-powered support agents. Turn your manufacturing knowledge into better customer experiences.",
+    challenges: [
+      {
+        title: "Dense Technical Manuals",
+        desc: "Customers and service teams spend too much time searching across product manuals, installation guides, and spec sheets.",
+      },
+      {
+        title: "Distributor Enablement Gaps",
+        desc: "Distributors need fast access to accurate product specifications, capabilities, and company documentation.",
+      },
+      {
+        title: "Repetitive Support & Troubleshooting",
+        desc: "Support teams repeatedly answer common product, service, and documented troubleshooting questions.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Product Information",
+        desc: "Help customers explore product specifications, features, and technical details.",
+      },
+      {
+        title: "Technical Documentation",
+        desc: "Make product manuals, installation guides, and technical documents easy to access.",
+      },
+      {
+        title: "Customer Support",
+        desc: "Provide instant answers to common product and service-related questions.",
+      },
+      {
+        title: "Troubleshooting Assistance",
+        desc: "Guide customers through documented troubleshooting steps and technical support resources.",
+      },
+      {
+        title: "Distributor Support",
+        desc: "Give distributors quick access to product information, specifications, and company knowledge.",
+      },
+      {
+        title: "Sales Assistance",
+        desc: "Help potential customers discover suitable products and understand their capabilities.",
+      },
+    ],
+    workflows: [
+      {
+        title: "Product Specifications & Technical Docs",
+        customerQuery:
+          "Where can I find the installation requirements and operating temperature range for Series 400?",
+        aiResponse:
+          "According to the Series 400 installation manual, the operating temperature range is -10°C to 50°C and requires a standard 24V DC power supply.",
+      },
+      {
+        title: "Distributor & Troubleshooting Guidance",
+        customerQuery:
+          "What are the documented troubleshooting steps if the status indicator blinks amber?",
+        aiResponse:
+          "Per the Series 400 troubleshooting guide, a blinking amber indicator points to a loose sensor connection. Inspect terminal J2 and verify continuity before restarting the unit.",
+      },
+    ],
+    commonInquiries: [
+      "Where can I download the product manual and installation guide?",
+      "What are the technical specifications and dimensions for this model?",
+      "How do distributors check product compatibility and capabilities?",
+      "What troubleshooting steps are listed for common fault codes?",
+    ],
+    relevantUseCases: [
+      { title: "Technical Support", slug: "technical-support" },
+      { title: "Customer Support", slug: "customer-support" },
+      { title: "Sales Assistance", slug: "sales-assistance" },
+    ],
+    outcomes: [],
+  },
 ];

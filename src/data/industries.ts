@@ -12,7 +12,8 @@ export interface IndustrySummary {
     | "trending-up"
     | "plane"
     | "building"
-    | "heart-pulse";
+    | "heart-pulse"
+    | "factory";
 }
 
 export const INDUSTRIES_WE_SERVE: IndustrySummary[] = [
@@ -29,13 +30,6 @@ export const INDUSTRIES_WE_SERVE: IndustrySummary[] = [
     description:
       "Strong match for technical manuals, API documentation, and troubleshooting guides.",
     iconName: "wrench",
-  },
-  {
-    slug: "ecommerce",
-    title: "E-commerce",
-    description:
-      "Large opportunity for product discovery and shopping assistance.",
-    iconName: "shopping-bag",
   },
   {
     slug: "customer-support",
@@ -85,5 +79,12 @@ export const INDUSTRIES_WE_SERVE: IndustrySummary[] = [
     description:
       "Good administrative use cases, with greater privacy and compliance requirements.",
     iconName: "heart-pulse",
+  },
+  {
+    slug: "manufacturing",
+    title: "Manufacturing",
+    description:
+      "Product specifications, technical manuals, distributor support, and troubleshooting guides.",
+    iconName: "factory",
   },
 ];
