@@ -39,18 +39,6 @@ export function ComparisonFAQ({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mb-10 text-center max-w-2xl mx-auto">
-        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
-          Got Questions?
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold font-sans text-zinc-950 mt-1">
-          Frequently Asked Questions: Yedii vs {competitorName}
-        </h2>
-        <p className="text-xs sm:text-sm text-zinc-600 mt-2">
-          Clear answers about migration, pricing models, and co-existence with existing tools.
-        </p>
-      </div>
-
       <div className="divide-y divide-zinc-200 border-t border-b border-zinc-200 bg-white rounded-2xl px-6 shadow-2xs">
         {faqs.map((faq, idx) => {
           const isOpen = openIdx === idx;

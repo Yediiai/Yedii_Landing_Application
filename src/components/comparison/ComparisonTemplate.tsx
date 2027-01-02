@@ -9,7 +9,6 @@ import { PlatformOverview } from "./PlatformOverview";
 import { FeatureComparisonTable } from "./FeatureComparisonTable";
 import { WhyChooseYedii } from "./WhyChooseYedii";
 import { WhenToChooseAndMigration } from "./WhenToChooseAndMigration";
-import { ComparisonFAQ } from "./ComparisonFAQ";
 
 export function ComparisonTemplate({ comparison }: { comparison: CompetitorComparison }) {
   return (
@@ -31,12 +30,6 @@ export function ComparisonTemplate({ comparison }: { comparison: CompetitorCompa
 
         {/* H. Why Choose Yedii? */}
         <WhyChooseYedii />
-
-        {/* I. FAQs */}
-        <ComparisonFAQ
-          faqs={comparison.faqs}
-          competitorName={comparison.name}
-        />
 
         {/* J. Bottom CTA */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center border-t border-zinc-200/80">
