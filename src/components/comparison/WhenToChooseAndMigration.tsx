@@ -35,12 +35,12 @@ export function WhenToChooseAndMigration({
   return (
     <>
       {/* Migration Steps */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
-        <div className="mb-10 text-center max-w-2xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-zinc-200/80">
+        <div className="mb-10 max-w-2xl">
           <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
             Zero-Downtime Switch
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-zinc-950 mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#141C2E] mt-1">
             How to Migrate from {comparison.name} to Yedii
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 mt-2">
@@ -52,13 +52,13 @@ export function WhenToChooseAndMigration({
           {migrationSteps.map((st) => (
             <div
               key={st.step}
-              className="bg-white border border-zinc-200/90 rounded-2xl p-5 shadow-2xs flex flex-col justify-between"
+              className="bg-white border border-zinc-200 p-6 flex flex-col justify-between"
             >
               <div>
-                <span className="inline-block font-mono text-xs font-bold text-[#141C2E] bg-zinc-100 px-2.5 py-0.5 rounded mb-3">
+                <span className="inline-block font-mono text-xs font-medium text-zinc-400 mb-4">
                   {st.step}
                 </span>
-                <h3 className="text-sm font-bold text-zinc-950 mb-1.5">{st.title}</h3>
+                <h3 className="text-sm font-bold text-[#141C2E] mb-2">{st.title}</h3>
                 <p className="text-xs text-zinc-600 leading-relaxed">{st.desc}</p>
               </div>
             </div>
