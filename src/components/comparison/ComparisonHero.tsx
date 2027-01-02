@@ -1,16 +1,48 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CompetitorComparison } from "@/data/comparisons/types";
+import { pricingService } from "@/services/pricing.service";
 import { CompetitorLogo, YediiLogo } from "./CompetitorLogos";
 
 export function ComparisonHero({ comparison }: { comparison: CompetitorComparison }) {
-  const yediiPriceLabel = comparison.pricing.yedii.startingPrice.includes("/")
+  const fallbackPriceLabel = comparison.pricing.yedii.startingPrice.includes("/")
     ? comparison.pricing.yedii.startingPrice
     : `${comparison.pricing.yedii.startingPrice}/mo flat`;
 
+  const [yediiPriceLabel, setYediiPriceLabel] = useState<string>(fallbackPriceLabel);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    pricingService
+      .getPlans()
+      .then((plans) => {
+        if (cancelled) return;
+        const starterPlan =
+          plans.find(
+            (p) =>
+              p.id === "starter" ||
+              p.name.trim().toLowerCase() === "starter"
+          ) ?? plans.find((p) => !p.isFree && p.monthlyPrice !== null);
+
+        if (starterPlan?.monthlyPrice !== null && starterPlan?.monthlyPrice !== undefined) {
+          setYediiPriceLabel(`$${starterPlan.monthlyPrice}/mo flat`);
+        }
+      })
+      .catch(() => {
+        // Keep fallback price label if plans endpoint is unavailable
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <section className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80 text-center">
+    <section className="pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-b border-zinc-200/80 text-center">
       {/* Eyebrow Badge */}
       <div className="inline-flex items-center px-3 py-1 bg-[#F4F5F7] border border-zinc-200/80 text-[11px] font-semibold uppercase tracking-wider text-zinc-600 mb-5">
         Platform Comparison
